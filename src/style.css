@@ -1,0 +1,522 @@
+@font-face{font-family:"Monument Extended";src:url("/assets/original-font-01.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Monument Extended";src:url("/assets/original-font-02.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Rizaldi Script";src:url("/assets/original-font-03.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Oktika Flores";src:url("/assets/original-font-04.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url("/assets/montserrat-latin.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("/assets/open-sans-latin.woff2") format("woff2");font-weight:300 800;font-display:swap}
+:root{font-family:"Open Sans",sans-serif;color:#07287c;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400;background:#fff;--blue:#004ab9;--navy:#07287c;--yellow:#f5af02;--pink:#ea5b60;--teal:#4ba6b5;--purple:#7b39ed}
+*{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth}
+body{margin:0;min-width:320px}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+main{width:100%;overflow:hidden}
+.wordmark{font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase}
+.hero{height:1136px;max-height:100vh;min-height:720px;position:relative;overflow:hidden;text-align:center;padding:80px max(6.2vw,40px) 0;color:var(--navy);background:#e5f5fd url("/assets/originaxl-01.webp") center top/100% auto no-repeat}
+.hero:before{display:none}
+.hero__top,.hero__logo,.hero__subtitle,.hero__vibes,.event-bar{position:relative;z-index:1}
+.hero__top{display:flex;align-items:flex-start;justify-content:space-between}
+.partners-mark{display:flex;align-items:center;gap:12px;color:#141824;font-size:10px;line-height:1.15;text-align:left}
+.mastercard-mark{display:flex;position:relative;width:52px;height:40px}
+.mastercard-mark i{width:31px;height:31px;border-radius:50%;background:#e11c2a;display:block}
+.mastercard-mark i+i{background:#ff9b00;margin-left:-9px;mix-blend-mode:multiply}
+.partners-mark>span:not(.partnership){align-self:flex-end;margin-left:-64px;padding-bottom:0;transform:translateY(17px)}
+.partnership{font-size:8px;line-height:1.5;margin-left:24px;white-space:nowrap}
+.partnership strong{display:inline-block;font-size:22px;letter-spacing:-1.6px;line-height:1.15;font-weight:600}
+.register{position:relative;z-index:5}
+.register__toggle{border:0;background:#073fba;color:#fff;min-height:53px;padding:0 18px;font:900 14px Montserrat,sans-serif;display:flex;gap:12px;align-items:center;justify-content:center;letter-spacing:-.4px}
+.register__toggle svg,.plan__card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.register__menu{position:absolute;right:0;top:calc(100% + 6px);min-width:200px;background:#fff;box-shadow:0 8px 24px #001c5330;padding:16px;display:grid;gap:10px;text-align:left}
+.register__menu span{font:700 11px Montserrat,sans-serif}
+.register__menu a{font:800 13px Montserrat,sans-serif;text-decoration:none}
+.hero__logo{width:min(720px,72vw);height:235px;margin:58px auto 10px;position:relative;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:1fr 1fr;align-items:end}
+.hero__subtitle{font-size:20px;line-height:1.45;margin:22px auto 0;color:#455875}
+.hero__vibes{display:flex;position:absolute;top:84%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center;gap:12px;width:75%;font-weight:700;color:white}
+.hero__vibes span{padding:10px 24px;border:2px solid white;border-radius:30px;background:var(--pink);transform:rotate(-18deg);white-space:nowrap}
+.hero__vibes span:nth-of-type(2){background:#00aab6;transform:rotate(12deg)}
+.hero__vibes span:nth-of-type(3){background:#7938df;transform:rotate(-2deg)}
+.event-bar{position:absolute;bottom:15%;left:6.2%;right:6.2%;min-height:75px;border:5px solid white;background:#103d98;color:white;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;font:700 14px/1.35 Montserrat,sans-serif}
+.event-bar>strong{font-size:16px}.event-bar a{text-decoration:none}.pin{width:18px;height:26px;object-fit:contain}
+.plan{background:#fbb900;min-height:1009px;position:relative;overflow:hidden;color:var(--navy);padding:72px 5%}
+.ticker{position:absolute;inset:22px 0 auto;white-space:nowrap;overflow:hidden;font:900 20px Montserrat,sans-serif;color:var(--navy)}
+.ticker span{display:inline-block;animation:marquee 35s linear infinite}
+.plan__inner{max-width:1180px;margin:80px auto 0;position:relative;min-height:650px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.plan__heading{background:var(--navy);color:#fff;padding:36px 32px;transform:rotate(-3deg);text-align:center;min-width:350px}
+.plan__heading h2{margin:0;font:800 34px/1 "Monument Extended",Montserrat,sans-serif}.plan__heading h2 img{display:block;width:100%;height:auto;margin:8px auto}.plan__heading b{color:#ed5168}.plan__heading p{margin:14px 0 0;font:800 11px "Monument Extended",Montserrat,sans-serif;letter-spacing:2px}
+.plan__windows{display:grid;gap:22px;width:48%}
+.plan__window{width:100%;min-height:112px;background:#fff;border:4px solid var(--navy);padding:15px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;color:var(--navy)}
+.plan__window .plan__script{color:var(--navy);font:400 20px/1 "Rizaldi Script",cursive}
+.plan__window .plan__chevron{width:20px;height:20px;grid-column:2;grid-row:1/3}
+.plan__window .plan__label{grid-column:1;grid-row:2;padding:7px 12px;color:#fff;font:900 13px/1 Montserrat,sans-serif;text-transform:uppercase;width:max-content;background:var(--purple)}
+.plan__window:nth-child(2) .plan__label{background:#1742a4}.plan__window:nth-child(3) .plan__label{background:#08acae}.plan__window.is-selected{outline:5px solid #fff}
+.plan__card{position:absolute;bottom:22px;right:0;width:48%;background:#fff;padding:24px 30px;box-shadow:0 12px 32px #04225130;z-index:2}.plan__card p{margin:0 0 15px;color:#28334c;line-height:1.6}.plan__card a{display:flex;align-items:center;justify-content:space-between;background:#0d3d9b;color:#fff;text-decoration:none;padding:14px 16px;font:800 13px Montserrat,sans-serif}
+.experience{background:#e8f5fb;color:var(--navy);min-height:899px;position:relative;overflow:hidden;padding:70px 7%}
+.experience__inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:55px;position:relative;z-index:1}
+.experience h2{font:800 38px/1.05 "Monument Extended",Montserrat,sans-serif;margin:0}.experience h2 em{font:400 46px/1 "Rizaldi Script",cursive}.experience h2 img{display:block;width:min(340px,100%);height:auto;margin-top:8px}
+.experience ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.experience li{display:flex;gap:16px;align-items:flex-start}.experience li>b{flex:none;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 18px Montserrat,sans-serif}
+.experience h3{margin:2px 0 7px;font:800 17px Montserrat,sans-serif}.experience li p{margin:0;font-size:14px;line-height:1.55;color:#42516d}
+.experience__graphic{grid-column:1/3;display:flex;align-items:center;justify-content:center;height:390px;gap:30px;margin-top:24px}
+.experience__graphic img{width:25%;max-height:100%;object-fit:contain}
+.experience__graphic img:nth-child(2){transform:translateY(-28px)}.experience__graphic img:nth-child(3){transform:translateY(17px)}
+.experience__road-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;--u:min(.75px,.052083vw)}
+.experience__road-layer{position:absolute;inset:0}
+.experience__road{position:absolute;height:1px;background:rgba(12,17,83,.64)}
+.experience__road--back{top:calc(1116 * var(--u));left:0;right:0}
+.experience__road--front{top:calc(1168.5 * var(--u));left:calc(204.5 * var(--u));width:calc(1511 * var(--u));height:1px;background:rgba(12,17,83,.74)}
+.experience__tree{position:absolute;z-index:3;display:block;width:calc(52 * var(--u));height:auto;bottom:calc(600 * var(--u));opacity:.96}
+.experience__tree--banner{left:calc(224 * var(--u));top:calc(762 * var(--u));width:calc(44 * var(--u))}
+.experience__tree--left{left:calc(107 * var(--u));top:calc(780 * var(--u));width:calc(53 * var(--u));opacity:1}
+.experience__tree--right{left:calc(1388 * var(--u));top:calc(781 * var(--u));width:calc(52 * var(--u));opacity:1}
+.experience__convoy{position:absolute;z-index:2;left:calc(102 * var(--u));bottom:calc(430 * var(--u));display:flex;align-items:flex-end;animation:experience-drive 13.567s infinite linear;animation-play-state:paused}
+.experience.is-active .experience__convoy{animation-play-state:running}
+.experience__flag{display:flex;align-items:flex-end;position:relative;z-index:2;height:calc(46 * var(--u));margin-right:calc(16 * var(--u));overflow:hidden}
+.experience__flag-slice{display:flex;align-items:flex-end;position:relative;height:100%;width:calc(16 * var(--u));box-sizing:border-box;animation:wave-slice 2.7s ease-in-out infinite alternate;animation-delay:calc(var(--slice-index) * 0.06s)}
+.experience__flag-slice:nth-child(odd){background:#0b48c4}.experience__flag-slice:nth-child(even){background:#fff}.experience__flag-copy{font:900 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;position:absolute;inset:auto auto 14px 7px;white-space:nowrap;color:#fff;transform:rotate(-90deg) translateY(4px);transform-origin:left bottom;opacity:.9}.experience__flag-slice:nth-child(even) .experience__flag-copy{color:#0c1153}
+.experience__tow{display:block;width:calc(22 * var(--u));height:calc(62 * var(--u));border-left:2px solid #4770d7;border-top:2px solid #4770d7;align-self:flex-start;transform:translateY(calc(4 * var(--u)))}
+.experience__bus{display:block;width:calc(397 * var(--u));height:auto;position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgba(0,0,0,.12))}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wave-slice{0%{transform:translateY(calc(var(--wave-amplitude) * 1px))}100%{transform:translateY(calc(var(--wave-amplitude) * -1px))}}
+@keyframes plan-road-move{to{background-position-x:calc(-176 * var(--road-unit))}}
+.vibe{padding:74px 7% 82px;background:#fefcf2;position:relative}
+.vibe__heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;max-width:1160px;margin:0 auto 34px}
+.vibe__heading h2{margin:0;display:flex;flex-direction:column;align-items:flex-start;font:800 40px/1 "Monument Extended",Montserrat,sans-serif}.vibe__heading h2 img{display:block;width:min(325px,100%);height:auto;margin-top:10px}
+.vibe__heading p{margin:0;font-size:17px;line-height:1.5;text-align:right;color:#0d2d7c}
+.vibe__heading p strong{font-family:Montserrat,sans-serif}
+.gallery{max-width:1160px;margin:0 auto;position:relative}
+.gallery__stage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px;min-height:520px}
+.gallery__photo{background:#dbf2ff;border-radius:18px;overflow:hidden;box-shadow:0 10px 16px rgba(9,32,111,.12)}
+.gallery__photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery__photo--0,.gallery__photo--2,.gallery__photo--4,.gallery__photo--6,.gallery__photo--8,.gallery__photo--10,.gallery__photo--12,.gallery__photo--14,.gallery__photo--16,.gallery__photo--18,.gallery__photo--20,.gallery__photo--22{transform:translateY(18px)}
+.gallery__photo--1,.gallery__photo--3,.gallery__photo--5,.gallery__photo--7,.gallery__photo--9,.gallery__photo--11,.gallery__photo--13,.gallery__photo--15,.gallery__photo--17,.gallery__photo--19,.gallery__photo--21,.gallery__photo--23{transform:translateY(-12px)}
+.gallery__tabs{display:flex;justify-content:center;gap:16px;margin-top:20px}
+.gallery__tabs button{padding:12px 18px;border:2px solid var(--navy);background:#fff;border-radius:20px;font:700 13px Montserrat,sans-serif;color:var(--navy)}
+.gallery__tabs button.active{background:#0f479d;color:#fff}
+.vibe__notice{max-width:1100px;margin:30px auto 0;padding:14px 18px 14px 54px;position:relative;background:rgba(255,255,255,.75);border:1px solid rgba(7,40,124,.14);border-radius:14px;font-size:14px;line-height:1.7;color:#0d2d7c}
+.vibe__notice-tile{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:30px;height:30px}
+.ready{position:relative;background:#0c1153;color:#fff}
+.ready h2{position:absolute;inset:0;margin:0;pointer-events:none}
+.ready__word,.ready__badge,.ready__arrow,.ready__marrow,.ready__pin{position:absolute;height:auto}
+.ready__word{left:50%;width:min(57.2vw,618px);transform:translateX(-50%)}
+.ready__word--1{top:9%}
+.ready__word--2{top:22%;opacity:.6}
+.ready__word--3{top:35%;opacity:.3}
+.ready__badge{top:21.5%;left:37.4%;width:min(25.4vw,275px);animation:ready-spin 12s linear infinite}
+.ready__arrow{top:41%;left:55%;width:min(24vw,260px)}
+.ready__marrow{top:30.7%;left:45.6%;width:min(9vw,97px)}
+.ready>p{position:absolute;top:71.7%;left:15%;margin:0;color:#fff;font-size:clamp(13px,4.3vw,46px);gap:5vw}
+.ready__map{position:absolute;top:77.7%;left:15%;width:70%;margin:0;color:#fff;text-align:left;font-size:clamp(10px,3vw,32px)}
+.ready__br-mobile{display:none}
+.ready__pin{top:78.6%;left:15.4%;width:min(2.3vw,56px)}
+.ready__register{position:absolute;top:55.1%;left:10.8%;width:78.2%;margin:0}
+.ready__register .register__toggle{width:100%;min-width:0;min-height:57px;font-size:clamp(11px,3vw,24px)}
+.ready__ticker{height:48px;padding:15px 0;overflow:hidden}
+.ready__ticker span{display:block;width:max-content;animation:ready-ticker 14s linear infinite}
+.partner-band{background:#07287c;color:#fff}
+.partner-band p>a{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:22px;background:#004ab9;color:#fff}
+.partner-band__address{color:#fff}
+.partner-band__danfo{position:absolute;height:auto}
+.vibe__notice{position:relative;text-align:left;padding-left:50px}
+.vibe__notice-tile{position:absolute;top:0;left:0;width:40px;height:40px}
+.sticky-event{position:fixed;z-index:19;right:0;bottom:0;left:0;height:0;pointer-events:none}
+.sticky-event__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.sticky-event__bar{position:absolute;left:50%;bottom:16px;display:flex;align-items:center;width:min(calc(100vw - 32px),1200px);height:80px;padding:0 18px;background:#07287c;box-shadow:0 8px 24px #0c115347;color:#fff;opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:opacity .35s,transform .35s,visibility .35s;pointer-events:none}
+.sticky-event.is-shown .sticky-event__bar{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.sticky-event__count{position:relative;display:flex;align-items:flex-start;gap:2px;min-width:245px;font-family:"Monument Extended",Montserrat,sans-serif}
+.sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:40px}
+.sticky-event__part strong{font-size:24px;font-weight:400;line-height:1}
+.sticky-event__part small{margin-top:5px;font:700 8px/1 "Open Sans",sans-serif;letter-spacing:1px;text-transform:uppercase}
+.sticky-event__separator{font-size:20px;line-height:1}
+.sticky-event__togo{position:absolute;top:0;right:0;padding:5px 9px;border-radius:20px;background:#0b1a67;font-size:9px}
+.sticky-event__pin{width:17px;height:25px;margin:0 12px;object-fit:contain}
+.sticky-event__map{color:#fff;font:700 12px/1.35 Montserrat,sans-serif;text-decoration:none}
+.register--sticky{margin-left:auto}
+.register--sticky .register__toggle{width:220px;min-height:48px;background:#e53238;font-size:13px}
+@keyframes ready-spin{to{transform:rotate(360deg)}}
+@keyframes ready-ticker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ready__badge,.ready__ticker span{animation:none}}
+@media(min-width:561px) and (max-width:900px){.experience__road-layer{translate:-213.1px 171.4px}}
+@media(prefers-reduced-motion:reduce){.experience__flag-slice{animation:none}}
+@keyframes experience-drive{
+  0%{transform:translateX(calc(-2200 * var(--u)))}
+  100%{transform:translateX(calc(2200 * var(--u)))}
+}
+@keyframes experience-drive-mobile{
+  0%{transform:translateX(calc(-2200 * var(--u)))}
+  100%{transform:translateX(calc(2800 * var(--u)))}
+}
+@media(max-width:900px){.experience__convoy{animation-name:experience-drive-mobile;animation-duration:13.567s}}
+@media(prefers-reduced-motion:reduce){.experience__convoy,.plan__lanes{animation:none}}
+@media(max-width:560px){
+  .experience__road-scene{--u:calc(min(100vw,560px)*.000926)}
+  .experience__road-layer{--u:calc(min(100vw,560px)*.000926);translate:-38.05vw 30.615vw}
+  .experience__road--back{left:calc(min(100vw,560px)*-1.53846);right:calc(min(100vw,560px)*-1.53846);top:calc(1128.5 * var(--u))}
+  .experience__road--front{left:calc(544 * var(--u));width:calc(812 * var(--u));top:calc(1167.5 * var(--u))}
+  .experience__tree--banner{left:calc(629 * var(--u));top:calc(1075.5 * var(--u));width:calc(37.7 * var(--u))}
+  .experience__tree--left{display:none}
+  .experience__tree--right{left:calc(1203 * var(--u))}
+  .experience__flag,.experience__tow,.experience__bus{--u:calc(min(100vw,560px)*.000926)}
+  .ready{height:136.8vw;min-height:0;padding:0}
+  .ready h2 .ready__word{width:57.28vw}
+  .ready__word--1{top:12.23vw}
+  .ready__word--2{top:30.28vw}
+  .ready__word--3{top:48.33vw}
+  .ready__badge{top:29.5vw;left:37.4vw;width:25.4vw}
+  .ready__arrow{display:none}
+  .ready__marrow{top:42vw;left:45.6vw;width:9vw}
+  .ready>p{top:98.2vw;left:0;right:0;gap:2.451vw;font-size:4.467vw;font-weight:400;line-height:17.42px}
+  .ready__date-divider{width:1.2px;height:15.4px;background:#fff;flex:none}
+  .ready__map{top:106.4vw;left:15.1vw;width:72vw;font-size:4.103vw;font-weight:500;line-height:5.487vw;letter-spacing:-.15px;text-indent:20.5px}
+  .ready__br-desktop{display:none}
+  .ready__br-mobile{display:inline}
+  .ready__pin{top:107.7vw;left:15.4vw;width:2.3vw}
+  .ready__register{top:75.4vw;left:10.8vw;width:78.2vw}
+  .ready__register .register__toggle{min-height:57px;font-size:3vw}
+  .ready__ticker{top:124.6vw;bottom:auto;height:5.33vw;padding:0;font-size:5.323vw;line-height:1}
+  .partner-band{height:45.6vw;min-height:0;padding:0;display:block;overflow:hidden}
+  .partner-band p{position:relative;z-index:1;font-size:6.67vw;line-height:1.15;font-weight:800;letter-spacing:-.15px;color:#fff}
+  .partner-band p>a{position:absolute;left:50%;bottom:9.8vw;transform:translateX(-50%);padding:0 18px;height:33px;font-size:3.98vw;line-height:1;white-space:nowrap}
+  .partner-band__address{position:absolute;left:50%;top:28vw;transform:translateX(-50%);display:block;font-size:4.9vw;line-height:1.2;letter-spacing:-.15px}
+  .partner-band__logo{position:absolute;left:50%;top:7.8vw;transform:translateX(-50%);width:min(40vw,220px)}
+  .partner-band__danfo{left:calc(50% - 25vw);bottom:0;width:50vw}
+  .footer{height:726px;min-height:726px}
+  .footer__logo{width:62vw}
+  .footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+  .footer__social{padding:0 26px}
+  .footer__ndpa{margin-top:8px}
+}
+
+@media(min-width:901px){
+  :root{--u:min(.75px,calc(100vw / 1920));--wide-shift:max(0px,calc((100vw - 1440px) / 2))}
+  .hero{height:calc(1530 * var(--u));max-height:none;min-height:0;padding:0;overflow:hidden}
+  .hero__top{position:absolute;inset:0;display:block}
+  .hero__partners{position:absolute;left:calc(119 * var(--u));top:calc(107 * var(--u));width:calc(323 * var(--u));height:auto}
+  .hero__register{position:absolute;right:calc(119 * var(--u));top:calc(119 * var(--u));width:calc(360 * var(--u))}
+  .hero__register .register__toggle{width:100%;height:calc(72 * var(--u));padding:0 calc(20 * var(--u));font-size:calc(20.6 * var(--u))}
+  .hero__logo{position:absolute;left:calc(490 * var(--u));top:calc(267 * var(--u));width:calc(940 * var(--u));height:calc(313 * var(--u));margin:0;display:block}
+  .hero__logo img{display:block;width:100%;height:auto}
+  .hero__subtitle{position:absolute;top:calc(599 * var(--u));left:0;right:0;margin:0;font-size:calc(31 * var(--u));line-height:calc(42 * var(--u))}
+  .hero__vibes{position:absolute;inset:0;display:block;width:100%;left:0;right:0;top:0;bottom:0;transform:none}
+  .hero__line{position:absolute;width:max(1px,calc(1.5 * var(--u)));background:var(--navy);transform-origin:top}
+  .hero__line--vibes{left:calc(683 * var(--u));top:calc(656 * var(--u));height:calc(190 * var(--u))}
+  .hero__line--connections{left:calc(960 * var(--u));top:calc(694 * var(--u));height:calc(298 * var(--u))}
+  .hero__line--opps{left:calc(1241 * var(--u));top:calc(656 * var(--u));height:calc(134 * var(--u))}
+  .hero__vibes span{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border-width:calc(3 * var(--u));font-size:calc(27.7 * var(--u));line-height:1}
+  .hero__vibes span:nth-of-type(1){left:calc(557 * var(--u));top:calc(848 * var(--u));width:calc(250 * var(--u));height:calc(66 * var(--u));transform:rotate(-1deg)}
+  .hero__vibes span:nth-of-type(2){left:calc(1060 * var(--u));top:calc(790 * var(--u));width:calc(363 * var(--u));height:calc(70 * var(--u));transform:rotate(0)}
+  .hero__vibes span:nth-of-type(3){left:calc(788 * var(--u));top:calc(992 * var(--u));width:calc(343 * var(--u));height:calc(73 * var(--u));transform:rotate(0)}
+  .event-bar{left:calc(115 * var(--u));right:auto;top:calc(1297 * var(--u));bottom:auto;width:calc(1690 * var(--u));height:calc(246 * var(--u));min-height:0;padding:0 calc(80 * var(--u));border-width:calc(7 * var(--u));gap:calc(20 * var(--u));font-size:calc(18 * var(--u));transform:rotate(-1.22deg)}
+  .event-bar>strong{font-size:calc(21 * var(--u))}
+  .pin{width:calc(24 * var(--u));height:calc(36 * var(--u))}
+
+  .plan{height:calc(1360 * var(--u));min-height:0;padding:0;background:#e5f5fd}
+  .ticker{top:auto;bottom:calc(95 * var(--u));font-size:calc(28 * var(--u))}
+  .plan__inner{position:absolute;inset:0;max-width:none;min-height:0;margin:0;display:block}
+  .plan__decor{position:absolute;z-index:0;height:auto;pointer-events:none}
+  .plan__decor--left{left:calc(90 * var(--u));top:calc(740 * var(--u));width:calc(101 * var(--u))}
+  .plan__decor--right{right:calc(120 * var(--u));top:calc(720 * var(--u));width:calc(108 * var(--u))}
+  .plan__bus{position:absolute;left:calc(-34.7 * var(--u));top:calc(-6.3 * var(--u));z-index:1;width:calc(2015.8 * var(--u));height:calc(937.3 * var(--u));object-fit:fill;transform:rotate(-1.22deg)}
+  .plan__road{position:absolute;left:calc(-69 * var(--u));top:calc(720 * var(--u));width:calc(2058 * var(--u));height:calc(640 * var(--u));z-index:0;overflow:hidden;background:#0c1153;transform:rotate(-1.17deg);transform-origin:center}
+  .plan__lanes{position:absolute;left:0;right:0;top:calc(68 * var(--u));height:calc(22 * var(--u));--road-unit:var(--u);background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
+  .plan__wheel{position:absolute;top:calc(1020 * var(--u));width:calc(110 * var(--u));height:calc(110 * var(--u));border:calc(12 * var(--u)) solid #0c1153;border-radius:50%;background:#f5af02}
+  .plan__wheel--left{left:calc(215 * var(--u))}
+  .plan__wheel--right{right:calc(210 * var(--u))}
+  .plan__heading{position:absolute;left:calc(542 * var(--u));top:calc(290 * var(--u));z-index:2;width:calc(836 * var(--u));height:calc(323 * var(--u));min-width:0;padding:calc(45 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));transform:rotate(-1.2deg)}
+  .plan__heading h2{position:relative;font-size:calc(64.1 * var(--u));font-weight:400;line-height:1}
+  .plan__heading h2 img{width:calc(760 * var(--u));margin:calc(14 * var(--u)) 0 0 calc(16 * var(--u))}
+  .plan__heading h2 b{position:absolute;left:calc(750 * var(--u));top:calc(75 * var(--u));font:800 calc(80 * var(--u))/1 "Monument Extended",Montserrat,sans-serif}
+  .plan__heading p{position:absolute;left:0;right:0;top:calc(255 * var(--u));margin:0;font-size:calc(20 * var(--u));letter-spacing:calc(2 * var(--u))}
+  .plan__windows{position:absolute;inset:0;display:block;width:auto}
+  .plan__window{position:absolute;z-index:2;min-height:0;padding:calc(16 * var(--u));border-width:calc(5 * var(--u));}
+  .plan__window:nth-child(1){left:calc(210 * var(--u));top:calc(63 * var(--u));width:calc(481 * var(--u));height:calc(239 * var(--u))}
+  .plan__window:nth-child(2){left:calc(733 * var(--u));top:calc(52 * var(--u));width:calc(468 * var(--u));height:calc(237 * var(--u))}
+  .plan__window:nth-child(3){left:calc(1275 * var(--u));top:calc(40 * var(--u));width:calc(496 * var(--u));height:calc(239 * var(--u))}
+  .plan__window .plan__script{position:absolute;left:calc(85.9 * var(--u));top:calc(46.1 * var(--u));color:var(--navy);font:400 calc(80.4 * var(--u))/1 "Rizaldi Script",cursive;white-space:nowrap}
+  .plan__window .plan__label{position:absolute;left:calc(132.5 * var(--u));top:calc(128.4 * var(--u));display:flex;align-items:center;justify-content:center;width:calc(249.5 * var(--u));height:calc(62.5 * var(--u));padding:0;background:var(--purple);color:#fff;font:400 calc(27 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;text-transform:uppercase;white-space:nowrap}
+  .plan__window:nth-child(2) .plan__label{left:calc(121.8 * var(--u));top:calc(127 * var(--u));width:calc(196 * var(--u));background:#1742a4}
+  .plan__window:nth-child(3) .plan__label{left:calc(74.9 * var(--u));top:calc(125.5 * var(--u));width:calc(247.5 * var(--u));background:#08acae}
+  .plan__window .plan__chevron{position:absolute;left:calc(247.5 * var(--u));top:calc(200.4 * var(--u));width:calc(26 * var(--u));height:calc(26 * var(--u));grid-column:auto;grid-row:auto;transform:rotate(0)}
+  .plan__window .plan__chevron{color:var(--purple);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .plan__window:nth-child(2) .plan__chevron{color:#1742a4}
+  .plan__window:nth-child(3) .plan__chevron{color:#08acae}
+  .plan__window:nth-child(1){clip-path:polygon(17.3% 0,100% 0,100% 100%,0 100%)}
+  .plan__card{right:calc(160 * var(--u));bottom:calc(90 * var(--u));width:calc(620 * var(--u));padding:calc(32 * var(--u));}
+
+  .experience{height:calc(1210 * var(--u));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
+  .experience__inner{position:absolute;inset:0;max-width:none;margin:0;display:block;z-index:auto}
+  .experience h2{position:absolute;z-index:3;inset:0;margin:0;pointer-events:none}
+  .experience__make{position:absolute;left:calc(93 * var(--u));top:calc(72 * var(--u));font:400 calc(270 * var(--u))/1 "Rizaldi Script",cursive}
+  .experience__most{position:absolute;left:calc(852 * var(--u));top:calc(127 * var(--u));font:800 calc(64 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
+  .experience h2>img{position:absolute;left:calc(844 * var(--u));top:calc(207 * var(--u));width:calc(876 * var(--u));height:auto;margin:0}
+  .experience ol{position:absolute;z-index:3;left:calc(200 * var(--u));top:calc(423 * var(--u));width:calc(1520 * var(--u));height:calc(671 * var(--u));grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;margin:0;background:#ffeed0;border:1px solid var(--navy);padding:0}
+  .experience li{position:relative;display:grid;grid-template-columns:calc(42 * var(--u)) 1fr;align-content:start;column-gap:calc(20 * var(--u));padding:calc(108 * var(--u)) calc(40 * var(--u)) 0 calc(129 * var(--u));border:0}
+  .experience li:nth-child(odd){border-right:1px solid rgba(7,40,124,.45)}
+  .experience li:nth-child(-n+2){border-bottom:1px solid rgba(7,40,124,.45)}
+  .experience li>b{width:calc(42 * var(--u));height:calc(42 * var(--u));border-radius:0;background:var(--pink);font-size:calc(21 * var(--u))}
+  .experience li>img{position:absolute;right:calc(38 * var(--u));top:calc(94 * var(--u));width:calc(138 * var(--u));height:auto;opacity:.22}
+  .experience li>div{position:relative;z-index:1;grid-column:2}
+  .experience h3{margin:0 0 calc(12 * var(--u));font-size:calc(38 * var(--u))}
+  .experience li p{font-size:calc(31 * var(--u));line-height:1.45}
+  .experience__graphic{display:none}
+  .experience__road-scene{--u:min(.75px,calc(100vw / 1920))}
+  .experience__road-layer{position:absolute;inset:0}
+  .experience__road--back{top:calc(1116 * var(--u))}
+  .experience__road--front{left:calc(204.5 * var(--u));top:calc(1168.5 * var(--u));width:calc(1511 * var(--u))}
+  .experience__tree{width:calc(63 * var(--u))}
+  .experience__tree--banner{left:calc(638.5 * var(--u));top:calc(1062.5 * var(--u));width:calc(37.7 * var(--u))}
+  .experience__tree--left{left:calc(255 * var(--u));top:calc(1121 * var(--u))}
+  .experience__tree--right{left:calc(1509 * var(--u));top:calc(1121 * var(--u))}
+  .experience__convoy{position:absolute;inset:0;left:auto;bottom:auto;display:block;animation-name:experience-drive;animation-duration:13.567s}
+  .experience__banner{position:absolute;left:calc(655 * var(--u));top:calc(1048.5 * var(--u));display:flex;align-items:center;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding-left:calc(38.8 * var(--u));background:#ea5b60;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(19.5 * var(--u)) 50%);color:#fff;font:400 calc(27.4 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.1665em;text-transform:uppercase;white-space:nowrap}
+  .experience__tow{position:absolute;left:calc(1167 * var(--u));top:calc(1076.5 * var(--u));width:calc(12 * var(--u));height:calc(5.5 * var(--u));border:0;background:#293430;transform:none}
+  .experience__bus{position:absolute;left:calc(1179 * var(--u));top:calc(1010 * var(--u));width:calc(583.5 * var(--u));height:auto;filter:none}
+  .plan__road{--road-unit:var(--u)}
+  .plan__lanes{position:absolute;left:0;right:0;top:calc(68 * var(--road-unit));height:calc(22 * var(--road-unit));background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
+
+  .vibe{height:calc(1640 * var(--u));min-height:0;padding:0;overflow:hidden}
+  .vibe__heading{position:absolute;top:calc(90 * var(--u));left:0;right:0;display:block;margin:0;text-align:center}
+  .vibe__heading h2{align-items:center;font-size:calc(64 * var(--u));line-height:1}
+  .vibe__heading h2 img{width:calc(868 * var(--u));margin-top:calc(12 * var(--u))}
+  .vibe__heading p{position:absolute;left:0;right:0;top:calc(349 * var(--u));text-align:center;font-size:calc(31 * var(--u));line-height:1.4}
+  .gallery{position:absolute;left:50%;top:calc(450 * var(--u));width:calc(645 * var(--u));max-width:none;margin:0;transform:translateX(-50%)}
+  .gallery__stage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:calc(5 * var(--u));min-height:calc(715 * var(--u))}
+  .gallery__photo{border-radius:calc(18 * var(--u))}
+  .gallery__tabs{position:absolute;top:calc(-22 * var(--u));left:0;right:0;gap:calc(18 * var(--u));margin:0}
+  .gallery__tabs button{padding:calc(12 * var(--u)) calc(18 * var(--u));font-size:calc(17 * var(--u))}
+  .vibe__notice{position:absolute;left:50%;top:calc(1210 * var(--u));width:calc(1520 * var(--u));max-width:none;margin:0;padding:calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(68 * var(--u));transform:translateX(-50%);font-size:calc(20 * var(--u))}
+  .vibe__notice-tile{left:calc(16 * var(--u));top:50%;width:calc(40 * var(--u));height:calc(40 * var(--u));transform:translateY(-50%)}
+
+  .ready{position:relative;height:calc(899 * var(--u));min-height:0;padding:0;overflow:hidden}
+  .ready__word{width:calc(619 * var(--u))}
+  .ready__word--1{left:calc(201 * var(--u));top:calc(133 * var(--u));transform:none}
+  .ready__word--2{left:calc(201 * var(--u));top:calc(266 * var(--u));transform:none}
+  .ready__word--3{left:calc(201 * var(--u));top:calc(399 * var(--u));transform:none}
+  .ready__badge{left:calc(645 * var(--u));top:calc(241 * var(--u));width:calc(275 * var(--u))}
+  .ready__arrow{left:calc(779 * var(--u));top:calc(366 * var(--u));width:calc(260 * var(--u))}
+  .ready__marrow{left:calc(1080 * var(--u));top:calc(410 * var(--u));width:calc(97 * var(--u))}
+  .ready>p{position:absolute;left:calc(1161 * var(--u));top:calc(148 * var(--u));display:block;width:calc(487 * var(--u));margin:0;font:400 calc(46.73 * var(--u))/calc(66.5 * var(--u)) "Monument Extended",Montserrat,sans-serif}
+  .ready>p strong,.ready>p span{display:block;font-weight:400}
+  .ready__date-divider{display:none}
+  .ready__map{left:calc(1259 * var(--u));top:calc(331 * var(--u));width:calc(364 * var(--u));font-size:calc(32 * var(--u));line-height:1.35}
+  .ready__map{text-decoration:none}
+  .ready__pin{left:calc(1160 * var(--u));top:calc(344 * var(--u));width:calc(55 * var(--u))}
+  .ready__register{left:calc(1132 * var(--u));top:calc(529 * var(--u));width:calc(555 * var(--u))}
+  .ready__register .register__toggle{min-height:calc(104 * var(--u));font-size:calc(26 * var(--u))}
+  .ready__ticker{position:absolute;left:0;right:0;top:calc(772 * var(--u));height:calc(64 * var(--u));padding:calc(20 * var(--u)) 0;font-size:calc(24 * var(--u))}
+
+  .partner-band{position:relative;height:calc(525 * var(--u));min-height:0;padding:0;overflow:hidden}
+  .partner-band p{position:absolute;left:calc(200 * var(--u));top:calc(150 * var(--u));margin:0;font-size:calc(20 * var(--u))}
+  .partner-band__address{position:absolute;left:calc(200 * var(--u));top:calc(188 * var(--u));font-size:calc(36 * var(--u))}
+  .partner-band__logo{position:absolute;left:calc(1260 * var(--u));top:calc(122 * var(--u));width:calc(470 * var(--u));height:auto}
+  .partner-band__danfo{position:absolute;left:calc(1590 * var(--u));top:calc(218 * var(--u));width:calc(250 * var(--u));height:auto}
+  .partner-band p.partner-band__safeguard{position:absolute;left:calc(200 * var(--u));top:calc(350 * var(--u));width:calc(1520 * var(--u));height:calc(103 * var(--u));margin:0;padding:calc(10 * var(--u)) 0 0;font-size:calc(20 * var(--u));line-height:1.5}
+  .footer{position:relative;height:calc(397 * var(--u));min-height:0;padding:calc(50 * var(--u)) calc(119 * var(--u)) 0}
+  .footer__logo{position:absolute;left:calc(119 * var(--u));top:calc(49 * var(--u));width:calc(240 * var(--u))}
+  .footer__logo img{display:block;width:100%;height:auto}
+  .footer nav{position:absolute;right:calc(120 * var(--u));top:calc(72 * var(--u));display:flex;gap:calc(24 * var(--u));font-size:calc(21 * var(--u))}
+  .footer nav a{text-decoration:none}
+  .footer__social{position:absolute;right:calc(120 * var(--u));top:calc(188 * var(--u));display:flex;gap:calc(18 * var(--u))}
+  .footer__social img{width:calc(64 * var(--u));height:calc(64 * var(--u))}
+  .footer__ndpa{position:absolute;left:calc(119 * var(--u));top:calc(160 * var(--u));width:calc(120 * var(--u))}
+  .footer__ndpa img{display:block;width:100%;height:auto}
+  .footer>p{position:absolute;left:0;right:0;bottom:calc(50 * var(--u));margin:0;text-align:center;font-size:calc(21 * var(--u))}
+
+  .sticky-event{z-index:1000}
+  .sticky-event__bar{left:calc(119 * var(--u));bottom:calc(40 * var(--u));width:calc(1682 * var(--u));height:calc(104 * var(--u));padding:0;background:#07287c;box-shadow:0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(12,17,83,.28);transform:translateY(calc(40 * var(--u)))}
+  .sticky-event.is-shown .sticky-event__bar{transform:none}
+  .sticky-event__count{position:absolute;left:calc(60.7 * var(--u));top:calc(17.1 * var(--u));display:block;width:auto;min-width:0;font-family:"Monument Extended",Montserrat,sans-serif}
+  .sticky-event__clock{display:flex;align-items:flex-start;font-size:calc(54 * var(--u));font-weight:400;line-height:1;white-space:nowrap}
+  .sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .sticky-event__digits{display:flex}
+  .sticky-event__digit{width:.952em;text-align:center}
+  .sticky-event__label{margin-top:calc(1.45 * var(--u));font:500 calc(11 * var(--u))/1 "Open Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+  .sticky-event__separator{width:.257em;font-size:calc(54 * var(--u));line-height:1;text-align:center}
+  .sticky-event__togo{left:calc(466.3 * var(--u));top:calc(9.6 * var(--u));right:auto;width:calc(71 * var(--u));height:calc(35 * var(--u));display:flex;align-items:center;justify-content:center;padding:0;border-radius:calc(35 * var(--u));background:#0b1a67;font:400 calc(11 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;text-transform:uppercase}
+  .sticky-event__message{display:block;font:400 calc(24 * var(--u))/1 "Monument Extended",Montserrat,sans-serif}
+  .sticky-event__pin{position:absolute;left:calc(679.3 * var(--u));top:calc(28 * var(--u));width:calc(32.5 * var(--u));height:auto;margin:0}
+  .sticky-event__map{position:absolute;left:calc(738.3 * var(--u));top:calc(24.6 * var(--u));color:#fff;font:500 calc(20.3 * var(--u))/calc(27.3 * var(--u)) "Open Sans",sans-serif;text-decoration:none;white-space:nowrap}
+  .sticky-event__map b{font-weight:700}
+  .sticky-event__bar>.register--sticky{position:absolute;left:calc(1235.4 * var(--u));top:calc(20 * var(--u));width:calc(398.4 * var(--u));margin:0}
+  .sticky-event__bar>.register--sticky .register__toggle{width:100%;height:calc(64 * var(--u));min-height:0;padding:0 calc(29 * 1.033 * var(--u));background:#e53238;box-shadow:inset 0 0 0 max(1px,calc(1.5 * var(--u))) rgba(255,255,255,.85);font:400 calc(20.6 * 1.033 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.02em}
+  .sticky-event__bar>.register--sticky .register__toggle svg{width:calc(22 * 1.033 * var(--u));height:calc(22 * 1.033 * var(--u))}
+}
+
+.experience__banner.is-flag{background:none;clip-path:none;padding:0}
+.experience__slice{position:absolute;top:0;bottom:0;overflow:hidden;animation:experience-flag-wave .7s ease-in-out infinite alternate,experience-flag-shade .7s ease-in-out infinite alternate;animation-delay:calc(var(--lag) * 1s - 2.8s),calc(var(--lag) * 1s - 3.15s)}
+.experience__banner-copy{position:absolute;top:0;left:var(--left);display:flex;align-items:center;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding-left:calc(38.8 * var(--u));background:#ea5b60;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(19.5 * var(--u)) 50%);color:#fff;font:400 calc(27.4 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.1665em;text-transform:uppercase;white-space:nowrap}
+@keyframes experience-flag-wave{from{transform:translateY(calc(var(--amp) * -1 * var(--u)))}to{transform:translateY(calc(var(--amp) * var(--u)))}}
+@keyframes experience-flag-shade{from{filter:brightness(1.08)}to{filter:brightness(.9)}}
+@media(prefers-reduced-motion:reduce){.experience__slice{animation:none}}
+
+@media(max-width:900px){
+  :root{--m:calc(min(100vw,560px) / 390)}
+
+  .hero{height:calc(672 * var(--m));min-height:0;max-height:none;padding:0;overflow:visible;z-index:2;background:#e5f5fd}
+  .hero:before{content:"";display:block;position:absolute;inset:0;z-index:0;background:url("/assets/originaxl-01.webp") calc(-984 * var(--m)) calc(-201.1 * var(--m))/calc(1375.9 * var(--m)) auto no-repeat;clip-path:polygon(0 0,100% 0,100% calc(641.3 * var(--m)),calc(381 * var(--m)) calc(632.3 * var(--m)),calc(8.3 * var(--m)) calc(639.8 * var(--m)),0 calc(648.5 * var(--m)))}
+  .hero__top{position:absolute;inset:0;display:block}
+  .hero__partners{position:absolute;left:calc(119.9 * var(--m));top:calc(49.8 * var(--m));width:calc(150.2 * var(--m));height:auto}
+  .hero__register{position:absolute;left:calc(86.7 * var(--m));top:calc(271.9 * var(--m));right:auto;width:calc(216 * var(--m))}
+  .hero__register .register__toggle{width:100%;height:calc(40 * var(--m));min-height:0;padding:0 calc(12 * var(--m));font-size:calc(14 * var(--m));gap:calc(8 * var(--m))}
+  .hero__logo{position:absolute;left:calc(59.6 * var(--m));top:calc(130.7 * var(--m));width:calc(271.2 * var(--m));height:calc(90 * var(--m));margin:0;display:block}
+  .hero__logo img{display:block;width:100%;height:auto}
+  .hero__subtitle{position:absolute;left:calc(80 * var(--m));right:calc(80 * var(--m));top:calc(228.1 * var(--m));width:auto;margin:0;font-size:calc(11.15 * var(--m));line-height:calc(16.25 * var(--m))}
+  .hero__subtitle br{display:none}
+  .hero__vibes{position:absolute;inset:0;display:block;width:auto;left:0;right:0;top:0;bottom:0;transform:none}
+  .hero__line{position:absolute;width:max(1px,calc(.7 * var(--m)));background:var(--navy);transform-origin:top}
+  .hero__line--vibes{left:calc(123.7 * var(--m));top:calc(320.7 * var(--m));height:calc(59.9 * var(--m))}
+  .hero__line--connections{left:calc(194.5 * var(--m));top:calc(320.7 * var(--m));height:calc(106.1 * var(--m))}
+  .hero__line--opps{left:calc(248.1 * var(--m));top:calc(320.7 * var(--m));height:calc(36.1 * var(--m))}
+  .hero__vibes span{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border-width:calc(1.4 * var(--m));border-radius:calc(15.35 * var(--m));font-size:calc(11.7 * var(--m));line-height:1}
+  .hero__vibes span:nth-of-type(1){left:calc(71.5 * var(--m));top:calc(380.6 * var(--m));width:calc(105.1 * var(--m));height:calc(30.7 * var(--m));transform:rotate(-28.83deg);z-index:1}
+  .hero__vibes span:nth-of-type(2){left:calc(171.9 * var(--m));top:calc(356.8 * var(--m));width:calc(152.7 * var(--m));height:calc(30.7 * var(--m));transform:rotate(21.86deg)}
+  .hero__vibes span:nth-of-type(3){left:calc(122.8 * var(--m));top:calc(426.8 * var(--m));width:calc(144.1 * var(--m));height:calc(30.7 * var(--m));transform:rotate(-1.04deg)}
+  .event-bar{position:absolute;left:calc(20.9 * var(--m));top:calc(615.5 * var(--m));right:auto;bottom:auto;width:calc(347.8 * var(--m));height:calc(49.1 * var(--m));min-height:0;padding:0;border-width:calc(1.6 * var(--m));transform:rotate(-1.17deg);gap:0}
+  .event-bar>strong{position:absolute;left:calc(17.4 * var(--m));top:50%;font-size:calc(10.84 * var(--m));line-height:calc(15.5 * var(--m));transform:translateY(-50%)}
+  .pin{position:absolute;left:calc(138.7 * var(--m));top:50%;width:calc(11.67 * var(--m));height:auto;transform:translateY(-50%)}
+  .event-bar a{position:absolute;left:calc(159.3 * var(--m));top:50%;font-size:calc(9.78 * var(--m));line-height:calc(12.5 * var(--m));transform:translateY(-50%)}
+
+  .plan{height:calc(343 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd;z-index:1}
+  .plan__inner{position:absolute;inset:0;max-width:none;min-height:0;margin:0;display:block}
+  .plan__decor{display:none}
+  .plan__bus{position:absolute;left:calc(-61 * var(--m));top:calc(-12 * var(--m));width:calc(509 * var(--m));height:calc(245 * var(--m));z-index:1;object-fit:fill;transform:rotate(-1.22deg)}
+  .plan__road{position:absolute;left:calc(-69 * var(--m));top:calc(184 * var(--m));width:calc(513 * var(--m));height:calc(160 * var(--m));z-index:0;overflow:hidden;background:#0c1153;transform:rotate(-1.17deg);transform-origin:center}
+  .plan__lanes{position:absolute;left:0;right:0;top:calc(39 * var(--m));height:calc(22 * var(--m));--road-unit:var(--m);background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
+  .ticker{position:absolute;left:calc(-67 * var(--m));top:calc(260 * var(--m));right:auto;bottom:auto;width:calc(511 * var(--m));height:calc(58 * var(--m));z-index:2;display:flex;align-items:center;font-size:calc(44 * var(--m));line-height:1;color:#0052c2}
+  .ticker span{font-size:inherit;line-height:1}
+  .plan__heading{position:absolute;left:calc(86 * var(--m));top:calc(68 * var(--m));z-index:3;width:calc(209 * var(--m));height:calc(80 * var(--m));min-width:0;padding:0;background:var(--navy);transform:none}
+  .plan__heading h2{position:absolute;inset:0;margin:0;font:400 calc(20 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
+  .plan__heading h2 img{position:absolute;left:calc(11 * var(--m));top:calc(28 * var(--m));display:block;width:calc(184 * var(--m));height:auto;margin:0}
+  .plan__heading h2 b{position:absolute;left:calc(194 * var(--m));top:calc(27 * var(--m));display:flex;align-items:center;justify-content:center;width:calc(21 * var(--m));height:calc(21 * var(--m));background:#ea5b60;color:#fff;font:800 calc(17 * var(--m))/1 "Monument Extended",Montserrat,sans-serif}
+  .plan__heading p{position:absolute;left:0;right:0;top:calc(62 * var(--m));margin:0;text-align:center;font:800 calc(8 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:calc(1.5 * var(--m))}
+  .plan__windows{position:absolute;inset:0;display:block;width:auto}
+  .plan__window{position:absolute;min-height:0;padding:0;border-width:calc(1.2 * var(--m));text-align:left}
+  .plan__window:nth-child(1){left:calc(3 * var(--m));top:calc(11 * var(--m));width:calc(120 * var(--m));height:calc(59 * var(--m))}
+  .plan__window:nth-child(2){left:calc(133 * var(--m));top:calc(8 * var(--m));width:calc(117 * var(--m));height:calc(59 * var(--m))}
+  .plan__window:nth-child(3){left:calc(268 * var(--m));top:calc(5 * var(--m));width:calc(124 * var(--m));height:calc(60 * var(--m))}
+  .plan__window .plan__script{position:absolute;left:0;right:0;top:calc(11 * var(--m));color:var(--navy);font:400 calc(11 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;text-align:center;text-transform:uppercase;white-space:nowrap}
+  .plan__window .plan__label{position:absolute;left:calc(14 * var(--m));top:calc(24 * var(--m));display:flex;align-items:center;justify-content:center;width:calc(99 * var(--m));height:calc(27 * var(--m));padding:0;font:400 calc(10 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
+  .plan__window:nth-child(2) .plan__label{left:calc(10 * var(--m));top:calc(24 * var(--m));width:calc(97 * var(--m))}
+  .plan__window:nth-child(3) .plan__label{left:calc(5 * var(--m));top:calc(25 * var(--m));width:calc(98 * var(--m))}
+  .plan__window .plan__chevron{position:absolute;left:calc(60 * var(--m));top:calc(52 * var(--m));width:calc(8 * var(--m));height:calc(5 * var(--m));grid-column:auto;grid-row:auto}
+  .plan__window:nth-child(2) .plan__chevron{left:calc(55 * var(--m));top:calc(52 * var(--m))}
+  .plan__window:nth-child(3) .plan__chevron{left:calc(50 * var(--m));top:calc(53 * var(--m))}
+  .plan__card{left:calc(31 * var(--m));top:calc(80 * var(--m));right:auto;bottom:auto;width:calc(329 * var(--m));padding:calc(16 * var(--m));z-index:4}
+
+  .experience{height:calc(555.4 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
+  .experience__inner{position:absolute;inset:0;max-width:none;margin:0;display:block;z-index:auto}
+  .experience h2{position:absolute;z-index:3;inset:0;margin:0;pointer-events:none}
+  .experience h2::before{content:"MAKE THE\A MOST OF YOUR";position:absolute;left:0;right:0;top:calc(16.2 * var(--m));text-align:center;white-space:pre;color:var(--blue);font:400 calc(17.63 * var(--m))/calc(17.33 * var(--m)) "Monument Extended",Montserrat,sans-serif}
+  .experience__make,.experience__most{display:none}
+  .experience h2>img{position:absolute;left:calc(74.75 * var(--m));top:calc(53.9 * var(--m));width:calc(240.5 * var(--m));height:auto;margin:0}
+  .experience ol{position:absolute;z-index:3;left:calc(47.85 * var(--m));top:calc(107 * var(--m));width:calc(294 * var(--m));height:calc(392 * var(--m));display:block;grid-template:none;gap:0;margin:0;padding:0;list-style:none;background:#ffeed0;border:1px solid var(--navy)}
+  .experience li{position:absolute;left:calc(29.4 * var(--m));display:block;width:calc(235 * var(--m));height:auto;padding:0;border:0}
+  .experience li:nth-child(1){top:calc(27.4 * var(--m))}
+  .experience li:nth-child(2){top:calc(114.8 * var(--m))}
+  .experience li:nth-child(3){top:calc(217.7 * var(--m))}
+  .experience li:nth-child(4){top:calc(304.7 * var(--m))}
+  .experience li>b{position:absolute;left:0;top:0;width:calc(15 * var(--m));height:calc(15 * var(--m));border-radius:0;font-size:calc(10 * var(--m))}
+  .experience li>div{position:absolute;left:calc(23 * var(--m));top:calc(-1 * var(--m));max-width:calc(230 * var(--m))}
+  .experience h3{margin:0;font-size:calc(14.8 * var(--m));line-height:calc(15 * var(--m));white-space:nowrap}
+  .experience li p{position:absolute;left:0;top:calc(22 * var(--m));width:calc(183 * var(--m));margin:0;font-size:calc(11.2 * var(--m));line-height:calc(15.9 * var(--m))}
+  .experience li>img{position:absolute;right:calc(29 * var(--m));top:0;height:auto;opacity:.22}
+  .experience li:nth-child(1)>img{width:calc(50 * var(--m))}
+  .experience li:nth-child(2)>img{width:calc(48 * var(--m))}
+  .experience li:nth-child(3)>img{width:calc(32 * var(--m))}
+  .experience li:nth-child(4)>img{width:calc(47 * var(--m))}
+  .experience__graphic{display:none}
+  .experience__road-scene{--u:calc(var(--m) * .3611)}
+  .experience__road-layer{translate:calc(-148.4 * var(--m)) calc(119.4 * var(--m))}
+  .experience__road--back{left:calc(-600 * var(--m));right:calc(-600 * var(--m));top:calc(1128.5 * var(--u))}
+  .experience__road--front{left:calc(544 * var(--u));top:calc(1167.5 * var(--u));width:calc(812 * var(--u))}
+  .experience__tree{width:calc(62.54 * var(--u))}
+  .experience__tree--banner{left:calc(629 * var(--u));top:calc(1075.5 * var(--u));width:calc(37.7 * var(--u))}
+  .experience__tree--left{display:none}
+  .experience__tree--right{left:calc(1203 * var(--u));top:calc(1122.2 * var(--u))}
+  .experience__convoy{position:absolute;inset:0;left:auto;bottom:auto;display:block;animation-name:experience-drive-mobile;animation-duration:13.567s}
+  .experience__banner{position:absolute;left:calc(655 * var(--u));top:calc(1048.5 * var(--u));display:block;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding:0}
+  .experience__slice{width:calc(16.6 * var(--u));}
+  .experience__banner-copy{font-size:calc(27.4 * var(--u))}
+  .experience__tow{position:absolute;left:calc(1167 * var(--u));top:calc(1076.5 * var(--u));width:calc(12 * var(--u));height:calc(5.5 * var(--u));border:0;background:#293430;transform:none}
+  .experience__bus{position:absolute;left:calc(1179 * var(--u));top:calc(1010 * var(--u));width:calc(583.5 * var(--u));height:auto;filter:none}
+
+  .vibe{height:calc(636.9 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
+  .vibe__heading{position:absolute;inset:0;display:block;max-width:none;margin:0;text-align:center}
+  .vibe__heading h2{position:absolute;left:0;right:0;top:calc(30 * var(--m));display:block;margin:0;text-align:center;font:800 calc(17.6 * var(--m))/calc(18 * var(--m)) "Monument Extended",Montserrat,sans-serif}
+  .vibe__heading h2 img{position:absolute;left:calc(75.5 * var(--m));top:calc(22.4 * var(--m));width:calc(238.7 * var(--m));height:auto;margin:0}
+  .vibe__heading p{position:absolute;left:0;right:0;top:calc(97.55 * var(--m));margin:0;text-align:center;font-size:calc(11.2 * var(--m));line-height:calc(15.9 * var(--m))}
+  .vibe__heading p br:nth-of-type(2){display:none}
+  .gallery{position:absolute;inset:0;width:auto;max-width:none;height:100%;margin:0;transform:none}
+  .gallery__stage{position:absolute;inset:0;display:block;min-height:0}
+  .gallery__photo{position:absolute;width:calc(232 * var(--m));height:calc(257 * var(--m));padding:calc(15.5 * var(--m)) calc(13.6 * var(--m)) calc(38.4 * var(--m));border-radius:0;background:#fff;box-shadow:0 calc(4.3 * var(--m)) calc(12.9 * var(--m)) rgba(12,17,83,.12)}
+  .gallery__photo img{width:100%;height:100%;object-fit:cover}
+  .gallery__photo--0{left:calc(79 * var(--m));top:calc(156 * var(--m));z-index:3;transform:none}
+  .gallery__photo--1{left:calc(294 * var(--m));top:calc(184 * var(--m));width:calc(207 * var(--m));height:calc(227 * var(--m));z-index:2;transform:none}
+  .gallery__photo--2{left:calc(477 * var(--m));top:calc(208 * var(--m));width:calc(193 * var(--m));height:calc(209 * var(--m));z-index:1;transform:none}
+  .gallery__photo--3,.gallery__photo--4,.gallery__photo--5,.gallery__photo--6{left:calc(662 * var(--m));top:calc(228 * var(--m));width:calc(180 * var(--m));height:calc(194 * var(--m));z-index:0;transform:none}
+  .gallery__photo--7,.gallery__photo--8,.gallery__photo--9{left:calc(-451 * var(--m));top:calc(228 * var(--m));width:calc(180 * var(--m));height:calc(194 * var(--m));z-index:0;transform:none}
+  .gallery__photo--10{left:calc(-279 * var(--m));top:calc(208 * var(--m));width:calc(193 * var(--m));height:calc(209 * var(--m));z-index:1;transform:none}
+  .gallery__photo--11{left:calc(-110 * var(--m));top:calc(184 * var(--m));width:calc(207 * var(--m));height:calc(227 * var(--m));z-index:2;transform:none}
+  .gallery__tabs{position:absolute;left:calc(79.1 * var(--m));right:auto;top:calc(445.6 * var(--m));display:flex;gap:calc(6.8 * var(--m));margin:0}
+  .gallery__tabs button{position:relative;width:auto;height:calc(25.6 * var(--m));padding:0;border-radius:calc(12.8 * var(--m));font-size:calc(8.3 * var(--m));line-height:1}
+  .gallery__tabs button:first-child{width:calc(114.5 * var(--m))}
+  .gallery__tabs button:last-child{width:calc(110.5 * var(--m))}
+  .vibe__notice{position:absolute;left:calc(24 * var(--m));top:calc(489 * var(--m));width:calc(342 * var(--m));min-height:calc(45 * var(--m));max-width:none;margin:0;padding:calc(1 * var(--m)) calc(8 * var(--m)) 0 calc(52 * var(--m));transform:none;font-size:calc(10 * var(--m));line-height:1.3}
+  .vibe__notice-tile{position:absolute;left:0;top:0;width:calc(40 * var(--m));height:calc(40 * var(--m));transform:none}
+  .vibe__notice strong{display:block;font-size:calc(12.3 * var(--m));line-height:1.3}
+
+  .ready{height:calc(534 * var(--m));min-height:0;padding:0}
+  .ready h2 .ready__word{left:calc(83.1 * var(--m));width:calc(223.4 * var(--m));transform:none}
+  .ready__word--1{top:calc(47.7 * var(--m))}
+  .ready__word--2{top:calc(118.1 * var(--m))}
+  .ready__word--3{top:calc(188.5 * var(--m))}
+  .ready__badge{top:calc(115 * var(--m));left:calc(145.5 * var(--m));width:calc(99.3 * var(--m))}
+  .ready__marrow{top:calc(164.3 * var(--m));left:calc(177.5 * var(--m));width:calc(35.06 * var(--m))}
+  .ready>p{top:calc(383.3 * var(--m));font-size:calc(17.42 * var(--m));line-height:1}
+  .ready__date-divider{width:calc(1.2 * var(--m));height:calc(15.4 * var(--m))}
+  .ready__register{top:calc(293.6 * var(--m));left:calc(42.25 * var(--m));width:calc(305 * var(--m))}
+  .ready__register .register__toggle{height:calc(57 * var(--m));min-height:0;font-size:calc(11.7 * var(--m))}
+  .ready__map{top:calc(415.1 * var(--m));left:calc(58.5 * var(--m));width:calc(275 * var(--m));font-size:calc(16 * var(--m));line-height:calc(21.4 * var(--m));text-indent:calc(20.5 * var(--m))}
+  .ready__pin{top:calc(420 * var(--m));left:calc(60 * var(--m));width:calc(9 * var(--m))}
+  .ready__ticker{top:calc(486 * var(--m));bottom:auto;height:calc(21 * var(--m));padding:0;font-size:calc(20.76 * var(--m));line-height:1}
+
+  .partner-band{position:relative;height:calc(324 * var(--m));min-height:0;padding:0;display:block;overflow:hidden}
+  .partner-band>p:not(.partner-band__safeguard){position:absolute;left:0;top:calc(104 * var(--m));width:calc(390 * var(--m));margin:0;text-align:center;font-size:calc(12.3 * var(--m));line-height:calc(20 * var(--m));font-weight:500;white-space:nowrap}
+  .partner-band>p>a{position:static;display:inline-flex;align-items:center;height:calc(20 * var(--m));padding:0 calc(6 * var(--m));font-size:calc(8.5 * var(--m));line-height:1;transform:none;vertical-align:middle}
+  .partner-band>p>a svg{width:calc(10 * var(--m));height:calc(10 * var(--m))}
+  .partner-band__address{position:absolute;left:calc(29 * var(--m));top:calc(128 * var(--m));width:calc(332 * var(--m));transform:none;text-align:center;font-size:calc(22.4 * var(--m));line-height:calc(27 * var(--m))}
+  .partner-band__logo{position:absolute;left:calc(109 * var(--m));top:calc(25 * var(--m));width:calc(153 * var(--m));height:auto;transform:none}
+  .partner-band__danfo{position:absolute;left:calc(256 * var(--m));top:calc(62 * var(--m));bottom:auto;width:calc(38 * var(--m));height:auto}
+  .partner-band p.partner-band__safeguard{position:absolute;left:calc(24 * var(--m));top:calc(178 * var(--m));width:calc(342 * var(--m));height:calc(117 * var(--m));margin:0;padding:calc(18 * var(--m)) 0 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;gap:calc(8 * var(--m));text-align:center;color:#c9cde6;font-size:calc(11 * var(--m));font-weight:400;line-height:1.6}
+  .partner-band__safeguard svg{flex:0 0 auto;width:calc(20 * var(--m));height:calc(20 * var(--m));margin:0;color:#f5af02}
+  .footer{height:calc(726 * var(--m));min-height:calc(726 * var(--m))}
+
+  .sticky-event__bar{left:calc(50% - 183 * var(--m));bottom:calc(12 * var(--m) + env(safe-area-inset-bottom,0px));width:calc(366 * var(--m));height:calc(52 * var(--m));padding:0;box-shadow:0 calc(6 * var(--m)) calc(20 * var(--m)) rgba(12,17,83,.28);transform:translateY(calc(24 * var(--m)))}
+  .sticky-event.is-shown .sticky-event__bar{transform:none}
+  .sticky-event__count{left:calc(12 * var(--m));top:calc(14.7 * var(--m));display:block;width:auto;min-width:0;font-family:"Monument Extended",Montserrat,sans-serif}
+  .sticky-event__clock{display:flex;align-items:flex-start;font-size:calc(16.5 * var(--m));line-height:1}
+  .sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .sticky-event__label{margin-top:0;font-size:calc(6.2 * var(--m));letter-spacing:.2em}
+  .sticky-event__separator{font-size:calc(16.5 * var(--m));line-height:1}
+  .sticky-event__togo{left:calc(142.7 * var(--m));top:calc(.8 * var(--m));right:auto;width:calc(32 * var(--m));height:calc(15 * var(--m));font-size:calc(6.2 * var(--m))}
+  .sticky-event__message{font-size:calc(9 * var(--m))}
+  .sticky-event__pin,.sticky-event__map{display:none}
+  .sticky-event__bar>.register--sticky{position:absolute;left:calc(194 * var(--m));top:calc(8 * var(--m));width:calc(160 * var(--m));margin:0}
+  .sticky-event__bar>.register--sticky .register__toggle{width:100%;height:calc(36 * var(--m));min-height:0;padding:0 calc(6 * var(--m));box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);font:400 calc(10.5 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:0}
+}
+
+@media(min-width:1441px){
+  .hero{background-size:1440px auto;background-position:center top}
+  .hero__top{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .hero__logo,.event-bar{translate:var(--wide-shift) 0}
+  .hero__vibes{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .plan__inner{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .experience__inner,.experience__road-scene{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .vibe__heading{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .ready h2{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
+  .ready__badge,.ready__arrow,.ready__marrow,.ready>p,.ready__map,.ready__pin,.ready__register{translate:var(--wide-shift) 0}
+  .partner-band>p,.partner-band__address,.partner-band__logo,.partner-band__danfo,.partner-band__safeguard{translate:var(--wide-shift) 0}
+  .footer__logo,.footer__ndpa{translate:var(--wide-shift) 0}
+  .footer nav,.footer__social{translate:calc(var(--wide-shift) * -1) 0}
+  .sticky-event__bar{translate:var(--wide-shift) 0}
+}

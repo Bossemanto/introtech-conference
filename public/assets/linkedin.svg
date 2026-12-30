@@ -1,0 +1,12 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="social buttons">
+<path d="M0 12C0 5.37258 5.37258 0 12 0H36C42.6274 0 48 5.37258 48 12V36C48 42.6274 42.6274 48 36 48H12C5.37258 48 0 42.6274 0 36V12Z" fill="url(#paint0_linear_0_167)"/>
+<path id="linkedin-[#161]" fill-rule="evenodd" clip-rule="evenodd" d="M35 35H30.6V27.3011C30.6 25.1891 29.6683 24.0107 27.9974 24.0107C26.1791 24.0107 25.1 25.2386 25.1 27.3011V35H20.7V20.7H25.1V22.3081C25.1 22.3081 26.4805 19.8857 29.5913 19.8857C32.7032 19.8857 35 21.7847 35 25.7139V35ZM15.6862 18.413C14.2023 18.413 13 17.2009 13 15.706C13 14.2122 14.2023 13 15.6862 13C17.169 13 18.3713 14.2122 18.3713 15.706C18.3724 17.2009 17.169 18.413 15.6862 18.413ZM13 35H18.5V20.7H13V35Z" fill="var(--fill-0, white)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_167" x1="24" y1="0" x2="24" y2="69.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0080B4"/>
+<stop offset="1" stop-color="#03435D"/>
+</linearGradient>
+</defs>
+</svg>
