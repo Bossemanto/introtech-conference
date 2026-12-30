@@ -1,286 +1,472 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Danfo, Brt } from "./vehicles.jsx";
+import { initCareerFest, watchRegistrationClose } from "./lcf.js";
 import "./style.css";
 
-const planCharacters = [9, 10, 11].map((n) => `/assets/original-${String(n).padStart(2, "0")}.webp`);
-const galleryImages = Array.from({ length: 24 }, (_, i) =>
-  `/assets/original-${String(i + 26).padStart(2, "0")}.webp`,
-);
+const speakers = [
+  { photo: "/assets/speaker-1.webp", name: ["Olubukola", "Oluwamese"], role: ["Country HR Manager,", "BrandCo Nigeria Limited"] },
+  { photo: "/assets/speaker-2.webp", name: ["Blessing", "Emmanuel", "Macaulay"], role: ["Strategic Communications Consultant", "and Founder, PR Fusions Africa"] },
+  { photo: "/assets/speaker-3.webp", name: ["Kemi Kayode", "-Akinbolade"], role: ["Project Management Executive |", "Business Leader | Entrepreneur"] },
+  { photo: "/assets/speaker-4.webp", name: ["Edalyn D", "Hadjula"], role: ["Cluster Human Resources Director", "Nigeria and Rest of Sub Sahara Africa,", "Frieslandcampina WAMCO"] },
+  { photo: "/assets/speaker-5.webp", name: ["Peter", "Awotola"], role: ["Senior Frontend", "Engineer at Lumilearn"] },
+  { photo: "/assets/speaker-6.webp", name: ["Virtuous", "Fanny"], role: ["Technical Talent", "Manager at Tunga"] },
+];
 
-const MAP_URL = "https://maps.app.goo.gl/U3LPbroVd2DoL5oi8";
+// Placeholder colours show while each photo loads
+const gallerySets = [
+  { id: "lagos", first: 26, colours: ["coral", "teal", "purple", "yellow", "sky", "pink", "mint", "blue", "peach", "lilac", "sun", "aqua"] },
+  { id: "remote", first: 38, colours: ["pink", "mint", "blue", "peach", "lilac", "sun", "aqua", "coral", "teal", "purple", "yellow", "sky"] },
+];
 
-function Arrow() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
+function withBreaks(lines, className, after = "") {
+  return lines.map((line, i) => <React.Fragment key={line}>{i > 0 && <><br className={className} />{after}</>}{line}</React.Fragment>);
 }
 
-function Registration({ className = "" }) {
-  const [open, setOpen] = useState(false);
-  const choices = [
-    ["Jobseeker", "https://docs.google.com/forms/d/e/1FAIpQLSeRbq_WbJtG3RZumz0nymk-v7KIssLR65r7WeycyxxmkQdN9A/viewform"],
-    ["Employer", "https://docs.google.com/forms/d/e/1FAIpQLSevAqPwFkeiU02s1sVxe3jyqp2Hk6y8vaQ18wAgaXVGVo9MoQ/viewform"],
-    ["Exhibitor", "https://docs.google.com/forms/d/e/1FAIpQLScDvAYrRoGnHCwPuOIiZ3gNKEPDHxjZjnpesDCG4YJy2XXg9g/viewform"],
-  ];
+function Arrow() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>;
+}
+
+// "Register for free" until 11 Dec 2026, 9:00 AM Lagos time, then "Watch it on"
+// (the .lcf-reg-closed class on <html> decides which one shows).
+function Register({ id, modifier }) {
+  const className = ["lcf-register", modifier].filter(Boolean).join(" ");
   return (
-    <div className={`register ${className}`}>
-      <button className="register__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        REGISTER FOR FREE <Arrow />
-      </button>
-      {open && <div className="register__menu" role="group" aria-label="Register as">
-        <span>AS A</span>
-        {choices.map(([label, href]) => <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{label}</a>)}
-      </div>}
+    <>
+      <div className={`${className} lcf-register--live`} data-lcf-register="">
+        <button className="lcf-register__toggle" type="button" aria-expanded="false" aria-controls={`lcf-live-${id}`}>
+          <span>Watch it on</span>
+          <Arrow />
+        </button>
+        <div className="lcf-register__panel" id={`lcf-live-${id}`}>
+          <a className="lcf-register__option lcf-register__option--yt" href="https://bit.ly/lagoscareerfestyt" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect className="lcf-ico-bg" width="28" height="20" rx="5.5" /><path className="lcf-ico-fg" d="m11.2 5.8 7.4 4.2-7.4 4.2V5.8Z" /></svg><span>YouTube</span></a>
+          <a className="lcf-register__option lcf-register__option--zoom" href="https://bit.ly/lagoscareerfestzm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect className="lcf-ico-bg" width="24" height="24" rx="6" /><path className="lcf-ico-fg" d="M5 8.6c0-.6.5-1.1 1.1-1.1h7.2c1.2 0 2.2 1 2.2 2.2v5.2c0 .6-.5 1.1-1.1 1.1H7.2C6 16 5 15 5 13.8V8.6Z" /><path className="lcf-ico-fg" d="m16.6 10.6 2.4-1.8c.4-.3.9 0 .9.4v5.6c0 .5-.5.7-.9.4l-2.4-1.8v-2.8Z" /></svg><span>Zoom</span></a>
+        </div>
+      </div>
+      <div className={className} data-lcf-register="">
+        <button className="lcf-register__toggle" type="button" aria-expanded="false" aria-controls={`lcf-register-${id}`}>
+          <span>Register for free</span>
+          <Arrow />
+        </button>
+        <div className="lcf-register__panel" id={`lcf-register-${id}`}>
+          <p className="lcf-register__label">As a</p>
+          <button className="lcf-register__option lcf-register__option--jobseeker" type="button" data-lcf-popup="jobseeker">Jobseeker</button>
+          <button className="lcf-register__option lcf-register__option--employer" type="button" data-lcf-popup="employer">Employer</button>
+          <span className="lcf-register__option lcf-register__option--exhibitor" aria-disabled="true">Exhibitor</span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="lcf lcf-hero" aria-label="Lagos Career Fest">
+      <div className="lcf-hero__stage">
+        <div className="lcf-hero__partners">
+          <img src="/assets/original-03.svg" alt="Mastercard Foundation in partnership with Jobberman" width="323" height="86" />
+        </div>
+
+        {/* Join us live: replaces Register from 11 Dec 2026, 9:00 AM (see lcf-reg-closed script) */}
+        <Register id="hero" modifier="" />
+
+        <h1 className="lcf-hero__logo">
+          <img src="/assets/original-04.svg" alt="Lagos Career Fest" width="940" height="313" />
+        </h1>
+
+        <p className="lcf-hero__tagline">Your end-of-year link-up for jobs, talent, business <br />and career opportunities.</p>
+
+        <span className="lcf-hero__line lcf-hero__line--vibes" aria-hidden="true"></span>
+        <span className="lcf-hero__line lcf-hero__line--connections" aria-hidden="true"></span>
+        <span className="lcf-hero__line lcf-hero__line--opps" aria-hidden="true"></span>
+
+        <span className="lcf-hero__tag lcf-hero__tag--vibes">Good vibes</span>
+        <span className="lcf-hero__tag lcf-hero__tag--opps">New opportunities</span>
+        <span className="lcf-hero__tag lcf-hero__tag--connections">Great connections</span>
+
+        <span className="lcf-hero__ground" aria-hidden="true"></span>
+
+        <div className="lcf-hero__bar">
+          <p className="lcf-hero__date">
+            <span>11th Dec 2026</span>
+            <span className="lcf-hero__date-divider" aria-hidden="true"></span>
+            <span>10<span className="lcf-hero__date-min">:00</span> AM</span>
+          </p>
+          <img className="lcf-hero__pin" src="/assets/original-05.svg" alt="" width="56" height="83" />
+            <a className="lcf-hero__venue" href="https://maps.app.goo.gl/U3LPbroVd2DoL5oi8" target="_blank" rel="noopener">Alpha Hall, <b>Plot A3C Ikosi Rd</b>, <br />Oregun, Ikeja Lagos (DCC Estates)</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Plan() {
+  return (
+    <section className="lcf lcf-plan" aria-label="What is your Fest Plan?">
+      <div className="lcf-plan__stage">
+        <img className="lcf-plan__decor lcf-plan__decor--left" src="/assets/original-06.svg" alt="" aria-hidden="true" />
+        <img className="lcf-plan__decor lcf-plan__decor--right" src="/assets/original-07.svg" alt="" aria-hidden="true" />
+
+        <div className="lcf-plan__road" aria-hidden="true">
+          <div className="lcf-plan__lanes"></div>
+          <div className="lcf-plan__strip">
+            <div className="lcf-plan__strip-track"><span>Find your dream job</span><i></i><span>Hire a great fit</span><i></i><span>Showcase your products</span><i></i><span>Find your dream job</span><i></i><span>Hire a great fit</span><i></i><span>Showcase your products</span><i></i><span>Find your dream job</span><i></i><span>Hire a great fit</span><i></i><span>Showcase your products</span><i></i></div>
+          </div>
+        </div>
+
+        <div className="lcf-plan__bus">
+          <Danfo />
+
+          <button className="lcf-plan__window lcf-plan__window--job" type="button" aria-expanded="false" aria-controls="lcf-card-job" data-lcf-window="job">
+            <span className="lcf-plan__script">I am looking</span>
+            <svg className="lcf-plan__chevron" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
+            <span className="lcf-plan__label">For a job</span>
+          </button>
+          <button className="lcf-plan__window lcf-plan__window--hire" type="button" aria-expanded="false" aria-controls="lcf-card-hire" data-lcf-window="hire">
+            <span className="lcf-plan__script">I am looking</span>
+            <svg className="lcf-plan__chevron" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
+            <span className="lcf-plan__label">To hire</span>
+          </button>
+          <button className="lcf-plan__window lcf-plan__window--exhibit" type="button" aria-expanded="false" aria-controls="lcf-card-exhibit" data-lcf-window="exhibit">
+            <span className="lcf-plan__script">I am looking</span>
+            <svg className="lcf-plan__chevron" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" strokeWidth="3" /></svg>
+            <span className="lcf-plan__label">To exhibit</span>
+          </button>
+
+          <div className="lcf-plan__sign">
+            <h2 className="lcf-plan__sign-title"><span className="lcf-plan__sign-top">What is your</span> <span className="lcf-plan__sign-big"><img src="/assets/original-08.svg" alt="Fest Plan" width="735" height="110" /></span></h2>
+            <span className="lcf-plan__sign-q" aria-hidden="true">?</span>
+            <p className="lcf-plan__sign-hint"><span className="lcf-plan__sign-click">Click/</span>tap your window</p>
+          </div>
+        </div>
+
+        {/* Cards: each window drops its own card (see js/lcf.js) */}
+        <div className="lcf-plan__cards">
+          <div className="lcf-plan__card lcf-plan__card--job" id="lcf-card-job" hidden>
+            <img className="lcf-plan__char" src="/assets/original-09.webp" alt="" width="493" height="461" />
+            <p className="lcf-plan__card-text">Meet employers, connect with<br />hiring teams and explore<br />career opportunities in person.</p>
+            {/* CTA: wired in the links pass */}
+            <button className="lcf-plan__card-cta" type="button" data-lcf-popup="jobseeker">Register for free</button>
+            <a className="lcf-plan__card-cta lcf-plan__card-cta--live" href="https://bit.ly/lagoscareerfestyt" target="_blank" rel="noopener">Watch it on YouTube</a>
+          </div>
+          <div className="lcf-plan__card lcf-plan__card--hire" id="lcf-card-hire" hidden>
+            <img className="lcf-plan__char" src="/assets/original-10.webp" alt="" width="493" height="459" />
+            <p className="lcf-plan__card-text">Meet potential candidates,<br />connect with talent and find<br />people who fit your hiring needs.</p>
+            {/* CTA: wired in the links pass */}
+            <button className="lcf-plan__card-cta" type="button" data-lcf-popup="employer">Request a booth</button>
+            <a className="lcf-plan__card-cta lcf-plan__card-cta--live" href="https://bit.ly/lagoscareerfestyt" target="_blank" rel="noopener">Watch it on YouTube</a>
+          </div>
+          <div className="lcf-plan__card lcf-plan__card--exhibit" id="lcf-card-exhibit" hidden>
+            <img className="lcf-plan__char" src="/assets/original-11.webp" alt="" width="493" height="467" />
+            {/* Exhibitor spots are full: no button, just the notice */}
+            <p className="lcf-plan__card-text">Oops! It looks like we’ve<br />reached maximum capacity.<br />Kindly try again next year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="lcf lcf-exp" aria-labelledby="lcf-exp-title">
+      <div className="lcf-exp__stage">
+        <h2 className="lcf-exp__heading" id="lcf-exp-title">
+          <span className="lcf-exp__make">Make</span>
+          <span className="lcf-exp__most"><span className="lcf-exp__most-make">Make </span>the <br className="lcf-exp__most-br" />most of your</span>
+          <img className="lcf-exp__experience" src="/assets/original-12.svg" alt="Experience" width="876" height="110" />
+        </h2>
+
+        <span className="lcf-exp__road lcf-exp__road--back" aria-hidden="true"></span>
+        <span className="lcf-exp__road lcf-exp__road--front" aria-hidden="true"></span>
+
+        <ol className="lcf-exp__card">
+          <li className="lcf-exp__item lcf-exp__item--1">
+            <img className="lcf-exp__icon lcf-exp__icon--bus" src="/assets/original-13.svg" alt="" />
+            <span className="lcf-exp__num" aria-hidden="true">1</span>
+            <h3 className="lcf-exp__title">Free buses</h3>
+            <p className="lcf-exp__desc">Get to the venue with ease.</p>
+          </li>
+          <li className="lcf-exp__item lcf-exp__item--2">
+            <img className="lcf-exp__icon lcf-exp__icon--nursery" src="/assets/original-14.svg" alt="" />
+            <span className="lcf-exp__num" aria-hidden="true">2</span>
+            <h3 className="lcf-exp__title">On-site nursery</h3>
+            <p className="lcf-exp__desc">A dedicated space for mothers <br />attending with their babies.</p>
+          </li>
+          <li className="lcf-exp__item lcf-exp__item--3">
+            <img className="lcf-exp__icon lcf-exp__icon--sign" src="/assets/original-15.svg" alt="" />
+            <span className="lcf-exp__num" aria-hidden="true">3</span>
+            <h3 className="lcf-exp__title">Sign language interpreters</h3>
+            <p className="lcf-exp__desc">Ensuring everyone is included.</p>
+          </li>
+          <li className="lcf-exp__item lcf-exp__item--4">
+            <img className="lcf-exp__icon lcf-exp__icon--venue" src="/assets/original-16.svg" alt="" />
+            <span className="lcf-exp__num" aria-hidden="true">4</span>
+            <h3 className="lcf-exp__title">Accessible venue</h3>
+            <p className="lcf-exp__desc">A space designed to accommodate <br />attendees with accessibility needs.</p>
+          </li>
+        </ol>
+
+        <img className="lcf-exp__tree lcf-exp__tree--banner" src="/assets/original-17.svg" alt="" width="63" height="89" />
+        {/* The BRT tows the banner: they move together (see js/lcf.js) */}
+        <div className="lcf-exp__convoy">
+          <div className="lcf-exp__banner" aria-hidden="true">Lagos Career Fest</div>
+          <span className="lcf-exp__tow" aria-hidden="true"></span>
+          <Brt />
+        </div>
+        <img className="lcf-exp__tree lcf-exp__tree--left" src="/assets/original-17.svg" alt="" width="63" height="89" />
+        <img className="lcf-exp__tree lcf-exp__tree--right" src="/assets/original-17.svg" alt="" width="63" height="89" />
+      </div>
+    </section>
+  );
+}
+
+function Speakers() {
+  return (
+    <section className="lcf lcf-spk" aria-labelledby="lcf-spk-title">
+      <div className="lcf-spk__stage">
+        <h2 className="lcf-spk__heading" id="lcf-spk-title">
+          <span className="lcf-spk__meet">Meet the</span>
+          <img className="lcf-spk__voices" src="/assets/speakers-voices.svg" alt="Voices" width="494" height="112" />
+        </h2>
+
+        <ul className="lcf-spk__cards">
+          {speakers.map(({ photo, name, role }, i) => (
+              <li className={`lcf-spk__card lcf-spk__card--${i + 1}`} key={photo}>
+                <img className="lcf-spk__photo" src={photo} alt="" width="895" height="806" />
+                <div className="lcf-spk__panel"><div className="lcf-spk__text">
+                  <h3 className="lcf-spk__name">{withBreaks(name)}</h3>
+                  <p className="lcf-spk__role">{withBreaks(role, "lcf-spk__br", " ")}</p>
+                </div></div>
+              </li>
+            ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Gallery() {
+  return (
+    <section className="lcf lcf-vibe" aria-labelledby="lcf-vibe-title">
+      <div className="lcf-vibe__stage">
+        <h2 className="lcf-vibe__heading" id="lcf-vibe-title">
+          <span className="lcf-vibe__last">Last year was a</span>
+          <img className="lcf-vibe__whole" src="/assets/original-18.svg" alt="Whole vibe" width="868" height="109" />
+        </h2>
+        <p className="lcf-vibe__sub">The people. The connections. <br className="lcf-vibe__sub-br" />The opportunities. <strong>The moments.</strong></p>
+
+        {/* Polaroid carousel (js/lcf.js). Each set holds 12 polaroids. Photos are square-cropped WebP (852px, plus a 480px copy for phones); the placeholder colour shows while each one loads. */}
+        <div className="lcf-vibe__sets" aria-roledescription="carousel">
+            {gallerySets.map(({ id, colours, first }, s) => (
+              <div className={`lcf-vibe__set${s ? " is-off" : ""}`} id={`lcf-vibe-${id}`} role="tabpanel" aria-labelledby={`lcf-vibe-tab-${id}`} aria-hidden={s ? "true" : undefined} key={id}>
+                {colours.map((colour, i) => (
+                  <figure className="lcf-pol" style={{ "--ph": `var(--lcf-ph-${colour})` }} data-index={i} key={i}>
+                    <div className="lcf-pol__photo"><img src={`/assets/original-${first + i}.webp`} width="852" height="846" alt="" loading="lazy" decoding="async" /></div>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        <div className="lcf-vibe__tabs" role="tablist" aria-label="Choose an event">
+          <button className="lcf-vibe__tab" id="lcf-vibe-tab-lagos" type="button" role="tab" aria-selected="true" aria-controls="lcf-vibe-lagos">Lagos career fair</button>
+          <button className="lcf-vibe__tab" id="lcf-vibe-tab-remote" type="button" role="tab" aria-selected="false" aria-controls="lcf-vibe-remote" tabIndex="-1">Remote work fest</button>
+        </div>
+
+        {/* Photo consent notice */}
+        <p className="lcf-vibe__consent">
+          <span className="lcf-vibe__consent-tile"><img src="/assets/original-19.svg" alt="" width="75" height="75" /></span>
+          <strong className="lcf-vibe__consent-head">Photos and videos will be taken at this event.</strong>
+          <span className="lcf-vibe__consent-body">By attending, you consent to their use for promotional and marketing purposes.</span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Ready() {
+  return (
+    <section className="lcf lcf-ready" aria-labelledby="lcf-ready-title">
+      <div className="lcf-ready__stage">
+        <h2 className="lcf-ready__title" id="lcf-ready-title">
+          <img className="lcf-ready__word lcf-ready__word--1" src="/assets/original-20.svg" alt="Ready?" width="619" height="129" />
+          <img className="lcf-ready__word lcf-ready__word--2" src="/assets/original-20.svg" alt="" width="619" height="129" />
+          <img className="lcf-ready__word lcf-ready__word--3" src="/assets/original-20.svg" alt="" width="619" height="129" />
+        </h2>
+        <img className="lcf-ready__badge" src="/assets/original-21.svg" alt="" width="275" height="275" />
+        <img className="lcf-ready__arrow" src="/assets/original-22.svg" alt="" width="261" height="176" />
+        <img className="lcf-ready__marrow" src="/assets/original-23.svg" alt="" width="97" height="299" />
+
+        <p className="lcf-ready__date">11th Dec 2026<br />10:00 AM</p>
+        {/* Phones: the date on one row, as in the hero */}
+        <p className="lcf-ready__mdate">
+          <span>11th Dec 2026</span>
+          <span className="lcf-ready__mdate-divider" aria-hidden="true"></span>
+          <span>10 AM</span>
+        </p>
+        <img className="lcf-ready__pin" src="/assets/original-05.svg" alt="" width="56" height="83" />
+        <a className="lcf-ready__venue" href="https://maps.app.goo.gl/U3LPbroVd2DoL5oi8" target="_blank" rel="noopener">Alpha Hall, <b>Plot A3C <br className="lcf-ready__br-d" />Ikosi Rd</b>, <br className="lcf-ready__br-m" />Oregun, Ikeja <br className="lcf-ready__br-d" />Lagos (DCC Estates)</a>
+
+        {/* Join us live: replaces Register from 11 Dec 2026, 9:00 AM (see lcf-reg-closed script) */}
+        <Register id="ready" modifier="lcf-register--lg" />
+
+        {/* On phones this runs as a ticker; the extra copy (hidden on desktop) makes the loop seamless */}
+        <p className="lcf-ready__tagline">
+          <span className="lcf-ready__tagline-track"><span>New connections</span><i aria-hidden="true"></i><span>Fresh opportunities</span><i aria-hidden="true"></i><span>Great vibes</span><i className="lcf-ready__dup" aria-hidden="true"></i><span className="lcf-ready__dup" aria-hidden="true">New connections</span><i className="lcf-ready__dup" aria-hidden="true"></i><span className="lcf-ready__dup" aria-hidden="true">Fresh opportunities</span><i className="lcf-ready__dup" aria-hidden="true"></i><span className="lcf-ready__dup" aria-hidden="true">Great vibes</span><i className="lcf-ready__dup" aria-hidden="true"></i></span>
+        </p>
+
+        {/* Partners */}
+        <div className="lcf-ready__partners">
+          <h3 className="lcf-ready__partners-head">Our partners</h3>
+          <ul className="lcf-ready__logos">
+            <li><img className="lcf-ready__logo lcf-ready__logo--peak" src="/assets/partner-peak.webp" alt="Peak" width="380" height="326" /></li>
+            <li><img className="lcf-ready__logo lcf-ready__logo--simpli" src="/assets/partner-simpli.webp" alt="Simpli" width="429" height="264" /></li>
+            <li><img className="lcf-ready__logo lcf-ready__logo--ride" src="/assets/partner-ride-share.webp" alt="Ride Share" width="401" height="182" /></li>
+            <li><img className="lcf-ready__logo lcf-ready__logo--lebara" src="/assets/partner-lebara.svg" alt="Lebara" width="326" height="72" /></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PartnerBand() {
+  return (
+    <section className="lcf lcf-band" aria-label="Partner with Lagos Career Fest">
+      <div className="lcf-band__stage">
+        <div className="lcf-band__partner">
+          <p className="lcf-band__ask">Want to partner with us? Send us an <span className="lcf-band__pill">email<svg viewBox="0 0 23.149 18.005" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M20.577 14.147C20.577 14.854 19.998 15.433 19.291 15.433L3.858 15.433C3.151 15.433 2.572 14.854 2.572 14.147L2.572 3.858 10.803 10.031C11.06 10.224 11.317 10.289 11.574 10.289 11.832 10.289 12.089 10.224 12.346 10.031L20.577 3.858ZM21.863 1.029 21.799 0.965C21.091 0.322 20.191 0 19.291 0L3.858 0C2.958 0 2.057 0.322 1.286 1.029 0.45 1.736 0 2.765 0 3.858L0 14.147C0 16.269 1.736 18.005 3.858 18.005L19.291 18.005C21.413 18.005 23.149 16.269 23.149 14.147L23.149 3.858C23.149 2.765 22.699 1.736 21.863 1.029" /></svg></span> via:</p>
+          <span className="lcf-band__email">marketing@jobberman.com</span>
+        </div>
+        {/* Logo with the small danfo, drawn at the old band's size and scaled into place */}
+        <div className="lcf-band__art">
+          <span className="lcf-band__square" aria-hidden="true"></span>
+          <span className="lcf-band__dot" aria-hidden="true"></span>
+          <img className="lcf-band__logo" src="/assets/original-24.svg" alt="Lagos Career Fest" width="607" height="202" />
+          <img className="lcf-band__danfo" src="/assets/original-25.svg" alt="" width="151" height="76" />
+          <span className="lcf-band__line" aria-hidden="true"></span>
+        </div>
+        {/* Safeguarding notice, as on jobberman.com/roundtable */}
+        <p className="lcf-band__safeguard"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 4.5 5.4v5.9c0 4.7 3.2 8.9 7.5 10.2 4.3-1.3 7.5-5.5 7.5-10.2V5.4L12 2.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="m8.6 12.2 2.4 2.4 4.5-4.7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg><span>At Jobberman, your well-being and protection matter. To report any concerns about harm, abuse, exploitation or harassment involving a Jobberman representative, contact us via <a href="mailto:safeguarding@jobberman.com">safeguarding@jobberman.com</a> or call <a href="tel:+2342018880200">02018880200</a>.</span></p>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <section className="lcf lcf-footer">
+    <footer className="jbf">
+      <div className="jbf-top">
+        <a className="jbf-logo" href="https://www.jobberman.com" target="_blank" rel="noopener">
+          <img src="/assets/jobberman-landscape.svg" alt="Jobberman" width="180" height="47" />
+        </a>
+        <ul className="jbf-nav">
+          <li><a href="https://www.jobberman.com/about" target="_blank" rel="noopener">About</a></li>
+          <li><a href="https://www.jobberman.com/companies" target="_blank" rel="noopener">Companies Hiring</a></li>
+          <li><a href="https://www.jobberman.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.jobberman.com/terms" target="_blank" rel="noopener">Terms</a></li>
+          <li><a href="https://www.jobberman.com/account/cv-services" target="_blank" rel="nofollow noopener">AI Career Tool</a></li>
+          <li><a href="https://www.jobberman.com/employer/skills-assessments" target="_blank" rel="noopener">Skills Assessments</a></li>
+          <li><a href="https://static.jobberman.com/Jobberman_Nigeria_Product_Brochure_2025.pdf" target="_blank" rel="noopener noreferrer" download="">Product Brochure</a></li>
+        </ul>
+      </div>
+
+      <div className="jbf-mid">
+        <ul className="jbf-social">
+          <li><a href="https://www.facebook.com/jobbermannigeria" target="_blank" rel="noopener"><img src="/assets/facebook.svg" alt="Follow us on Facebook" width="48" height="48" /></a></li>
+          <li><a href="https://www.instagram.com/jobbermannigeria/" target="_blank" rel="noopener"><img src="/assets/instagram.svg" alt="Follow us on Instagram" width="48" height="48" /></a></li>
+          <li><a href="https://www.linkedin.com/company/jobberman" target="_blank" rel="noopener"><img src="/assets/linkedin.svg" alt="Follow us on LinkedIn" width="48" height="48" /></a></li>
+          <li><a href="https://www.twitter.com/jobbermandotcom" target="_blank" rel="noopener"><img src="/assets/x.svg" alt="Follow us on X" width="48" height="48" /></a></li>
+          <li><a href="https://www.youtube.com/Jobbermandotcom" target="_blank" rel="noopener"><img src="/assets/youtube.svg" alt="Follow us on YouTube" width="48" height="48" /></a></li>
+          <li><a href="https://api.whatsapp.com/send/?phone=2348097202945&text=Hi&type=phone_number&app_absent=0" target="_blank" rel="noopener"><img src="/assets/whatsapp.svg" alt="Chat with us on WhatsApp" width="48" height="48" /></a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.jobberman&utm_source=jobberman.com&utm_campaign=google-play-badge&pcampaignid=MKT-Other-global-all-co-prtnr-py-2artBadge-Mar2515-1" target="_blank" rel="noopener noreferrer"><img src="/assets/google-play.svg" alt="Get it on Google Play" width="48" height="48" /></a></li>
+        </ul>
+
+        <a className="jbf-ndpa" href="https://services.ndpc.gov.ng/portal/?page=verify-c&d=ang41743642653&id=60635&sn=da35b9eb1a73f27543fcfb247660cd9e&t=audit_filing&tp=nwp_audit" target="_blank" rel="noopener">
+          <img src="/assets/ndpa.png" alt="NDPA compliance certificate" />
+        </a>
+      </div>
+
+      <p className="jbf-copy">© 2026 Jobberman</p>
+    </footer>
+    </section>
+  );
+}
+
+function StickyEvent() {
+  return (
+    <div className="lcf-sticky" aria-label="Event details" role="region">
+      <div className="lcf lcf-sticky__frame">
+        <div className="lcf-sticky__bar">
+          {/* Countdown to 11 Dec 2026, 10:00 Lagos time (js/lcf.js) */}
+          <div className="lcf-count" data-lcf-countdown="">
+            <p className="lcf-sr-only">11 December 2026, 10 AM</p>
+            <div className="lcf-count__clock" aria-hidden="true">
+              {["days", "hrs", "mins", "secs"].map((unit, i) => (
+                <React.Fragment key={unit}>
+                  {i > 0 && <span className="lcf-count__sep">:</span>}
+                  <span className="lcf-count__part"><span className="lcf-count__num" data-unit={unit}><span className="lcf-count__d">0</span><span className="lcf-count__d">0</span></span><span className="lcf-count__label">{unit[0].toUpperCase() + unit.slice(1)}</span></span>
+                </React.Fragment>
+              ))}
+              <span className="lcf-count__togo">To go</span>
+            </div>
+            <p className="lcf-count__msg" aria-live="polite"></p>
+          </div>
+          <img className="lcf-sticky__pin" src="/assets/original-05.svg" alt="" width="37" height="55" />
+          <a className="lcf-sticky__venue" href="https://maps.app.goo.gl/U3LPbroVd2DoL5oi8" target="_blank" rel="noopener">Alpha Hall, <b>Plot A3C Ikosi Rd</b>, <br />Oregun, Ikeja Lagos (DCC Estates)</a>
+
+          {/* Join us live: replaces Register from 11 Dec 2026, 9:00 AM (see lcf-reg-closed script) */}
+          <Register id="sticky" modifier="lcf-register--sticky" />
+        </div>
+      </div>
     </div>
   );
 }
 
-const planOptions = [
-  {
-    id: "job",
-    first: "FOR A JOB",
-    accent: "purple",
-    text: "Meet employers, connect with hiring teams and explore career opportunities in person.",
-    action: "REGISTER FOR FREE",
-    href: "https://docs.google.com/forms/d/e/1FAIpQLSeRbq_WbJtG3RZumz0nymk-v7KIssLR65r7WeycyxxmkQdN9A/viewform",
-  },
-  {
-    id: "hire",
-    first: "TO HIRE",
-    accent: "blue",
-    text: "Meet potential candidates, connect with talent and find people who fit your hiring needs.",
-    action: "REQUEST A BOOTH",
-    href: "https://docs.google.com/forms/d/e/1FAIpQLSevAqPwFkeiU02s1sVxe3jyqp2Hk6y8vaQ18wAgaXVGVo9MoQ/viewform",
-  },
-  {
-    id: "exhibit",
-    first: "TO EXHIBIT",
-    accent: "teal",
-    text: "Put your business in the spotlight and connect with attendees at the festival.",
-    action: "REQUEST A SPOT",
-    href: "https://docs.google.com/forms/d/e/1FAIpQLScDvAYrRoGnHCwPuOIiZ3gNKEPDHxjZjnpesDCG4YJy2XXg9g/viewform",
-  },
-];
-
-function Hero() {
-  return <section className="hero" aria-label="Lagos Career Fest">
-    <div className="hero__top">
-      <img className="hero__partners" src="/assets/original-03.svg" alt="Mastercard Foundation in partnership with Jobberman" />
-      <Registration className="hero__register" />
-    </div>
-    <h1 className="hero__logo"><img src="/assets/original-04.svg" alt="Lagos Career Fest" /></h1>
-    <p className="hero__subtitle">Your end-of-year link-up for jobs, talent, business<br className="desktop-break" /> and career opportunities.</p>
-    <div className="hero__vibes">
-      <i className="hero__line hero__line--vibes" aria-hidden="true" />
-      <i className="hero__line hero__line--connections" aria-hidden="true" />
-      <i className="hero__line hero__line--opps" aria-hidden="true" />
-      <span>Good vibes</span><span>New opportunities</span><span>Great connections</span>
-    </div>
-    <div className="event-bar">
-      <strong>11TH DEC 2026<br />10:00 AM</strong>
-      <img className="pin" src="/assets/original-05.svg" alt="" />
-      <a href={MAP_URL} target="_blank" rel="noreferrer">Alpha Hall, Plot A3C Ikosi Rd,<br />Oregun, Ikeja Lagos (DCC Estates)</a>
-    </div>
-  </section>;
-}
-
-function Plan() {
-  const [selected, setSelected] = useState(null);
-  return <section className={`plan${selected ? " plan--selected" : ""}`} aria-label="What is your Fest Plan?">
-    <div className="ticker" aria-hidden="true">{Array.from({ length: 3 }, (_, i) => <span key={i}>FIND YOUR DREAM JOB　 HIRE A GREAT FIT　 SHOWCASE YOUR PRODUCTS　</span>)}</div>
-    <div className="plan__inner">
-      <img className="plan__decor plan__decor--left" src="/assets/original-06.svg" alt="" />
-      <img className="plan__decor plan__decor--right" src="/assets/original-07.svg" alt="" />
-      <img className="plan__bus" src="/assets/original-25.svg" alt="" />
-      <div className="plan__road" aria-hidden="true"><div className="plan__lanes" /></div>
-      <div className="plan__heading"><h2>WHAT IS YOUR<br /><img src="/assets/original-08.svg" alt="Fest Plan" /><b>?</b></h2><p>CLICK/TAP YOUR WINDOW</p></div>
-      <div className="plan__windows">{planOptions.map((option) => <button key={option.id} aria-expanded={selected === option.id} className={`plan__window ${selected === option.id ? "is-selected" : ""}`} onClick={() => setSelected(selected === option.id ? null : option.id)}><span className="plan__script">I am looking</span><svg className="plan__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg><span className="plan__label">{option.first}</span></button>)}</div>
-      {selected && <article className="plan__card"><img src={planCharacters[planOptions.findIndex((option) => option.id === selected)]} alt="" /><p>{planOptions.find((option) => option.id === selected).text}</p><a href={planOptions.find((option) => option.id === selected).href} target="_blank" rel="noreferrer">{planOptions.find((option) => option.id === selected).action}<Arrow /></a></article>}
-    </div>
-  </section>;
-}
-
-function ExperienceConvoy() {
-  const flagSlices = Array.from({ length: 32 }, (_, i) => {
-    const fromTow = (31 - i) / 31;
-    return <span
-      className="experience__slice"
-      key={i}
-      style={{
-        "--i": i,
-        "--amp": (5 * fromTow).toFixed(2),
-        "--lag": (fromTow * 0.7).toFixed(3),
-        "--left": `calc(-${i * 16} * var(--u))`,
-        left: `calc(${i * 16} * var(--u))`,
-        width: "calc(16.6 * var(--u))",
-      }}
-    >
-      <span className="experience__banner-copy">Lagos Career Fest</span>
-    </span>;
-  });
-  return <div className="experience__road-scene" aria-hidden="true">
-    <div className="experience__road-layer">
-      <div className="experience__road experience__road--back" />
-      <div className="experience__road experience__road--front" />
-      <img className="experience__tree experience__tree--banner" src="/assets/original-17.svg" alt="" />
-      <img className="experience__tree experience__tree--left" src="/assets/original-17.svg" alt="" />
-      <img className="experience__tree experience__tree--right" src="/assets/original-17.svg" alt="" />
-      <div className="experience__convoy">
-        <div className="experience__banner is-flag">{flagSlices}</div>
-        <span className="experience__tow" />
-        <img className="experience__bus" src="/assets/lcf-brt.svg" alt="" />
-      </div>
-    </div>
-  </div>;
-}
-
-function Experience() {
-  const benefits = [
-    ["Free buses", "Get to the venue with ease."],
-    ["On-site nursery", "A dedicated space for mothers attending with their babies."],
-    ["Sign language interpreters", "Ensuring everyone is included."],
-    ["Accessible venue", "A space designed to accommodate attendees with accessibility needs."],
-  ];
-  useEffect(() => {
-    const section = document.querySelector(".experience");
-    if (!section) return undefined;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        section.classList.add("is-active");
-        observer.disconnect();
-      }
-    });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-  return <section className="experience">
-    <div className="experience__inner">
-      <h2><span className="experience__make">Make</span><span className="experience__most">THE MOST OF YOUR</span><img src="/assets/original-12.svg" alt="Experience" /></h2>
-      <ol>{benefits.map(([title, copy], i) => <li key={title}><b aria-hidden="true">{i + 1}</b><img src={`/assets/original-${String(i + 13).padStart(2, "0")}.svg`} alt="" /><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
-    </div>
-    <ExperienceConvoy />
-  </section>;
-}
-
-function Gallery() {
-  const [tab, setTab] = useState(0);
-  return <section className="vibe">
-    <div className="vibe__heading"><h2>Last year was a<br /><img src="/assets/original-18.svg" alt="Whole vibe" /></h2><p>The people. The connections.<br />The opportunities.<br /><strong>The moments.</strong></p></div>
-    <div className="gallery" aria-label="Photos from last year">
-      <div className="gallery__stage" role="tabpanel" aria-label={tab === 0 ? "Lagos career fair" : "Remote work fest"}>
-        {galleryImages.slice(tab * 12, tab * 12 + 12).map((src, i) => <div className={`gallery__photo gallery__photo--${i}`} key={`${tab}-${i}`}><img src={src} alt="" /></div>)}
-      </div>
-      <div className="gallery__tabs" role="tablist" aria-label="Choose an event">
-        {["Lagos career fair", "Remote work fest"].map((name, i) => <button role="tab" aria-selected={tab === i} className={tab === i ? "active" : ""} key={name} onClick={() => setTab(i)}>{name}</button>)}
-      </div>
-    </div>
-    <p className="vibe__notice"><img className="vibe__notice-tile" src="/assets/original-19.svg" alt="" /><strong>Photos and videos will be taken at this event.</strong> By attending, you consent to their use for promotional and marketing purposes.</p>
-  </section>;
-}
-
-function Ready() {
-  return <section className="ready">
-    <h2>
-      <img className="ready__word ready__word--1" src="/assets/original-20.svg" alt="Ready?" />
-      <img className="ready__word ready__word--2" src="/assets/original-20.svg" alt="" />
-      <img className="ready__word ready__word--3" src="/assets/original-20.svg" alt="" />
-    </h2>
-    <img className="ready__badge" src="/assets/original-21.svg" alt="" />
-    <img className="ready__arrow" src="/assets/original-22.svg" alt="" />
-    <img className="ready__marrow" src="/assets/original-23.svg" alt="" />
-    <p><strong>11TH DEC 2026</strong><i className="ready__date-divider" aria-hidden="true" /><span>10:00 AM</span></p>
-    <img className="ready__pin" src="/assets/original-05.svg" alt="" />
-    <a className="ready__map" href={MAP_URL} target="_blank" rel="noreferrer">Alpha Hall, <strong>Plot A3C <br className="ready__br-desktop" />Ikosi Rd</strong>, <br className="ready__br-mobile" />Oregun, Ikeja <br className="ready__br-desktop" />Lagos (DCC Estates)</a>
-    <Registration className="ready__register" />
-    <div className="ready__ticker" aria-hidden="true"><span>{"NEW CONNECTIONS　 FRESH OPPORTUNITIES　 GREAT VIBES　".repeat(2)}</span></div>
-  </section>;
-}
-
-function StickyEvent() {
-  const [now, setNow] = useState(Date.now());
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const updateVisibility = () => {
-      const eventBar = document.querySelector(".event-bar");
-      const ready = document.querySelector(".ready");
-      setVisible(Boolean(eventBar && ready && eventBar.getBoundingClientRect().bottom < 0 && ready.getBoundingClientRect().top > window.innerHeight));
-    };
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
-    updateVisibility();
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
-    };
-  }, []);
-
-  const start = Date.parse("2026-12-11T10:00:00+01:00");
-  const end = Date.parse("2026-12-11T16:00:00+01:00");
-  const remaining = Math.max(0, Math.floor((start - now) / 1000));
-  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-  const labels = ["Days", "Hrs", "Mins", "Secs"];
-  const message = now >= end ? "See you next year" : now >= start ? "Happening now" : null;
-
-  return <aside className={`sticky-event${visible ? " is-shown" : ""}`} aria-label="Event details" role="region">
-    <div className="sticky-event__bar">
-      <div className={`sticky-event__count${message ? " is-message" : ""}`} aria-label="Countdown to 11 December 2026, 10 AM">
-        {message ? <span className="sticky-event__message">{message}</span> : <div className="sticky-event__clock">
-          {values.map((value, i) => <React.Fragment key={labels[i]}>
-            {i > 0 && <span className="sticky-event__separator">:</span>}
-            <span className="sticky-event__part"><span className="sticky-event__digits">{String(value).padStart(2, "0").split("").map((digit, j) => <span className="sticky-event__digit" key={j}>{digit}</span>)}</span><span className="sticky-event__label">{labels[i]}</span></span>
-          </React.Fragment>)}
-          <span className="sticky-event__togo">To go</span>
-        </div>}
-      </div>
-      <img className="sticky-event__pin" src="/assets/original-05.svg" alt="" />
-      <a className="sticky-event__map" href={MAP_URL} target="_blank" rel="noreferrer">Alpha Hall, <b>Plot A3C Ikosi Rd</b>,<br />Oregun, Ikeja Lagos (DCC Estates)</a>
-      <Registration className="register--sticky" />
-    </div>
-  </aside>;
-}
-
-const footerLinks = [
-  ["About", "https://www.jobberman.com/about"],
-  ["Companies Hiring", "https://www.jobberman.com/companies"],
-  ["Privacy Policy", "https://www.jobberman.com/privacy-policy"],
-  ["Terms", "https://www.jobberman.com/terms"],
-  ["AI Career Tool", "https://www.jobberman.com/account/cv-services"],
-  ["Skills Assessments", "https://www.jobberman.com/employer/skills-assessments"],
-  ["Product Brochure", "https://static.jobberman.com/Jobberman_Nigeria_Product_Brochure_2025.pdf"],
-];
-const socialLinks = [
-  ["Facebook", "https://www.facebook.com/jobbermannigeria", "facebook.svg"],
-  ["Instagram", "https://www.instagram.com/jobbermannigeria/", "instagram.svg"],
-  ["LinkedIn", "https://www.linkedin.com/company/jobberman", "linkedin.svg"],
-  ["X", "https://www.twitter.com/jobbermandotcom", "x.svg"],
-  ["YouTube", "https://www.youtube.com/Jobbermandotcom", "youtube.svg"],
-  ["WhatsApp", "https://api.whatsapp.com/send/?phone=2348097202945&text=Hi&type=phone_number&app_absent=0", "whatsapp.svg"],
-  ["Google Play", "https://play.google.com/store/apps/details?id=com.jobberman&utm_source=jobberman&utm_campaign=google-play-badge", "google-play.svg"],
-];
-
-function Footer() {
-  return <>
-    <section className="partner-band"><p>Want to partner with us? Send us an <a href="mailto:marketing@jobberman.com">email <Arrow /></a> via:</p><a className="partner-band__address" href="mailto:marketing@jobberman.com">marketing@jobberman.com</a><img className="partner-band__logo" src="/assets/original-24.svg" alt="Lagos Career Fest" /><img className="partner-band__danfo" src="/assets/original-25.svg" alt="" /><p className="partner-band__safeguard"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 4.5 5.4v5.9c0 4.7 3.2 8.9 7.5 10.2 4.3-1.3 7.5-5.5 7.5-10.2V5.4L12 2.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="m8.6 12.2 2.4 2.4 4.5-4.7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg><span>At Jobberman, your well-being and protection matter. To report any concerns about harm, abuse, exploitation or harassment involving a Jobberman representative, contact us via <a href="mailto:safeguarding@jobberman.com">safeguarding@jobberman.com</a> or call <a href="tel:02018882000">02018882000</a>.</span></p></section>
-    <footer className="footer">
-      <a href="https://www.jobberman.com/" className="footer__logo"><img src="/assets/jobberman-landscape.svg" alt="Jobberman" /></a>
-      <nav>{footerLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</nav>
-      <div className="footer__social">{socialLinks.map(([label, href, icon]) => <a href={href} aria-label={label === "WhatsApp" ? "Chat with us on WhatsApp" : label === "Google Play" ? "Get it on Google Play" : `Follow us on ${label}`} key={label}><img src={`/assets/${icon}`} alt="" /></a>)}</div>
-      <a className="footer__ndpa" href="https://services.ndpc.gov.ng/portal/?page=verify-c&d=ang41743642653&id=60635&sn=da35b9eb1a73f27543fcfb247660cd9e&t=audit_filing&tp=nwp_audit"><img src="/assets/ndpa.png" alt="NDPA compliance certificate" /></a>
-      <p>© 2026 Jobberman</p>
-    </footer>
-  </>;
-}
+const COOKIE_KEY = "career-fest-cookie-consent";
 
 function CookieBanner() {
-  const [visible, setVisible] = useState(() => !localStorage.getItem("career-fest-cookie-consent"));
-  const dismiss = () => { localStorage.setItem("career-fest-cookie-consent", "dismissed"); setVisible(false); };
+  const [visible, setVisible] = useState(() => {
+    try { return !localStorage.getItem(COOKIE_KEY); } catch { return true; }
+  });
+  const dismiss = () => {
+    try { localStorage.setItem(COOKIE_KEY, "dismissed"); } catch { /* storage blocked */ }
+    setVisible(false);
+  };
   if (!visible) return null;
-  return <aside className="cookie" aria-label="Cookie consent"><p>This website uses cookies that are necessary to deliver an enjoyable experience and ensure its correct functionality and cannot be turned off. Optional cookies are used to improve the page with analytics, by clicking “Yes, I accept” you consent to this use of cookies. <a href="https://www.jobberman.com/terms">Learn more</a></p><div><button onClick={dismiss}>I DO NOT ACCEPT</button><button onClick={dismiss}>YES, I ACCEPT</button></div></aside>;
+  return (
+    <div className="snackbar" role="region" aria-label="Cookie consent">
+      <p className="snackbar-content">This website uses cookies that are necessary to deliver an enjoyable experience and ensure its correct functionality and cannot be turned off. Optional cookies are used to improve the page with analytics, by clicking “Yes, I accept” you consent to this use of cookies. <a target="_blank" rel="noopener" className="snackbar-link" href="https://www.jobberman.com/terms">Learn more</a></p>
+      <div className="snackbar-btn-group">
+        <button className="snackbar-btn snackbar-btn-default" onClick={dismiss}>I do not accept</button>
+        <button className="snackbar-btn snackbar-btn-cta" onClick={dismiss}>Yes, I accept</button>
+      </div>
+      <div style={{ clear: "both" }} />
+    </div>
+  );
 }
 
 function App() {
-  return <><main><Hero /><Plan /><Experience /><Gallery /><Ready /><Footer /></main><StickyEvent /><CookieBanner /></>;
+  // The sections never re-render, so the page script can drive their DOM directly
+  useEffect(initCareerFest, []);
+  return (
+    <>
+      <main>
+        <Hero />
+        <Plan />
+        <Experience />
+        <Speakers />
+        <Gallery />
+        <Ready />
+        <PartnerBand />
+        <Footer />
+      </main>
+      <StickyEvent />
+      <CookieBanner />
+    </>
+  );
 }
 
+watchRegistrationClose();
 createRoot(document.getElementById("root")).render(<App />);
