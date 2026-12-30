@@ -1,522 +1,2958 @@
-@font-face{font-family:"Monument Extended";src:url("/assets/original-font-01.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Monument Extended";src:url("/assets/original-font-02.woff2") format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Rizaldi Script";src:url("/assets/original-font-03.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Oktika Flores";src:url("/assets/original-font-04.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Montserrat;src:url("/assets/montserrat-latin.woff2") format("woff2");font-weight:700 900;font-display:swap}
-@font-face{font-family:"Open Sans";src:url("/assets/open-sans-latin.woff2") format("woff2");font-weight:300 800;font-display:swap}
-:root{font-family:"Open Sans",sans-serif;color:#07287c;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400;background:#fff;--blue:#004ab9;--navy:#07287c;--yellow:#f5af02;--pink:#ea5b60;--teal:#4ba6b5;--purple:#7b39ed}
-*{box-sizing:border-box}
-html{min-width:320px;scroll-behavior:smooth}
-body{margin:0;min-width:320px}
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-a{color:inherit}
-main{width:100%;overflow:hidden}
-.wordmark{font-family:Montserrat,sans-serif;font-weight:900;text-transform:uppercase}
-.hero{height:1136px;max-height:100vh;min-height:720px;position:relative;overflow:hidden;text-align:center;padding:80px max(6.2vw,40px) 0;color:var(--navy);background:#e5f5fd url("/assets/originaxl-01.webp") center top/100% auto no-repeat}
-.hero:before{display:none}
-.hero__top,.hero__logo,.hero__subtitle,.hero__vibes,.event-bar{position:relative;z-index:1}
-.hero__top{display:flex;align-items:flex-start;justify-content:space-between}
-.partners-mark{display:flex;align-items:center;gap:12px;color:#141824;font-size:10px;line-height:1.15;text-align:left}
-.mastercard-mark{display:flex;position:relative;width:52px;height:40px}
-.mastercard-mark i{width:31px;height:31px;border-radius:50%;background:#e11c2a;display:block}
-.mastercard-mark i+i{background:#ff9b00;margin-left:-9px;mix-blend-mode:multiply}
-.partners-mark>span:not(.partnership){align-self:flex-end;margin-left:-64px;padding-bottom:0;transform:translateY(17px)}
-.partnership{font-size:8px;line-height:1.5;margin-left:24px;white-space:nowrap}
-.partnership strong{display:inline-block;font-size:22px;letter-spacing:-1.6px;line-height:1.15;font-weight:600}
-.register{position:relative;z-index:5}
-.register__toggle{border:0;background:#073fba;color:#fff;min-height:53px;padding:0 18px;font:900 14px Montserrat,sans-serif;display:flex;gap:12px;align-items:center;justify-content:center;letter-spacing:-.4px}
-.register__toggle svg,.plan__card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-.register__menu{position:absolute;right:0;top:calc(100% + 6px);min-width:200px;background:#fff;box-shadow:0 8px 24px #001c5330;padding:16px;display:grid;gap:10px;text-align:left}
-.register__menu span{font:700 11px Montserrat,sans-serif}
-.register__menu a{font:800 13px Montserrat,sans-serif;text-decoration:none}
-.hero__logo{width:min(720px,72vw);height:235px;margin:58px auto 10px;position:relative;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:1fr 1fr;align-items:end}
-.hero__subtitle{font-size:20px;line-height:1.45;margin:22px auto 0;color:#455875}
-.hero__vibes{display:flex;position:absolute;top:84%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center;gap:12px;width:75%;font-weight:700;color:white}
-.hero__vibes span{padding:10px 24px;border:2px solid white;border-radius:30px;background:var(--pink);transform:rotate(-18deg);white-space:nowrap}
-.hero__vibes span:nth-of-type(2){background:#00aab6;transform:rotate(12deg)}
-.hero__vibes span:nth-of-type(3){background:#7938df;transform:rotate(-2deg)}
-.event-bar{position:absolute;bottom:15%;left:6.2%;right:6.2%;min-height:75px;border:5px solid white;background:#103d98;color:white;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;font:700 14px/1.35 Montserrat,sans-serif}
-.event-bar>strong{font-size:16px}.event-bar a{text-decoration:none}.pin{width:18px;height:26px;object-fit:contain}
-.plan{background:#fbb900;min-height:1009px;position:relative;overflow:hidden;color:var(--navy);padding:72px 5%}
-.ticker{position:absolute;inset:22px 0 auto;white-space:nowrap;overflow:hidden;font:900 20px Montserrat,sans-serif;color:var(--navy)}
-.ticker span{display:inline-block;animation:marquee 35s linear infinite}
-.plan__inner{max-width:1180px;margin:80px auto 0;position:relative;min-height:650px;display:flex;align-items:center;justify-content:space-between;gap:40px}
-.plan__heading{background:var(--navy);color:#fff;padding:36px 32px;transform:rotate(-3deg);text-align:center;min-width:350px}
-.plan__heading h2{margin:0;font:800 34px/1 "Monument Extended",Montserrat,sans-serif}.plan__heading h2 img{display:block;width:100%;height:auto;margin:8px auto}.plan__heading b{color:#ed5168}.plan__heading p{margin:14px 0 0;font:800 11px "Monument Extended",Montserrat,sans-serif;letter-spacing:2px}
-.plan__windows{display:grid;gap:22px;width:48%}
-.plan__window{width:100%;min-height:112px;background:#fff;border:4px solid var(--navy);padding:15px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;color:var(--navy)}
-.plan__window .plan__script{color:var(--navy);font:400 20px/1 "Rizaldi Script",cursive}
-.plan__window .plan__chevron{width:20px;height:20px;grid-column:2;grid-row:1/3}
-.plan__window .plan__label{grid-column:1;grid-row:2;padding:7px 12px;color:#fff;font:900 13px/1 Montserrat,sans-serif;text-transform:uppercase;width:max-content;background:var(--purple)}
-.plan__window:nth-child(2) .plan__label{background:#1742a4}.plan__window:nth-child(3) .plan__label{background:#08acae}.plan__window.is-selected{outline:5px solid #fff}
-.plan__card{position:absolute;bottom:22px;right:0;width:48%;background:#fff;padding:24px 30px;box-shadow:0 12px 32px #04225130;z-index:2}.plan__card p{margin:0 0 15px;color:#28334c;line-height:1.6}.plan__card a{display:flex;align-items:center;justify-content:space-between;background:#0d3d9b;color:#fff;text-decoration:none;padding:14px 16px;font:800 13px Montserrat,sans-serif}
-.experience{background:#e8f5fb;color:var(--navy);min-height:899px;position:relative;overflow:hidden;padding:70px 7%}
-.experience__inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:55px;position:relative;z-index:1}
-.experience h2{font:800 38px/1.05 "Monument Extended",Montserrat,sans-serif;margin:0}.experience h2 em{font:400 46px/1 "Rizaldi Script",cursive}.experience h2 img{display:block;width:min(340px,100%);height:auto;margin-top:8px}
-.experience ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
-.experience li{display:flex;gap:16px;align-items:flex-start}.experience li>b{flex:none;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 18px Montserrat,sans-serif}
-.experience h3{margin:2px 0 7px;font:800 17px Montserrat,sans-serif}.experience li p{margin:0;font-size:14px;line-height:1.55;color:#42516d}
-.experience__graphic{grid-column:1/3;display:flex;align-items:center;justify-content:center;height:390px;gap:30px;margin-top:24px}
-.experience__graphic img{width:25%;max-height:100%;object-fit:contain}
-.experience__graphic img:nth-child(2){transform:translateY(-28px)}.experience__graphic img:nth-child(3){transform:translateY(17px)}
-.experience__road-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;--u:min(.75px,.052083vw)}
-.experience__road-layer{position:absolute;inset:0}
-.experience__road{position:absolute;height:1px;background:rgba(12,17,83,.64)}
-.experience__road--back{top:calc(1116 * var(--u));left:0;right:0}
-.experience__road--front{top:calc(1168.5 * var(--u));left:calc(204.5 * var(--u));width:calc(1511 * var(--u));height:1px;background:rgba(12,17,83,.74)}
-.experience__tree{position:absolute;z-index:3;display:block;width:calc(52 * var(--u));height:auto;bottom:calc(600 * var(--u));opacity:.96}
-.experience__tree--banner{left:calc(224 * var(--u));top:calc(762 * var(--u));width:calc(44 * var(--u))}
-.experience__tree--left{left:calc(107 * var(--u));top:calc(780 * var(--u));width:calc(53 * var(--u));opacity:1}
-.experience__tree--right{left:calc(1388 * var(--u));top:calc(781 * var(--u));width:calc(52 * var(--u));opacity:1}
-.experience__convoy{position:absolute;z-index:2;left:calc(102 * var(--u));bottom:calc(430 * var(--u));display:flex;align-items:flex-end;animation:experience-drive 13.567s infinite linear;animation-play-state:paused}
-.experience.is-active .experience__convoy{animation-play-state:running}
-.experience__flag{display:flex;align-items:flex-end;position:relative;z-index:2;height:calc(46 * var(--u));margin-right:calc(16 * var(--u));overflow:hidden}
-.experience__flag-slice{display:flex;align-items:flex-end;position:relative;height:100%;width:calc(16 * var(--u));box-sizing:border-box;animation:wave-slice 2.7s ease-in-out infinite alternate;animation-delay:calc(var(--slice-index) * 0.06s)}
-.experience__flag-slice:nth-child(odd){background:#0b48c4}.experience__flag-slice:nth-child(even){background:#fff}.experience__flag-copy{font:900 10px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;position:absolute;inset:auto auto 14px 7px;white-space:nowrap;color:#fff;transform:rotate(-90deg) translateY(4px);transform-origin:left bottom;opacity:.9}.experience__flag-slice:nth-child(even) .experience__flag-copy{color:#0c1153}
-.experience__tow{display:block;width:calc(22 * var(--u));height:calc(62 * var(--u));border-left:2px solid #4770d7;border-top:2px solid #4770d7;align-self:flex-start;transform:translateY(calc(4 * var(--u)))}
-.experience__bus{display:block;width:calc(397 * var(--u));height:auto;position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgba(0,0,0,.12))}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes wave-slice{0%{transform:translateY(calc(var(--wave-amplitude) * 1px))}100%{transform:translateY(calc(var(--wave-amplitude) * -1px))}}
-@keyframes plan-road-move{to{background-position-x:calc(-176 * var(--road-unit))}}
-.vibe{padding:74px 7% 82px;background:#fefcf2;position:relative}
-.vibe__heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;max-width:1160px;margin:0 auto 34px}
-.vibe__heading h2{margin:0;display:flex;flex-direction:column;align-items:flex-start;font:800 40px/1 "Monument Extended",Montserrat,sans-serif}.vibe__heading h2 img{display:block;width:min(325px,100%);height:auto;margin-top:10px}
-.vibe__heading p{margin:0;font-size:17px;line-height:1.5;text-align:right;color:#0d2d7c}
-.vibe__heading p strong{font-family:Montserrat,sans-serif}
-.gallery{max-width:1160px;margin:0 auto;position:relative}
-.gallery__stage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px;min-height:520px}
-.gallery__photo{background:#dbf2ff;border-radius:18px;overflow:hidden;box-shadow:0 10px 16px rgba(9,32,111,.12)}
-.gallery__photo img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery__photo--0,.gallery__photo--2,.gallery__photo--4,.gallery__photo--6,.gallery__photo--8,.gallery__photo--10,.gallery__photo--12,.gallery__photo--14,.gallery__photo--16,.gallery__photo--18,.gallery__photo--20,.gallery__photo--22{transform:translateY(18px)}
-.gallery__photo--1,.gallery__photo--3,.gallery__photo--5,.gallery__photo--7,.gallery__photo--9,.gallery__photo--11,.gallery__photo--13,.gallery__photo--15,.gallery__photo--17,.gallery__photo--19,.gallery__photo--21,.gallery__photo--23{transform:translateY(-12px)}
-.gallery__tabs{display:flex;justify-content:center;gap:16px;margin-top:20px}
-.gallery__tabs button{padding:12px 18px;border:2px solid var(--navy);background:#fff;border-radius:20px;font:700 13px Montserrat,sans-serif;color:var(--navy)}
-.gallery__tabs button.active{background:#0f479d;color:#fff}
-.vibe__notice{max-width:1100px;margin:30px auto 0;padding:14px 18px 14px 54px;position:relative;background:rgba(255,255,255,.75);border:1px solid rgba(7,40,124,.14);border-radius:14px;font-size:14px;line-height:1.7;color:#0d2d7c}
-.vibe__notice-tile{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:30px;height:30px}
-.ready{position:relative;background:#0c1153;color:#fff}
-.ready h2{position:absolute;inset:0;margin:0;pointer-events:none}
-.ready__word,.ready__badge,.ready__arrow,.ready__marrow,.ready__pin{position:absolute;height:auto}
-.ready__word{left:50%;width:min(57.2vw,618px);transform:translateX(-50%)}
-.ready__word--1{top:9%}
-.ready__word--2{top:22%;opacity:.6}
-.ready__word--3{top:35%;opacity:.3}
-.ready__badge{top:21.5%;left:37.4%;width:min(25.4vw,275px);animation:ready-spin 12s linear infinite}
-.ready__arrow{top:41%;left:55%;width:min(24vw,260px)}
-.ready__marrow{top:30.7%;left:45.6%;width:min(9vw,97px)}
-.ready>p{position:absolute;top:71.7%;left:15%;margin:0;color:#fff;font-size:clamp(13px,4.3vw,46px);gap:5vw}
-.ready__map{position:absolute;top:77.7%;left:15%;width:70%;margin:0;color:#fff;text-align:left;font-size:clamp(10px,3vw,32px)}
-.ready__br-mobile{display:none}
-.ready__pin{top:78.6%;left:15.4%;width:min(2.3vw,56px)}
-.ready__register{position:absolute;top:55.1%;left:10.8%;width:78.2%;margin:0}
-.ready__register .register__toggle{width:100%;min-width:0;min-height:57px;font-size:clamp(11px,3vw,24px)}
-.ready__ticker{height:48px;padding:15px 0;overflow:hidden}
-.ready__ticker span{display:block;width:max-content;animation:ready-ticker 14s linear infinite}
-.partner-band{background:#07287c;color:#fff}
-.partner-band p>a{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:22px;background:#004ab9;color:#fff}
-.partner-band__address{color:#fff}
-.partner-band__danfo{position:absolute;height:auto}
-.vibe__notice{position:relative;text-align:left;padding-left:50px}
-.vibe__notice-tile{position:absolute;top:0;left:0;width:40px;height:40px}
-.sticky-event{position:fixed;z-index:19;right:0;bottom:0;left:0;height:0;pointer-events:none}
-.sticky-event__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
-.sticky-event__bar{position:absolute;left:50%;bottom:16px;display:flex;align-items:center;width:min(calc(100vw - 32px),1200px);height:80px;padding:0 18px;background:#07287c;box-shadow:0 8px 24px #0c115347;color:#fff;opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:opacity .35s,transform .35s,visibility .35s;pointer-events:none}
-.sticky-event.is-shown .sticky-event__bar{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
-.sticky-event__count{position:relative;display:flex;align-items:flex-start;gap:2px;min-width:245px;font-family:"Monument Extended",Montserrat,sans-serif}
-.sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:40px}
-.sticky-event__part strong{font-size:24px;font-weight:400;line-height:1}
-.sticky-event__part small{margin-top:5px;font:700 8px/1 "Open Sans",sans-serif;letter-spacing:1px;text-transform:uppercase}
-.sticky-event__separator{font-size:20px;line-height:1}
-.sticky-event__togo{position:absolute;top:0;right:0;padding:5px 9px;border-radius:20px;background:#0b1a67;font-size:9px}
-.sticky-event__pin{width:17px;height:25px;margin:0 12px;object-fit:contain}
-.sticky-event__map{color:#fff;font:700 12px/1.35 Montserrat,sans-serif;text-decoration:none}
-.register--sticky{margin-left:auto}
-.register--sticky .register__toggle{width:220px;min-height:48px;background:#e53238;font-size:13px}
-@keyframes ready-spin{to{transform:rotate(360deg)}}
-@keyframes ready-ticker{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ready__badge,.ready__ticker span{animation:none}}
-@media(min-width:561px) and (max-width:900px){.experience__road-layer{translate:-213.1px 171.4px}}
-@media(prefers-reduced-motion:reduce){.experience__flag-slice{animation:none}}
-@keyframes experience-drive{
-  0%{transform:translateX(calc(-2200 * var(--u)))}
-  100%{transform:translateX(calc(2200 * var(--u)))}
-}
-@keyframes experience-drive-mobile{
-  0%{transform:translateX(calc(-2200 * var(--u)))}
-  100%{transform:translateX(calc(2800 * var(--u)))}
-}
-@media(max-width:900px){.experience__convoy{animation-name:experience-drive-mobile;animation-duration:13.567s}}
-@media(prefers-reduced-motion:reduce){.experience__convoy,.plan__lanes{animation:none}}
-@media(max-width:560px){
-  .experience__road-scene{--u:calc(min(100vw,560px)*.000926)}
-  .experience__road-layer{--u:calc(min(100vw,560px)*.000926);translate:-38.05vw 30.615vw}
-  .experience__road--back{left:calc(min(100vw,560px)*-1.53846);right:calc(min(100vw,560px)*-1.53846);top:calc(1128.5 * var(--u))}
-  .experience__road--front{left:calc(544 * var(--u));width:calc(812 * var(--u));top:calc(1167.5 * var(--u))}
-  .experience__tree--banner{left:calc(629 * var(--u));top:calc(1075.5 * var(--u));width:calc(37.7 * var(--u))}
-  .experience__tree--left{display:none}
-  .experience__tree--right{left:calc(1203 * var(--u))}
-  .experience__flag,.experience__tow,.experience__bus{--u:calc(min(100vw,560px)*.000926)}
-  .ready{height:136.8vw;min-height:0;padding:0}
-  .ready h2 .ready__word{width:57.28vw}
-  .ready__word--1{top:12.23vw}
-  .ready__word--2{top:30.28vw}
-  .ready__word--3{top:48.33vw}
-  .ready__badge{top:29.5vw;left:37.4vw;width:25.4vw}
-  .ready__arrow{display:none}
-  .ready__marrow{top:42vw;left:45.6vw;width:9vw}
-  .ready>p{top:98.2vw;left:0;right:0;gap:2.451vw;font-size:4.467vw;font-weight:400;line-height:17.42px}
-  .ready__date-divider{width:1.2px;height:15.4px;background:#fff;flex:none}
-  .ready__map{top:106.4vw;left:15.1vw;width:72vw;font-size:4.103vw;font-weight:500;line-height:5.487vw;letter-spacing:-.15px;text-indent:20.5px}
-  .ready__br-desktop{display:none}
-  .ready__br-mobile{display:inline}
-  .ready__pin{top:107.7vw;left:15.4vw;width:2.3vw}
-  .ready__register{top:75.4vw;left:10.8vw;width:78.2vw}
-  .ready__register .register__toggle{min-height:57px;font-size:3vw}
-  .ready__ticker{top:124.6vw;bottom:auto;height:5.33vw;padding:0;font-size:5.323vw;line-height:1}
-  .partner-band{height:45.6vw;min-height:0;padding:0;display:block;overflow:hidden}
-  .partner-band p{position:relative;z-index:1;font-size:6.67vw;line-height:1.15;font-weight:800;letter-spacing:-.15px;color:#fff}
-  .partner-band p>a{position:absolute;left:50%;bottom:9.8vw;transform:translateX(-50%);padding:0 18px;height:33px;font-size:3.98vw;line-height:1;white-space:nowrap}
-  .partner-band__address{position:absolute;left:50%;top:28vw;transform:translateX(-50%);display:block;font-size:4.9vw;line-height:1.2;letter-spacing:-.15px}
-  .partner-band__logo{position:absolute;left:50%;top:7.8vw;transform:translateX(-50%);width:min(40vw,220px)}
-  .partner-band__danfo{left:calc(50% - 25vw);bottom:0;width:50vw}
-  .footer{height:726px;min-height:726px}
-  .footer__logo{width:62vw}
-  .footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
-  .footer__social{padding:0 26px}
-  .footer__ndpa{margin-top:8px}
+/* Google Fonts used by the page, self-hosted (latin) */
+@font-face { font-family: "Montserrat"; src: url("/assets/montserrat-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("/assets/open-sans-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/plus-jakarta-sans-latin.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("/assets/roboto-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Page defaults that the no-code platform applied around the design */
+@media screen and (max-width: 400px) { :root { font-size: 4vw; } }
+@media screen and (min-width: 768px) and (max-width: 1200px) { :root { font-size: 1.33vw; } }
+* { box-sizing: border-box; }
+body { margin: 0; width: 100%; font-family: "Open Sans"; font-weight: 400; background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+a { text-decoration: none; color: inherit; }
+a:not(.btn):hover { text-decoration: underline; }
+p, h1, h2, h3, h4, h5, h6 { margin: 0; font-size: inherit; font-weight: inherit; }
+p { word-wrap: break-word; }
+h1 > span, h2 > span, h3 > span { display: block; word-wrap: break-word; }
+ol, ul { padding-left: 2.5rem; margin: .625rem 0; }
+
+/* ==========================================================================
+   Lagos Career Fest - shared styles
+   Shared by every section.
+   Every section reuses these fonts, colours and the --u scaling unit.
+   ========================================================================== */
+
+
+/* Embedded images used more than once */
+:root {
+  --lcf-img-0: url("/assets/originaxl-01.webp");
 }
 
-@media(min-width:901px){
-  :root{--u:min(.75px,calc(100vw / 1920));--wide-shift:max(0px,calc((100vw - 1440px) / 2))}
-  .hero{height:calc(1530 * var(--u));max-height:none;min-height:0;padding:0;overflow:hidden}
-  .hero__top{position:absolute;inset:0;display:block}
-  .hero__partners{position:absolute;left:calc(119 * var(--u));top:calc(107 * var(--u));width:calc(323 * var(--u));height:auto}
-  .hero__register{position:absolute;right:calc(119 * var(--u));top:calc(119 * var(--u));width:calc(360 * var(--u))}
-  .hero__register .register__toggle{width:100%;height:calc(72 * var(--u));padding:0 calc(20 * var(--u));font-size:calc(20.6 * var(--u))}
-  .hero__logo{position:absolute;left:calc(490 * var(--u));top:calc(267 * var(--u));width:calc(940 * var(--u));height:calc(313 * var(--u));margin:0;display:block}
-  .hero__logo img{display:block;width:100%;height:auto}
-  .hero__subtitle{position:absolute;top:calc(599 * var(--u));left:0;right:0;margin:0;font-size:calc(31 * var(--u));line-height:calc(42 * var(--u))}
-  .hero__vibes{position:absolute;inset:0;display:block;width:100%;left:0;right:0;top:0;bottom:0;transform:none}
-  .hero__line{position:absolute;width:max(1px,calc(1.5 * var(--u)));background:var(--navy);transform-origin:top}
-  .hero__line--vibes{left:calc(683 * var(--u));top:calc(656 * var(--u));height:calc(190 * var(--u))}
-  .hero__line--connections{left:calc(960 * var(--u));top:calc(694 * var(--u));height:calc(298 * var(--u))}
-  .hero__line--opps{left:calc(1241 * var(--u));top:calc(656 * var(--u));height:calc(134 * var(--u))}
-  .hero__vibes span{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border-width:calc(3 * var(--u));font-size:calc(27.7 * var(--u));line-height:1}
-  .hero__vibes span:nth-of-type(1){left:calc(557 * var(--u));top:calc(848 * var(--u));width:calc(250 * var(--u));height:calc(66 * var(--u));transform:rotate(-1deg)}
-  .hero__vibes span:nth-of-type(2){left:calc(1060 * var(--u));top:calc(790 * var(--u));width:calc(363 * var(--u));height:calc(70 * var(--u));transform:rotate(0)}
-  .hero__vibes span:nth-of-type(3){left:calc(788 * var(--u));top:calc(992 * var(--u));width:calc(343 * var(--u));height:calc(73 * var(--u));transform:rotate(0)}
-  .event-bar{left:calc(115 * var(--u));right:auto;top:calc(1297 * var(--u));bottom:auto;width:calc(1690 * var(--u));height:calc(246 * var(--u));min-height:0;padding:0 calc(80 * var(--u));border-width:calc(7 * var(--u));gap:calc(20 * var(--u));font-size:calc(18 * var(--u));transform:rotate(-1.22deg)}
-  .event-bar>strong{font-size:calc(21 * var(--u))}
-  .pin{width:calc(24 * var(--u));height:calc(36 * var(--u))}
 
-  .plan{height:calc(1360 * var(--u));min-height:0;padding:0;background:#e5f5fd}
-  .ticker{top:auto;bottom:calc(95 * var(--u));font-size:calc(28 * var(--u))}
-  .plan__inner{position:absolute;inset:0;max-width:none;min-height:0;margin:0;display:block}
-  .plan__decor{position:absolute;z-index:0;height:auto;pointer-events:none}
-  .plan__decor--left{left:calc(90 * var(--u));top:calc(740 * var(--u));width:calc(101 * var(--u))}
-  .plan__decor--right{right:calc(120 * var(--u));top:calc(720 * var(--u));width:calc(108 * var(--u))}
-  .plan__bus{position:absolute;left:calc(-34.7 * var(--u));top:calc(-6.3 * var(--u));z-index:1;width:calc(2015.8 * var(--u));height:calc(937.3 * var(--u));object-fit:fill;transform:rotate(-1.22deg)}
-  .plan__road{position:absolute;left:calc(-69 * var(--u));top:calc(720 * var(--u));width:calc(2058 * var(--u));height:calc(640 * var(--u));z-index:0;overflow:hidden;background:#0c1153;transform:rotate(-1.17deg);transform-origin:center}
-  .plan__lanes{position:absolute;left:0;right:0;top:calc(68 * var(--u));height:calc(22 * var(--u));--road-unit:var(--u);background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
-  .plan__wheel{position:absolute;top:calc(1020 * var(--u));width:calc(110 * var(--u));height:calc(110 * var(--u));border:calc(12 * var(--u)) solid #0c1153;border-radius:50%;background:#f5af02}
-  .plan__wheel--left{left:calc(215 * var(--u))}
-  .plan__wheel--right{right:calc(210 * var(--u))}
-  .plan__heading{position:absolute;left:calc(542 * var(--u));top:calc(290 * var(--u));z-index:2;width:calc(836 * var(--u));height:calc(323 * var(--u));min-width:0;padding:calc(45 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));transform:rotate(-1.2deg)}
-  .plan__heading h2{position:relative;font-size:calc(64.1 * var(--u));font-weight:400;line-height:1}
-  .plan__heading h2 img{width:calc(760 * var(--u));margin:calc(14 * var(--u)) 0 0 calc(16 * var(--u))}
-  .plan__heading h2 b{position:absolute;left:calc(750 * var(--u));top:calc(75 * var(--u));font:800 calc(80 * var(--u))/1 "Monument Extended",Montserrat,sans-serif}
-  .plan__heading p{position:absolute;left:0;right:0;top:calc(255 * var(--u));margin:0;font-size:calc(20 * var(--u));letter-spacing:calc(2 * var(--u))}
-  .plan__windows{position:absolute;inset:0;display:block;width:auto}
-  .plan__window{position:absolute;z-index:2;min-height:0;padding:calc(16 * var(--u));border-width:calc(5 * var(--u));}
-  .plan__window:nth-child(1){left:calc(210 * var(--u));top:calc(63 * var(--u));width:calc(481 * var(--u));height:calc(239 * var(--u))}
-  .plan__window:nth-child(2){left:calc(733 * var(--u));top:calc(52 * var(--u));width:calc(468 * var(--u));height:calc(237 * var(--u))}
-  .plan__window:nth-child(3){left:calc(1275 * var(--u));top:calc(40 * var(--u));width:calc(496 * var(--u));height:calc(239 * var(--u))}
-  .plan__window .plan__script{position:absolute;left:calc(85.9 * var(--u));top:calc(46.1 * var(--u));color:var(--navy);font:400 calc(80.4 * var(--u))/1 "Rizaldi Script",cursive;white-space:nowrap}
-  .plan__window .plan__label{position:absolute;left:calc(132.5 * var(--u));top:calc(128.4 * var(--u));display:flex;align-items:center;justify-content:center;width:calc(249.5 * var(--u));height:calc(62.5 * var(--u));padding:0;background:var(--purple);color:#fff;font:400 calc(27 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;text-transform:uppercase;white-space:nowrap}
-  .plan__window:nth-child(2) .plan__label{left:calc(121.8 * var(--u));top:calc(127 * var(--u));width:calc(196 * var(--u));background:#1742a4}
-  .plan__window:nth-child(3) .plan__label{left:calc(74.9 * var(--u));top:calc(125.5 * var(--u));width:calc(247.5 * var(--u));background:#08acae}
-  .plan__window .plan__chevron{position:absolute;left:calc(247.5 * var(--u));top:calc(200.4 * var(--u));width:calc(26 * var(--u));height:calc(26 * var(--u));grid-column:auto;grid-row:auto;transform:rotate(0)}
-  .plan__window .plan__chevron{color:var(--purple);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-  .plan__window:nth-child(2) .plan__chevron{color:#1742a4}
-  .plan__window:nth-child(3) .plan__chevron{color:#08acae}
-  .plan__window:nth-child(1){clip-path:polygon(17.3% 0,100% 0,100% 100%,0 100%)}
-  .plan__card{right:calc(160 * var(--u));bottom:calc(90 * var(--u));width:calc(620 * var(--u));padding:calc(32 * var(--u));}
-
-  .experience{height:calc(1210 * var(--u));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
-  .experience__inner{position:absolute;inset:0;max-width:none;margin:0;display:block;z-index:auto}
-  .experience h2{position:absolute;z-index:3;inset:0;margin:0;pointer-events:none}
-  .experience__make{position:absolute;left:calc(93 * var(--u));top:calc(72 * var(--u));font:400 calc(270 * var(--u))/1 "Rizaldi Script",cursive}
-  .experience__most{position:absolute;left:calc(852 * var(--u));top:calc(127 * var(--u));font:800 calc(64 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
-  .experience h2>img{position:absolute;left:calc(844 * var(--u));top:calc(207 * var(--u));width:calc(876 * var(--u));height:auto;margin:0}
-  .experience ol{position:absolute;z-index:3;left:calc(200 * var(--u));top:calc(423 * var(--u));width:calc(1520 * var(--u));height:calc(671 * var(--u));grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;margin:0;background:#ffeed0;border:1px solid var(--navy);padding:0}
-  .experience li{position:relative;display:grid;grid-template-columns:calc(42 * var(--u)) 1fr;align-content:start;column-gap:calc(20 * var(--u));padding:calc(108 * var(--u)) calc(40 * var(--u)) 0 calc(129 * var(--u));border:0}
-  .experience li:nth-child(odd){border-right:1px solid rgba(7,40,124,.45)}
-  .experience li:nth-child(-n+2){border-bottom:1px solid rgba(7,40,124,.45)}
-  .experience li>b{width:calc(42 * var(--u));height:calc(42 * var(--u));border-radius:0;background:var(--pink);font-size:calc(21 * var(--u))}
-  .experience li>img{position:absolute;right:calc(38 * var(--u));top:calc(94 * var(--u));width:calc(138 * var(--u));height:auto;opacity:.22}
-  .experience li>div{position:relative;z-index:1;grid-column:2}
-  .experience h3{margin:0 0 calc(12 * var(--u));font-size:calc(38 * var(--u))}
-  .experience li p{font-size:calc(31 * var(--u));line-height:1.45}
-  .experience__graphic{display:none}
-  .experience__road-scene{--u:min(.75px,calc(100vw / 1920))}
-  .experience__road-layer{position:absolute;inset:0}
-  .experience__road--back{top:calc(1116 * var(--u))}
-  .experience__road--front{left:calc(204.5 * var(--u));top:calc(1168.5 * var(--u));width:calc(1511 * var(--u))}
-  .experience__tree{width:calc(63 * var(--u))}
-  .experience__tree--banner{left:calc(638.5 * var(--u));top:calc(1062.5 * var(--u));width:calc(37.7 * var(--u))}
-  .experience__tree--left{left:calc(255 * var(--u));top:calc(1121 * var(--u))}
-  .experience__tree--right{left:calc(1509 * var(--u));top:calc(1121 * var(--u))}
-  .experience__convoy{position:absolute;inset:0;left:auto;bottom:auto;display:block;animation-name:experience-drive;animation-duration:13.567s}
-  .experience__banner{position:absolute;left:calc(655 * var(--u));top:calc(1048.5 * var(--u));display:flex;align-items:center;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding-left:calc(38.8 * var(--u));background:#ea5b60;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(19.5 * var(--u)) 50%);color:#fff;font:400 calc(27.4 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.1665em;text-transform:uppercase;white-space:nowrap}
-  .experience__tow{position:absolute;left:calc(1167 * var(--u));top:calc(1076.5 * var(--u));width:calc(12 * var(--u));height:calc(5.5 * var(--u));border:0;background:#293430;transform:none}
-  .experience__bus{position:absolute;left:calc(1179 * var(--u));top:calc(1010 * var(--u));width:calc(583.5 * var(--u));height:auto;filter:none}
-  .plan__road{--road-unit:var(--u)}
-  .plan__lanes{position:absolute;left:0;right:0;top:calc(68 * var(--road-unit));height:calc(22 * var(--road-unit));background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
-
-  .vibe{height:calc(1640 * var(--u));min-height:0;padding:0;overflow:hidden}
-  .vibe__heading{position:absolute;top:calc(90 * var(--u));left:0;right:0;display:block;margin:0;text-align:center}
-  .vibe__heading h2{align-items:center;font-size:calc(64 * var(--u));line-height:1}
-  .vibe__heading h2 img{width:calc(868 * var(--u));margin-top:calc(12 * var(--u))}
-  .vibe__heading p{position:absolute;left:0;right:0;top:calc(349 * var(--u));text-align:center;font-size:calc(31 * var(--u));line-height:1.4}
-  .gallery{position:absolute;left:50%;top:calc(450 * var(--u));width:calc(645 * var(--u));max-width:none;margin:0;transform:translateX(-50%)}
-  .gallery__stage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:calc(5 * var(--u));min-height:calc(715 * var(--u))}
-  .gallery__photo{border-radius:calc(18 * var(--u))}
-  .gallery__tabs{position:absolute;top:calc(-22 * var(--u));left:0;right:0;gap:calc(18 * var(--u));margin:0}
-  .gallery__tabs button{padding:calc(12 * var(--u)) calc(18 * var(--u));font-size:calc(17 * var(--u))}
-  .vibe__notice{position:absolute;left:50%;top:calc(1210 * var(--u));width:calc(1520 * var(--u));max-width:none;margin:0;padding:calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(68 * var(--u));transform:translateX(-50%);font-size:calc(20 * var(--u))}
-  .vibe__notice-tile{left:calc(16 * var(--u));top:50%;width:calc(40 * var(--u));height:calc(40 * var(--u));transform:translateY(-50%)}
-
-  .ready{position:relative;height:calc(899 * var(--u));min-height:0;padding:0;overflow:hidden}
-  .ready__word{width:calc(619 * var(--u))}
-  .ready__word--1{left:calc(201 * var(--u));top:calc(133 * var(--u));transform:none}
-  .ready__word--2{left:calc(201 * var(--u));top:calc(266 * var(--u));transform:none}
-  .ready__word--3{left:calc(201 * var(--u));top:calc(399 * var(--u));transform:none}
-  .ready__badge{left:calc(645 * var(--u));top:calc(241 * var(--u));width:calc(275 * var(--u))}
-  .ready__arrow{left:calc(779 * var(--u));top:calc(366 * var(--u));width:calc(260 * var(--u))}
-  .ready__marrow{left:calc(1080 * var(--u));top:calc(410 * var(--u));width:calc(97 * var(--u))}
-  .ready>p{position:absolute;left:calc(1161 * var(--u));top:calc(148 * var(--u));display:block;width:calc(487 * var(--u));margin:0;font:400 calc(46.73 * var(--u))/calc(66.5 * var(--u)) "Monument Extended",Montserrat,sans-serif}
-  .ready>p strong,.ready>p span{display:block;font-weight:400}
-  .ready__date-divider{display:none}
-  .ready__map{left:calc(1259 * var(--u));top:calc(331 * var(--u));width:calc(364 * var(--u));font-size:calc(32 * var(--u));line-height:1.35}
-  .ready__map{text-decoration:none}
-  .ready__pin{left:calc(1160 * var(--u));top:calc(344 * var(--u));width:calc(55 * var(--u))}
-  .ready__register{left:calc(1132 * var(--u));top:calc(529 * var(--u));width:calc(555 * var(--u))}
-  .ready__register .register__toggle{min-height:calc(104 * var(--u));font-size:calc(26 * var(--u))}
-  .ready__ticker{position:absolute;left:0;right:0;top:calc(772 * var(--u));height:calc(64 * var(--u));padding:calc(20 * var(--u)) 0;font-size:calc(24 * var(--u))}
-
-  .partner-band{position:relative;height:calc(525 * var(--u));min-height:0;padding:0;overflow:hidden}
-  .partner-band p{position:absolute;left:calc(200 * var(--u));top:calc(150 * var(--u));margin:0;font-size:calc(20 * var(--u))}
-  .partner-band__address{position:absolute;left:calc(200 * var(--u));top:calc(188 * var(--u));font-size:calc(36 * var(--u))}
-  .partner-band__logo{position:absolute;left:calc(1260 * var(--u));top:calc(122 * var(--u));width:calc(470 * var(--u));height:auto}
-  .partner-band__danfo{position:absolute;left:calc(1590 * var(--u));top:calc(218 * var(--u));width:calc(250 * var(--u));height:auto}
-  .partner-band p.partner-band__safeguard{position:absolute;left:calc(200 * var(--u));top:calc(350 * var(--u));width:calc(1520 * var(--u));height:calc(103 * var(--u));margin:0;padding:calc(10 * var(--u)) 0 0;font-size:calc(20 * var(--u));line-height:1.5}
-  .footer{position:relative;height:calc(397 * var(--u));min-height:0;padding:calc(50 * var(--u)) calc(119 * var(--u)) 0}
-  .footer__logo{position:absolute;left:calc(119 * var(--u));top:calc(49 * var(--u));width:calc(240 * var(--u))}
-  .footer__logo img{display:block;width:100%;height:auto}
-  .footer nav{position:absolute;right:calc(120 * var(--u));top:calc(72 * var(--u));display:flex;gap:calc(24 * var(--u));font-size:calc(21 * var(--u))}
-  .footer nav a{text-decoration:none}
-  .footer__social{position:absolute;right:calc(120 * var(--u));top:calc(188 * var(--u));display:flex;gap:calc(18 * var(--u))}
-  .footer__social img{width:calc(64 * var(--u));height:calc(64 * var(--u))}
-  .footer__ndpa{position:absolute;left:calc(119 * var(--u));top:calc(160 * var(--u));width:calc(120 * var(--u))}
-  .footer__ndpa img{display:block;width:100%;height:auto}
-  .footer>p{position:absolute;left:0;right:0;bottom:calc(50 * var(--u));margin:0;text-align:center;font-size:calc(21 * var(--u))}
-
-  .sticky-event{z-index:1000}
-  .sticky-event__bar{left:calc(119 * var(--u));bottom:calc(40 * var(--u));width:calc(1682 * var(--u));height:calc(104 * var(--u));padding:0;background:#07287c;box-shadow:0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(12,17,83,.28);transform:translateY(calc(40 * var(--u)))}
-  .sticky-event.is-shown .sticky-event__bar{transform:none}
-  .sticky-event__count{position:absolute;left:calc(60.7 * var(--u));top:calc(17.1 * var(--u));display:block;width:auto;min-width:0;font-family:"Monument Extended",Montserrat,sans-serif}
-  .sticky-event__clock{display:flex;align-items:flex-start;font-size:calc(54 * var(--u));font-weight:400;line-height:1;white-space:nowrap}
-  .sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:0}
-  .sticky-event__digits{display:flex}
-  .sticky-event__digit{width:.952em;text-align:center}
-  .sticky-event__label{margin-top:calc(1.45 * var(--u));font:500 calc(11 * var(--u))/1 "Open Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
-  .sticky-event__separator{width:.257em;font-size:calc(54 * var(--u));line-height:1;text-align:center}
-  .sticky-event__togo{left:calc(466.3 * var(--u));top:calc(9.6 * var(--u));right:auto;width:calc(71 * var(--u));height:calc(35 * var(--u));display:flex;align-items:center;justify-content:center;padding:0;border-radius:calc(35 * var(--u));background:#0b1a67;font:400 calc(11 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;text-transform:uppercase}
-  .sticky-event__message{display:block;font:400 calc(24 * var(--u))/1 "Monument Extended",Montserrat,sans-serif}
-  .sticky-event__pin{position:absolute;left:calc(679.3 * var(--u));top:calc(28 * var(--u));width:calc(32.5 * var(--u));height:auto;margin:0}
-  .sticky-event__map{position:absolute;left:calc(738.3 * var(--u));top:calc(24.6 * var(--u));color:#fff;font:500 calc(20.3 * var(--u))/calc(27.3 * var(--u)) "Open Sans",sans-serif;text-decoration:none;white-space:nowrap}
-  .sticky-event__map b{font-weight:700}
-  .sticky-event__bar>.register--sticky{position:absolute;left:calc(1235.4 * var(--u));top:calc(20 * var(--u));width:calc(398.4 * var(--u));margin:0}
-  .sticky-event__bar>.register--sticky .register__toggle{width:100%;height:calc(64 * var(--u));min-height:0;padding:0 calc(29 * 1.033 * var(--u));background:#e53238;box-shadow:inset 0 0 0 max(1px,calc(1.5 * var(--u))) rgba(255,255,255,.85);font:400 calc(20.6 * 1.033 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.02em}
-  .sticky-event__bar>.register--sticky .register__toggle svg{width:calc(22 * 1.033 * var(--u));height:calc(22 * 1.033 * var(--u))}
+/* Font URLs: replace with the hosted URLs once the files are uploaded. */
+@font-face {
+  font-family: "Monument Extended";
+  src: url("/assets/original-font-01.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Monument Extended";
+  src: url("/assets/original-font-02.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rizaldi Script";
+  src: url("/assets/original-font-03.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oktika Flores";
+  src: url("/assets/original-font-04.woff2") format("woff2");
+  font-display: swap;
 }
 
-.experience__banner.is-flag{background:none;clip-path:none;padding:0}
-.experience__slice{position:absolute;top:0;bottom:0;overflow:hidden;animation:experience-flag-wave .7s ease-in-out infinite alternate,experience-flag-shade .7s ease-in-out infinite alternate;animation-delay:calc(var(--lag) * 1s - 2.8s),calc(var(--lag) * 1s - 3.15s)}
-.experience__banner-copy{position:absolute;top:0;left:var(--left);display:flex;align-items:center;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding-left:calc(38.8 * var(--u));background:#ea5b60;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(19.5 * var(--u)) 50%);color:#fff;font:400 calc(27.4 * var(--u))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:.1665em;text-transform:uppercase;white-space:nowrap}
-@keyframes experience-flag-wave{from{transform:translateY(calc(var(--amp) * -1 * var(--u)))}to{transform:translateY(calc(var(--amp) * var(--u)))}}
-@keyframes experience-flag-shade{from{filter:brightness(1.08)}to{filter:brightness(.9)}}
-@media(prefers-reduced-motion:reduce){.experience__slice{animation:none}}
-
-@media(max-width:900px){
-  :root{--m:calc(min(100vw,560px) / 390)}
-
-  .hero{height:calc(672 * var(--m));min-height:0;max-height:none;padding:0;overflow:visible;z-index:2;background:#e5f5fd}
-  .hero:before{content:"";display:block;position:absolute;inset:0;z-index:0;background:url("/assets/originaxl-01.webp") calc(-984 * var(--m)) calc(-201.1 * var(--m))/calc(1375.9 * var(--m)) auto no-repeat;clip-path:polygon(0 0,100% 0,100% calc(641.3 * var(--m)),calc(381 * var(--m)) calc(632.3 * var(--m)),calc(8.3 * var(--m)) calc(639.8 * var(--m)),0 calc(648.5 * var(--m)))}
-  .hero__top{position:absolute;inset:0;display:block}
-  .hero__partners{position:absolute;left:calc(119.9 * var(--m));top:calc(49.8 * var(--m));width:calc(150.2 * var(--m));height:auto}
-  .hero__register{position:absolute;left:calc(86.7 * var(--m));top:calc(271.9 * var(--m));right:auto;width:calc(216 * var(--m))}
-  .hero__register .register__toggle{width:100%;height:calc(40 * var(--m));min-height:0;padding:0 calc(12 * var(--m));font-size:calc(14 * var(--m));gap:calc(8 * var(--m))}
-  .hero__logo{position:absolute;left:calc(59.6 * var(--m));top:calc(130.7 * var(--m));width:calc(271.2 * var(--m));height:calc(90 * var(--m));margin:0;display:block}
-  .hero__logo img{display:block;width:100%;height:auto}
-  .hero__subtitle{position:absolute;left:calc(80 * var(--m));right:calc(80 * var(--m));top:calc(228.1 * var(--m));width:auto;margin:0;font-size:calc(11.15 * var(--m));line-height:calc(16.25 * var(--m))}
-  .hero__subtitle br{display:none}
-  .hero__vibes{position:absolute;inset:0;display:block;width:auto;left:0;right:0;top:0;bottom:0;transform:none}
-  .hero__line{position:absolute;width:max(1px,calc(.7 * var(--m)));background:var(--navy);transform-origin:top}
-  .hero__line--vibes{left:calc(123.7 * var(--m));top:calc(320.7 * var(--m));height:calc(59.9 * var(--m))}
-  .hero__line--connections{left:calc(194.5 * var(--m));top:calc(320.7 * var(--m));height:calc(106.1 * var(--m))}
-  .hero__line--opps{left:calc(248.1 * var(--m));top:calc(320.7 * var(--m));height:calc(36.1 * var(--m))}
-  .hero__vibes span{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border-width:calc(1.4 * var(--m));border-radius:calc(15.35 * var(--m));font-size:calc(11.7 * var(--m));line-height:1}
-  .hero__vibes span:nth-of-type(1){left:calc(71.5 * var(--m));top:calc(380.6 * var(--m));width:calc(105.1 * var(--m));height:calc(30.7 * var(--m));transform:rotate(-28.83deg);z-index:1}
-  .hero__vibes span:nth-of-type(2){left:calc(171.9 * var(--m));top:calc(356.8 * var(--m));width:calc(152.7 * var(--m));height:calc(30.7 * var(--m));transform:rotate(21.86deg)}
-  .hero__vibes span:nth-of-type(3){left:calc(122.8 * var(--m));top:calc(426.8 * var(--m));width:calc(144.1 * var(--m));height:calc(30.7 * var(--m));transform:rotate(-1.04deg)}
-  .event-bar{position:absolute;left:calc(20.9 * var(--m));top:calc(615.5 * var(--m));right:auto;bottom:auto;width:calc(347.8 * var(--m));height:calc(49.1 * var(--m));min-height:0;padding:0;border-width:calc(1.6 * var(--m));transform:rotate(-1.17deg);gap:0}
-  .event-bar>strong{position:absolute;left:calc(17.4 * var(--m));top:50%;font-size:calc(10.84 * var(--m));line-height:calc(15.5 * var(--m));transform:translateY(-50%)}
-  .pin{position:absolute;left:calc(138.7 * var(--m));top:50%;width:calc(11.67 * var(--m));height:auto;transform:translateY(-50%)}
-  .event-bar a{position:absolute;left:calc(159.3 * var(--m));top:50%;font-size:calc(9.78 * var(--m));line-height:calc(12.5 * var(--m));transform:translateY(-50%)}
-
-  .plan{height:calc(343 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd;z-index:1}
-  .plan__inner{position:absolute;inset:0;max-width:none;min-height:0;margin:0;display:block}
-  .plan__decor{display:none}
-  .plan__bus{position:absolute;left:calc(-61 * var(--m));top:calc(-12 * var(--m));width:calc(509 * var(--m));height:calc(245 * var(--m));z-index:1;object-fit:fill;transform:rotate(-1.22deg)}
-  .plan__road{position:absolute;left:calc(-69 * var(--m));top:calc(184 * var(--m));width:calc(513 * var(--m));height:calc(160 * var(--m));z-index:0;overflow:hidden;background:#0c1153;transform:rotate(-1.17deg);transform-origin:center}
-  .plan__lanes{position:absolute;left:0;right:0;top:calc(39 * var(--m));height:calc(22 * var(--m));--road-unit:var(--m);background:repeating-linear-gradient(90deg,#fff 0 calc(94 * var(--road-unit)),transparent calc(94 * var(--road-unit)) calc(176 * var(--road-unit)));background-size:calc(176 * var(--road-unit)) 100%;animation:plan-road-move 1.2s linear infinite}
-  .ticker{position:absolute;left:calc(-67 * var(--m));top:calc(260 * var(--m));right:auto;bottom:auto;width:calc(511 * var(--m));height:calc(58 * var(--m));z-index:2;display:flex;align-items:center;font-size:calc(44 * var(--m));line-height:1;color:#0052c2}
-  .ticker span{font-size:inherit;line-height:1}
-  .plan__heading{position:absolute;left:calc(86 * var(--m));top:calc(68 * var(--m));z-index:3;width:calc(209 * var(--m));height:calc(80 * var(--m));min-width:0;padding:0;background:var(--navy);transform:none}
-  .plan__heading h2{position:absolute;inset:0;margin:0;font:400 calc(20 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
-  .plan__heading h2 img{position:absolute;left:calc(11 * var(--m));top:calc(28 * var(--m));display:block;width:calc(184 * var(--m));height:auto;margin:0}
-  .plan__heading h2 b{position:absolute;left:calc(194 * var(--m));top:calc(27 * var(--m));display:flex;align-items:center;justify-content:center;width:calc(21 * var(--m));height:calc(21 * var(--m));background:#ea5b60;color:#fff;font:800 calc(17 * var(--m))/1 "Monument Extended",Montserrat,sans-serif}
-  .plan__heading p{position:absolute;left:0;right:0;top:calc(62 * var(--m));margin:0;text-align:center;font:800 calc(8 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:calc(1.5 * var(--m))}
-  .plan__windows{position:absolute;inset:0;display:block;width:auto}
-  .plan__window{position:absolute;min-height:0;padding:0;border-width:calc(1.2 * var(--m));text-align:left}
-  .plan__window:nth-child(1){left:calc(3 * var(--m));top:calc(11 * var(--m));width:calc(120 * var(--m));height:calc(59 * var(--m))}
-  .plan__window:nth-child(2){left:calc(133 * var(--m));top:calc(8 * var(--m));width:calc(117 * var(--m));height:calc(59 * var(--m))}
-  .plan__window:nth-child(3){left:calc(268 * var(--m));top:calc(5 * var(--m));width:calc(124 * var(--m));height:calc(60 * var(--m))}
-  .plan__window .plan__script{position:absolute;left:0;right:0;top:calc(11 * var(--m));color:var(--navy);font:400 calc(11 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;text-align:center;text-transform:uppercase;white-space:nowrap}
-  .plan__window .plan__label{position:absolute;left:calc(14 * var(--m));top:calc(24 * var(--m));display:flex;align-items:center;justify-content:center;width:calc(99 * var(--m));height:calc(27 * var(--m));padding:0;font:400 calc(10 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;white-space:nowrap}
-  .plan__window:nth-child(2) .plan__label{left:calc(10 * var(--m));top:calc(24 * var(--m));width:calc(97 * var(--m))}
-  .plan__window:nth-child(3) .plan__label{left:calc(5 * var(--m));top:calc(25 * var(--m));width:calc(98 * var(--m))}
-  .plan__window .plan__chevron{position:absolute;left:calc(60 * var(--m));top:calc(52 * var(--m));width:calc(8 * var(--m));height:calc(5 * var(--m));grid-column:auto;grid-row:auto}
-  .plan__window:nth-child(2) .plan__chevron{left:calc(55 * var(--m));top:calc(52 * var(--m))}
-  .plan__window:nth-child(3) .plan__chevron{left:calc(50 * var(--m));top:calc(53 * var(--m))}
-  .plan__card{left:calc(31 * var(--m));top:calc(80 * var(--m));right:auto;bottom:auto;width:calc(329 * var(--m));padding:calc(16 * var(--m));z-index:4}
-
-  .experience{height:calc(555.4 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
-  .experience__inner{position:absolute;inset:0;max-width:none;margin:0;display:block;z-index:auto}
-  .experience h2{position:absolute;z-index:3;inset:0;margin:0;pointer-events:none}
-  .experience h2::before{content:"MAKE THE\A MOST OF YOUR";position:absolute;left:0;right:0;top:calc(16.2 * var(--m));text-align:center;white-space:pre;color:var(--blue);font:400 calc(17.63 * var(--m))/calc(17.33 * var(--m)) "Monument Extended",Montserrat,sans-serif}
-  .experience__make,.experience__most{display:none}
-  .experience h2>img{position:absolute;left:calc(74.75 * var(--m));top:calc(53.9 * var(--m));width:calc(240.5 * var(--m));height:auto;margin:0}
-  .experience ol{position:absolute;z-index:3;left:calc(47.85 * var(--m));top:calc(107 * var(--m));width:calc(294 * var(--m));height:calc(392 * var(--m));display:block;grid-template:none;gap:0;margin:0;padding:0;list-style:none;background:#ffeed0;border:1px solid var(--navy)}
-  .experience li{position:absolute;left:calc(29.4 * var(--m));display:block;width:calc(235 * var(--m));height:auto;padding:0;border:0}
-  .experience li:nth-child(1){top:calc(27.4 * var(--m))}
-  .experience li:nth-child(2){top:calc(114.8 * var(--m))}
-  .experience li:nth-child(3){top:calc(217.7 * var(--m))}
-  .experience li:nth-child(4){top:calc(304.7 * var(--m))}
-  .experience li>b{position:absolute;left:0;top:0;width:calc(15 * var(--m));height:calc(15 * var(--m));border-radius:0;font-size:calc(10 * var(--m))}
-  .experience li>div{position:absolute;left:calc(23 * var(--m));top:calc(-1 * var(--m));max-width:calc(230 * var(--m))}
-  .experience h3{margin:0;font-size:calc(14.8 * var(--m));line-height:calc(15 * var(--m));white-space:nowrap}
-  .experience li p{position:absolute;left:0;top:calc(22 * var(--m));width:calc(183 * var(--m));margin:0;font-size:calc(11.2 * var(--m));line-height:calc(15.9 * var(--m))}
-  .experience li>img{position:absolute;right:calc(29 * var(--m));top:0;height:auto;opacity:.22}
-  .experience li:nth-child(1)>img{width:calc(50 * var(--m))}
-  .experience li:nth-child(2)>img{width:calc(48 * var(--m))}
-  .experience li:nth-child(3)>img{width:calc(32 * var(--m))}
-  .experience li:nth-child(4)>img{width:calc(47 * var(--m))}
-  .experience__graphic{display:none}
-  .experience__road-scene{--u:calc(var(--m) * .3611)}
-  .experience__road-layer{translate:calc(-148.4 * var(--m)) calc(119.4 * var(--m))}
-  .experience__road--back{left:calc(-600 * var(--m));right:calc(-600 * var(--m));top:calc(1128.5 * var(--u))}
-  .experience__road--front{left:calc(544 * var(--u));top:calc(1167.5 * var(--u));width:calc(812 * var(--u))}
-  .experience__tree{width:calc(62.54 * var(--u))}
-  .experience__tree--banner{left:calc(629 * var(--u));top:calc(1075.5 * var(--u));width:calc(37.7 * var(--u))}
-  .experience__tree--left{display:none}
-  .experience__tree--right{left:calc(1203 * var(--u));top:calc(1122.2 * var(--u))}
-  .experience__convoy{position:absolute;inset:0;left:auto;bottom:auto;display:block;animation-name:experience-drive-mobile;animation-duration:13.567s}
-  .experience__banner{position:absolute;left:calc(655 * var(--u));top:calc(1048.5 * var(--u));display:block;width:calc(512 * var(--u));height:calc(61.5 * var(--u));padding:0}
-  .experience__slice{width:calc(16.6 * var(--u));}
-  .experience__banner-copy{font-size:calc(27.4 * var(--u))}
-  .experience__tow{position:absolute;left:calc(1167 * var(--u));top:calc(1076.5 * var(--u));width:calc(12 * var(--u));height:calc(5.5 * var(--u));border:0;background:#293430;transform:none}
-  .experience__bus{position:absolute;left:calc(1179 * var(--u));top:calc(1010 * var(--u));width:calc(583.5 * var(--u));height:auto;filter:none}
-
-  .vibe{height:calc(636.9 * var(--m));min-height:0;padding:0;overflow:hidden;background:#e5f5fd}
-  .vibe__heading{position:absolute;inset:0;display:block;max-width:none;margin:0;text-align:center}
-  .vibe__heading h2{position:absolute;left:0;right:0;top:calc(30 * var(--m));display:block;margin:0;text-align:center;font:800 calc(17.6 * var(--m))/calc(18 * var(--m)) "Monument Extended",Montserrat,sans-serif}
-  .vibe__heading h2 img{position:absolute;left:calc(75.5 * var(--m));top:calc(22.4 * var(--m));width:calc(238.7 * var(--m));height:auto;margin:0}
-  .vibe__heading p{position:absolute;left:0;right:0;top:calc(97.55 * var(--m));margin:0;text-align:center;font-size:calc(11.2 * var(--m));line-height:calc(15.9 * var(--m))}
-  .vibe__heading p br:nth-of-type(2){display:none}
-  .gallery{position:absolute;inset:0;width:auto;max-width:none;height:100%;margin:0;transform:none}
-  .gallery__stage{position:absolute;inset:0;display:block;min-height:0}
-  .gallery__photo{position:absolute;width:calc(232 * var(--m));height:calc(257 * var(--m));padding:calc(15.5 * var(--m)) calc(13.6 * var(--m)) calc(38.4 * var(--m));border-radius:0;background:#fff;box-shadow:0 calc(4.3 * var(--m)) calc(12.9 * var(--m)) rgba(12,17,83,.12)}
-  .gallery__photo img{width:100%;height:100%;object-fit:cover}
-  .gallery__photo--0{left:calc(79 * var(--m));top:calc(156 * var(--m));z-index:3;transform:none}
-  .gallery__photo--1{left:calc(294 * var(--m));top:calc(184 * var(--m));width:calc(207 * var(--m));height:calc(227 * var(--m));z-index:2;transform:none}
-  .gallery__photo--2{left:calc(477 * var(--m));top:calc(208 * var(--m));width:calc(193 * var(--m));height:calc(209 * var(--m));z-index:1;transform:none}
-  .gallery__photo--3,.gallery__photo--4,.gallery__photo--5,.gallery__photo--6{left:calc(662 * var(--m));top:calc(228 * var(--m));width:calc(180 * var(--m));height:calc(194 * var(--m));z-index:0;transform:none}
-  .gallery__photo--7,.gallery__photo--8,.gallery__photo--9{left:calc(-451 * var(--m));top:calc(228 * var(--m));width:calc(180 * var(--m));height:calc(194 * var(--m));z-index:0;transform:none}
-  .gallery__photo--10{left:calc(-279 * var(--m));top:calc(208 * var(--m));width:calc(193 * var(--m));height:calc(209 * var(--m));z-index:1;transform:none}
-  .gallery__photo--11{left:calc(-110 * var(--m));top:calc(184 * var(--m));width:calc(207 * var(--m));height:calc(227 * var(--m));z-index:2;transform:none}
-  .gallery__tabs{position:absolute;left:calc(79.1 * var(--m));right:auto;top:calc(445.6 * var(--m));display:flex;gap:calc(6.8 * var(--m));margin:0}
-  .gallery__tabs button{position:relative;width:auto;height:calc(25.6 * var(--m));padding:0;border-radius:calc(12.8 * var(--m));font-size:calc(8.3 * var(--m));line-height:1}
-  .gallery__tabs button:first-child{width:calc(114.5 * var(--m))}
-  .gallery__tabs button:last-child{width:calc(110.5 * var(--m))}
-  .vibe__notice{position:absolute;left:calc(24 * var(--m));top:calc(489 * var(--m));width:calc(342 * var(--m));min-height:calc(45 * var(--m));max-width:none;margin:0;padding:calc(1 * var(--m)) calc(8 * var(--m)) 0 calc(52 * var(--m));transform:none;font-size:calc(10 * var(--m));line-height:1.3}
-  .vibe__notice-tile{position:absolute;left:0;top:0;width:calc(40 * var(--m));height:calc(40 * var(--m));transform:none}
-  .vibe__notice strong{display:block;font-size:calc(12.3 * var(--m));line-height:1.3}
-
-  .ready{height:calc(534 * var(--m));min-height:0;padding:0}
-  .ready h2 .ready__word{left:calc(83.1 * var(--m));width:calc(223.4 * var(--m));transform:none}
-  .ready__word--1{top:calc(47.7 * var(--m))}
-  .ready__word--2{top:calc(118.1 * var(--m))}
-  .ready__word--3{top:calc(188.5 * var(--m))}
-  .ready__badge{top:calc(115 * var(--m));left:calc(145.5 * var(--m));width:calc(99.3 * var(--m))}
-  .ready__marrow{top:calc(164.3 * var(--m));left:calc(177.5 * var(--m));width:calc(35.06 * var(--m))}
-  .ready>p{top:calc(383.3 * var(--m));font-size:calc(17.42 * var(--m));line-height:1}
-  .ready__date-divider{width:calc(1.2 * var(--m));height:calc(15.4 * var(--m))}
-  .ready__register{top:calc(293.6 * var(--m));left:calc(42.25 * var(--m));width:calc(305 * var(--m))}
-  .ready__register .register__toggle{height:calc(57 * var(--m));min-height:0;font-size:calc(11.7 * var(--m))}
-  .ready__map{top:calc(415.1 * var(--m));left:calc(58.5 * var(--m));width:calc(275 * var(--m));font-size:calc(16 * var(--m));line-height:calc(21.4 * var(--m));text-indent:calc(20.5 * var(--m))}
-  .ready__pin{top:calc(420 * var(--m));left:calc(60 * var(--m));width:calc(9 * var(--m))}
-  .ready__ticker{top:calc(486 * var(--m));bottom:auto;height:calc(21 * var(--m));padding:0;font-size:calc(20.76 * var(--m));line-height:1}
-
-  .partner-band{position:relative;height:calc(324 * var(--m));min-height:0;padding:0;display:block;overflow:hidden}
-  .partner-band>p:not(.partner-band__safeguard){position:absolute;left:0;top:calc(104 * var(--m));width:calc(390 * var(--m));margin:0;text-align:center;font-size:calc(12.3 * var(--m));line-height:calc(20 * var(--m));font-weight:500;white-space:nowrap}
-  .partner-band>p>a{position:static;display:inline-flex;align-items:center;height:calc(20 * var(--m));padding:0 calc(6 * var(--m));font-size:calc(8.5 * var(--m));line-height:1;transform:none;vertical-align:middle}
-  .partner-band>p>a svg{width:calc(10 * var(--m));height:calc(10 * var(--m))}
-  .partner-band__address{position:absolute;left:calc(29 * var(--m));top:calc(128 * var(--m));width:calc(332 * var(--m));transform:none;text-align:center;font-size:calc(22.4 * var(--m));line-height:calc(27 * var(--m))}
-  .partner-band__logo{position:absolute;left:calc(109 * var(--m));top:calc(25 * var(--m));width:calc(153 * var(--m));height:auto;transform:none}
-  .partner-band__danfo{position:absolute;left:calc(256 * var(--m));top:calc(62 * var(--m));bottom:auto;width:calc(38 * var(--m));height:auto}
-  .partner-band p.partner-band__safeguard{position:absolute;left:calc(24 * var(--m));top:calc(178 * var(--m));width:calc(342 * var(--m));height:calc(117 * var(--m));margin:0;padding:calc(18 * var(--m)) 0 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;gap:calc(8 * var(--m));text-align:center;color:#c9cde6;font-size:calc(11 * var(--m));font-weight:400;line-height:1.6}
-  .partner-band__safeguard svg{flex:0 0 auto;width:calc(20 * var(--m));height:calc(20 * var(--m));margin:0;color:#f5af02}
-  .footer{height:calc(726 * var(--m));min-height:calc(726 * var(--m))}
-
-  .sticky-event__bar{left:calc(50% - 183 * var(--m));bottom:calc(12 * var(--m) + env(safe-area-inset-bottom,0px));width:calc(366 * var(--m));height:calc(52 * var(--m));padding:0;box-shadow:0 calc(6 * var(--m)) calc(20 * var(--m)) rgba(12,17,83,.28);transform:translateY(calc(24 * var(--m)))}
-  .sticky-event.is-shown .sticky-event__bar{transform:none}
-  .sticky-event__count{left:calc(12 * var(--m));top:calc(14.7 * var(--m));display:block;width:auto;min-width:0;font-family:"Monument Extended",Montserrat,sans-serif}
-  .sticky-event__clock{display:flex;align-items:flex-start;font-size:calc(16.5 * var(--m));line-height:1}
-  .sticky-event__part{display:flex;flex-direction:column;align-items:center;min-width:0}
-  .sticky-event__label{margin-top:0;font-size:calc(6.2 * var(--m));letter-spacing:.2em}
-  .sticky-event__separator{font-size:calc(16.5 * var(--m));line-height:1}
-  .sticky-event__togo{left:calc(142.7 * var(--m));top:calc(.8 * var(--m));right:auto;width:calc(32 * var(--m));height:calc(15 * var(--m));font-size:calc(6.2 * var(--m))}
-  .sticky-event__message{font-size:calc(9 * var(--m))}
-  .sticky-event__pin,.sticky-event__map{display:none}
-  .sticky-event__bar>.register--sticky{position:absolute;left:calc(194 * var(--m));top:calc(8 * var(--m));width:calc(160 * var(--m));margin:0}
-  .sticky-event__bar>.register--sticky .register__toggle{width:100%;height:calc(36 * var(--m));min-height:0;padding:0 calc(6 * var(--m));box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);font:400 calc(10.5 * var(--m))/1 "Monument Extended",Montserrat,sans-serif;letter-spacing:0}
+/* Light only: stops browsers that force dark mode (Chrome's Auto Dark Theme
+   on Android, among others) from recolouring the page */
+:root {
+  color-scheme: only light;
 }
 
-@media(min-width:1441px){
-  .hero{background-size:1440px auto;background-position:center top}
-  .hero__top{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .hero__logo,.event-bar{translate:var(--wide-shift) 0}
-  .hero__vibes{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .plan__inner{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .experience__inner,.experience__road-scene{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .vibe__heading{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .ready h2{left:50%;right:auto;width:1440px;transform:translateX(-50%)}
-  .ready__badge,.ready__arrow,.ready__marrow,.ready>p,.ready__map,.ready__pin,.ready__register{translate:var(--wide-shift) 0}
-  .partner-band>p,.partner-band__address,.partner-band__logo,.partner-band__danfo,.partner-band__safeguard{translate:var(--wide-shift) 0}
-  .footer__logo,.footer__ndpa{translate:var(--wide-shift) 0}
-  .footer nav,.footer__social{translate:calc(var(--wide-shift) * -1) 0}
-  .sticky-event__bar{translate:var(--wide-shift) 0}
+.lcf {
+  /* Brand colours, sampled from the design export */
+  --lcf-navy: #07287c;
+  --lcf-navy-bar: #053390;
+  --lcf-ink: #254282;
+  --lcf-blue: #004ab9;
+  --lcf-purple: #7b39ed;
+  --lcf-coral: #ea5b60;
+  --lcf-teal: #4ba6b5;
+  --lcf-yellow: #f5af02;
+  --lcf-sky: #e5f5fd;
+  --lcf-road: #0c1153;
+  --lcf-script: #023fa5;
+  --lcf-bondi: #00a7b9;
+  --lcf-red: #e53238;
+  --lcf-sign-yellow: #f9cf67;
+  --lcf-paper: #fcfcfc;
+  --lcf-cream: #ffeecf;
+  /* Thin lines and outlines: dark navy, as the road */
+  --lcf-divider: rgba(12, 17, 83, 0.64); /* navy at 64% */
+  --lcf-card-line: #0c1153;
+  --lcf-icon: #f9e2c0;
+  --lcf-road-back: rgba(12, 17, 83, 0.64);
+  --lcf-road-front: rgba(12, 17, 83, 0.64);
+  --lcf-tagline: #6175aa;
+  --lcf-card-job: #f0ebff;
+  --lcf-card-hire: #e7f0ff;
+  --lcf-card-exhibit: #e7fbff;
+  --lcf-tab-off: #f8f9fe;
+  --lcf-tab-off-hover: #e3f5f7;
+  --lcf-tab-off-press: #cdeef2;
+  --lcf-tab-line: #0c1153;
+  --lcf-tab-dash: #a8b5c8;
+  /* Gallery placeholders until the photos arrive */
+  --lcf-ph-coral: #f47881;
+  --lcf-ph-teal: #9adce5;
+  --lcf-ph-purple: #b089f4;
+  --lcf-ph-yellow: #f5c036;
+  --lcf-ph-sky: #8db6fb;
+  --lcf-ph-pink: #f6a6c1;
+  --lcf-ph-mint: #8fdcc2;
+  --lcf-ph-blue: #6692d5;
+  --lcf-ph-peach: #f8b98c;
+  --lcf-ph-lilac: #cdb8fa;
+  --lcf-ph-sun: #ffd86b;
+  --lcf-ph-aqua: #5fc6d3;
+  /* Fine rules: half a pixel on high-density screens, never thicker than 1px */
+  --lcf-hairline: 0.5px;
+  --lcf-white: #ffffff;
+
+  --lcf-font-display: "Monument Extended", "Montserrat", sans-serif;
+  --lcf-font-script: "Rizaldi Script", cursive;
+  --lcf-font-fun: "Oktika Flores", "Montserrat", sans-serif;
+  --lcf-font-ui: "Montserrat", sans-serif;
+  --lcf-font-body: "Open Sans", sans-serif;
+
+  /* Each section is a size container, and the layout is drawn on a
+     1920px-wide artboard, so 1 design pixel = 100cqw / 1920.
+     Write sizes as calc(N * var(--u)) to scale with the viewport. */
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  /* Don't inherit the host page's text settings (Instapage centres text) */
+  text-align: left;
+  line-height: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-indent: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+:where(.lcf) *,
+:where(.lcf) *::before,
+:where(.lcf) *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.lcf > * {
+  --u: calc(100cqw / 1920);
+}
+:where(.lcf) img,
+:where(.lcf) svg {
+  display: block;
+}
+:where(.lcf) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lcf .lcf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Register for free: button + dropdown (reused in hero and "Ready?") ---------- */
+.lcf-register {
+  --k: 1;
+  --w: 385;
+  --px: 28;
+  position: absolute;
+  z-index: 50;
+  width: calc(var(--w) * var(--k) * var(--u));
+}
+.lcf-register__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(72 * var(--k) * var(--u));
+  padding: calc(4 * var(--k) * var(--u)) calc(var(--px) * var(--k) * var(--u)) 0;
+  background-color: var(--lcf-blue);
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(20.6 * var(--k) * var(--u));
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lcf-register__toggle svg {
+  width: calc(22 * var(--k) * var(--u));
+  height: calc(22 * var(--k) * var(--u));
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.lcf-register.is-open .lcf-register__toggle svg {
+  transform: rotate(90deg);
+}
+.lcf-register__toggle:focus-visible,
+.lcf-register__option:focus-visible {
+  outline: 3px solid var(--lcf-yellow);
+  outline-offset: 2px;
+}
+.lcf-register__panel {
+  display: none;
+  padding: calc(24 * var(--k) * var(--u)) calc(35 * var(--k) * var(--u)) calc(34 * var(--k) * var(--u));
+  background: var(--lcf-white);
+  border: max(1px, calc(1 * var(--k) * var(--u))) solid var(--lcf-road);
+  border-top: 0;
+}
+.lcf-register.is-open .lcf-register__panel {
+  display: block;
+}
+/* Opening upward (when there isn't room below): the panel sits above the
+   button and the arrow points up; "As a" stays, as in the downward version. */
+.lcf-register.is-up .lcf-register__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  padding: calc(24 * var(--k) * var(--u)) calc(35 * var(--k) * var(--u)) calc(36 * var(--k) * var(--u));
+  border-top: max(1px, calc(1 * var(--k) * var(--u))) solid var(--lcf-road);
+  border-bottom: 0;
+}
+.lcf-register.is-open.is-up .lcf-register__toggle svg {
+  transform: rotate(-90deg);
+}
+.lcf-register__label {
+  margin-bottom: calc(18 * var(--k) * var(--u));
+  text-align: center;
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-display);
+  font-weight: 800;
+  font-size: calc(23 * var(--k) * var(--u));
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lcf-register__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(72 * var(--k) * var(--u));
+  border: max(1px, calc(1 * var(--k) * var(--u))) solid var(--lcf-road);
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(30.8 * var(--k) * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+.lcf-register__option + .lcf-register__option {
+  margin-top: calc(24 * var(--k) * var(--u));
+}
+/* ---------- Button states (all solid buttons on the page) ----------
+   A dark layer over the box colour only, so text and icons keep their colour.
+   Hover: 20% darker. Pressed: 30% darker and nudged down 1px. */
+.lcf-register__toggle,
+.lcf-register__option,
+.lcf-plan__card-cta,
+.lcf-vibe__tab,
+.lcf-plan__label {
+  --lcf-shade: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, var(--lcf-shade)), rgba(0, 0, 0, var(--lcf-shade)));
+  transition: --lcf-shade 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .lcf-register__toggle:hover,
+  .lcf-register__option:hover,
+  .lcf-plan__card-cta:hover {
+    --lcf-shade: 0.2;
+  }
+}
+.lcf-register__toggle:active,
+.lcf-register__option:active,
+.lcf-plan__card-cta:active {
+  --lcf-shade: 0.3;
+  transform: translateY(1px);
+}
+/* Venue links: no underline until hovered or focused (Instapage underlines
+   links by default, hence !important) */
+.lcf a.lcf-hero__venue,
+.lcf a.lcf-ready__venue,
+.lcf a.lcf-sticky__venue {
+  text-decoration: none !important;
+}
+.lcf a.lcf-hero__venue:hover,
+.lcf a.lcf-ready__venue:hover,
+.lcf a.lcf-sticky__venue:hover,
+.lcf a.lcf-hero__venue:focus-visible,
+.lcf a.lcf-ready__venue:focus-visible,
+.lcf a.lcf-sticky__venue:focus-visible {
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+}
+/* The street in every address is Montserrat Bold */
+.lcf-hero__venue b,
+.lcf-ready__venue b,
+.lcf-sticky__venue b {
+  font-weight: 700;
+}
+/* Lets the shade fade in rather than snap */
+@property --lcf-shade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Larger version used in the "Ready?" section (555px wide in the design) */
+.lcf-register--lg {
+  --k: 1.4416;
+}
+.lcf-register__option--jobseeker { background-color: var(--lcf-purple); }
+.lcf-register__option--employer { background-color: var(--lcf-blue); }
+/* Exhibitor spots are full: greyed out, not a link, no hover or press */
+.lcf-register__option--exhibitor,
+.lcf-register__option--exhibitor:hover,
+.lcf-register__option--exhibitor:active {
+  background-color: #a7adb8;
+  --lcf-shade: 0 !important;
+  transform: none !important;
+  cursor: default;
+  user-select: none;
+}
+
+/* ---------- Instapage: full-width sections ---------- */
+html, body { overflow-x: hidden; }
+.lcf { width: 100vw; margin-left: calc(50% - 50vw); }
+
+/* ==========================================================================
+   Section 01 - Hero (header, logo, tags, date bar)
+   Artboard: 1920 x 1530 design px
+   ========================================================================== */
+
+.lcf-hero {
+  overflow: hidden;
+}
+.lcf-hero__stage {
+  position: relative;
+  height: calc(1530 * var(--u));
+  background: var(--lcf-img-0) top center / 100% auto no-repeat;
+}
+.lcf-hero__stage > * {
+  position: absolute;
+}
+/* The background file ends at 1400px, but in the design the city carries on
+   a little further, visible in the sky panel's clipped left corner. A
+   mirrored copy of the image's bottom edge fills that gap. */
+.lcf-hero__stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1400 * var(--u));
+  height: calc(30 * var(--u));
+  background: var(--lcf-img-0) center bottom / 100% auto no-repeat;
+  transform: scaleY(-1);
+}
+
+.lcf-hero__partners {
+  left: calc(119 * var(--u));
+  top: calc(107 * var(--u));
+  width: calc(323 * var(--u));
+}
+.lcf-hero__partners img {
+  width: 100%;
+  height: auto;
+}
+.lcf-hero .lcf-register {
+  /* Slimmed to 360 so the open panel clears the logo; the right edge stays on
+     the 119px page margin, mirroring the partner lockup on the left. */
+  --w: 360;
+  --px: 20;
+  left: calc(1441 * var(--u));
+  top: calc(119 * var(--u));
+}
+
+.lcf-hero__logo {
+  left: calc(490 * var(--u));
+  top: calc(267 * var(--u));
+  width: calc(940 * var(--u));
+}
+.lcf-hero__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.lcf-hero__tagline {
+  left: 0;
+  right: 0;
+  top: calc(599 * var(--u));
+  text-align: center;
+  color: var(--lcf-ink);
+  font-family: var(--lcf-font-body);
+  font-weight: 400;
+  font-size: calc(31 * var(--u));
+  line-height: calc(42 * var(--u));
+}
+
+/* Connector lines from the tagline down to each tag */
+.lcf-hero__line {
+  width: max(1px, calc(1.5 * var(--u)));
+  background: var(--lcf-ink);
+}
+.lcf-hero__line--vibes       { left: calc(683 * var(--u));  top: calc(656 * var(--u)); height: calc(190 * var(--u)); }
+.lcf-hero__line--connections { left: calc(960 * var(--u));  top: calc(694 * var(--u)); height: calc(298 * var(--u)); }
+.lcf-hero__line--opps        { left: calc(1241 * var(--u)); top: calc(656 * var(--u)); height: calc(134 * var(--u)); }
+
+.lcf-hero__tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: calc(3 * var(--u)) solid var(--lcf-white);
+  /* Pill shape: all four corners fully rounded */
+  border-radius: calc(36 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-ui);
+  font-weight: 600;
+  font-size: calc(27.7 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+.lcf-hero__tag--vibes {
+  --rx: 36.7; --ry: 345.1; --rr: -41.23deg;
+  left: calc(557 * var(--u));
+  top: calc(846 * var(--u));
+  width: calc(251 * var(--u));
+  height: calc(71 * var(--u));
+  justify-content: flex-start;
+  padding-left: calc(35.5 * var(--u));
+  background: var(--lcf-coral);
+}
+.lcf-hero__tag--opps {
+  --rx: -89.7; --ry: 409.5; --rr: 15.22deg;
+  left: calc(1060 * var(--u));
+  top: calc(790 * var(--u));
+  width: calc(362 * var(--u));
+  height: calc(70 * var(--u));
+  background: var(--lcf-bondi);
+}
+.lcf-hero__tag--connections {
+  --rx: -59.8; --ry: 251.2; --rr: -1.16deg;
+  left: calc(788 * var(--u));
+  top: calc(992 * var(--u));
+  width: calc(343 * var(--u));
+  height: calc(73 * var(--u));
+  background: var(--lcf-purple);
+}
+
+/* After the drop (or straight away when the page loads part-scrolled or the
+   visitor prefers reduced motion): tags resting on the date bar, lines gone.
+   --rx/--ry/--rr on each tag are its resting offset and angle, taken from the
+   approved resting layout. */
+.lcf-hero__line {
+  transform-origin: top;
+}
+.lcf-hero.is-landed .lcf-hero__line {
+  transform: scaleY(0);
+}
+.lcf-hero.is-landed .lcf-hero__tag {
+  transform: translate(calc(var(--rx) * var(--u)), calc(var(--ry) * var(--u))) rotate(var(--rr));
+}
+
+/* Top of the sky panel behind the danfo: its tilted, clipped-corner edge
+   cuts across the bottom of the city image. Only the strip down to 1430 is
+   drawn here; below that the Fest Plan section's matching sky shows. */
+.lcf-hero__ground {
+  left: calc(-22.4 * var(--u));
+  top: calc(1354.9 * var(--u));
+  width: calc(1972.92 * var(--u));
+  height: calc(75.1 * var(--u));
+  background: url("/assets/original-02.svg") top left / 100% auto no-repeat;
+}
+
+/* Date + venue bar: white frame, navy fill, tilted ~1.1 deg */
+.lcf-hero__bar {
+  left: calc(117 * var(--u));
+  top: calc(1315 * var(--u));
+  width: calc(1686 * var(--u));
+  height: calc(210 * var(--u));
+  background: var(--lcf-navy-bar);
+  border: calc(10 * var(--u)) solid var(--lcf-white);
+  transform: rotate(-1.22deg);
+  color: var(--lcf-white);
+}
+.lcf-hero__bar > * {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* Date stacked on two lines (one row with a divider on phones) */
+.lcf-hero__date {
+  top: calc(50% + 2.4 * var(--u));
+  left: calc(84 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(52.4 * var(--u));
+  line-height: calc(75 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lcf-hero__date-divider {
+  display: none;
+  width: max(1px, calc(3 * var(--u)));
+  height: calc(50 * var(--u));
+  background: var(--lcf-white);
+}
+.lcf-hero__pin {
+  left: calc(834 * var(--u));
+  width: calc(56.43 * var(--u));
+  height: calc(83.12 * var(--u));
+}
+.lcf-hero__venue {
+  left: calc(933.5 * var(--u));
+  color: var(--lcf-white);
+  text-decoration: none;
+  font-family: var(--lcf-font-ui);
+  font-weight: 500;
+  font-size: calc(37.8 * var(--u));
+  line-height: calc(48.3 * var(--u));
+  white-space: nowrap;
+}
+.lcf-hero__venue:hover,
+.lcf-hero__venue:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ==========================================================================
+   Section 02 - Fest Plan (danfo, windows, sign, road, text strip)
+   Artboard: 1920 x 1360 design px. The top 130px of the hero is transparent,
+   so this section's sky, decor and bus roof show through beneath the date bar.
+   ========================================================================== */
+
+.lcf-hero {
+  z-index: 2;
+}
+.lcf-plan {
+  z-index: 1;
+  overflow-x: clip;
+}
+.lcf-plan__stage {
+  position: relative;
+  height: calc(1360 * var(--u));
+  background: var(--lcf-sky);
+}
+.lcf-plan__stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(130 * var(--u));
+  background: var(--lcf-sky);
+}
+.lcf-plan__stage > * {
+  position: absolute;
+}
+
+.lcf-plan__decor--left {
+  left: calc(13.5 * var(--u));
+  top: calc(-21.5 * var(--u));
+  width: calc(101.19 * var(--u));
+}
+.lcf-plan__decor--right {
+  left: calc(1795 * var(--u));
+  top: calc(-20.5 * var(--u));
+  width: calc(108.26 * var(--u));
+}
+
+/* ---------- Road: tilted band with lane dashes and the text strip ---------- */
+.lcf-plan__road {
+  left: calc(-60 * var(--u));
+  top: calc(770 * var(--u));
+  width: calc(2040 * var(--u));
+  height: calc(566.3 * var(--u));
+  background: var(--lcf-road);
+  transform: rotate(-1.17deg);
+  transform-origin: calc(1020 * var(--u)) calc(300 * var(--u));
+  overflow: hidden;
+}
+.lcf-plan__road > * {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.lcf-plan__lanes {
+  top: calc(154.5 * var(--u));
+  height: calc(44.5 * var(--u));
+  background: linear-gradient(90deg, var(--lcf-white) calc(380.5 * var(--u)), transparent 0)
+    calc(-37.5 * var(--u)) 0 / calc(687 * var(--u)) 100% repeat-x;
+}
+.lcf-plan__strip {
+  top: calc(300.5 * var(--u));
+  height: calc(190 * var(--u));
+}
+.lcf-plan__strip-track {
+  display: flex;
+  align-items: center;
+  gap: calc(92.5 * var(--u));
+  height: 100%;
+  width: max-content;
+  transform: translateX(calc(var(--lcf-strip-x) * var(--u)));
+  --lcf-strip-x: -738.4; /* puts "DREAM" where the design has it */
+  --lcf-strip-loop: 6421.2; /* width of one repeat, in design px */
+  --lcf-strip-time: 42.8s; /* 150 design px a second */
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-fun);
+  font-size: calc(176 * var(--u));
+  letter-spacing: 0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lcf-plan__strip-track i {
+  flex: none;
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  position: relative;
+  top: calc(-2.5 * var(--u));
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Danfo: SVG scaled 3.459x, tilted with the road ---------- */
+.lcf-plan__bus {
+  left: calc(-34.7 * var(--u));
+  top: calc(-6.3 * var(--u));
+  width: calc(2015.8 * var(--u));
+  height: calc(937.3 * var(--u));
+  transform: rotate(-1.22deg);
+}
+.lcf-plan__bus > * {
+  position: absolute;
+}
+.lcf-danfo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lcf-danfo__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Windows: each button covers its pane; content placed to match the design */
+.lcf-plan__window {
+  top: calc(64 * var(--u));
+  height: calc(228 * var(--u));
+  text-align: left;
+}
+.lcf-plan__window--job     { left: calc(253.5 * var(--u));  width: calc(476.6 * var(--u)); }
+.lcf-plan__window--hire    { left: calc(776.2 * var(--u));  width: calc(463.1 * var(--u)); }
+.lcf-plan__window--exhibit { left: calc(1317.6 * var(--u)); width: calc(490.7 * var(--u)); }
+.lcf-plan__window:focus-visible {
+  outline: 3px solid var(--lcf-blue);
+  outline-offset: -6px;
+}
+.lcf-plan__window > * {
+  position: absolute;
+  white-space: nowrap;
+}
+.lcf-plan__script {
+  color: var(--lcf-script);
+  font-family: var(--lcf-font-script);
+  font-size: calc(var(--lcf-script-size) * var(--u));
+  line-height: 1;
+  --lcf-script-size: 80.4;
+}
+.lcf-plan__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(62.5 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--lcf-label-size) * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+  --lcf-label-size: 27;
+}
+.lcf-plan__window--job .lcf-plan__script     { left: calc(85.9 * var(--u)); top: calc(46.1 * var(--u)); }
+.lcf-plan__window--hire .lcf-plan__script    { left: calc(44.2 * var(--u)); top: calc(45.1 * var(--u)); }
+.lcf-plan__window--exhibit .lcf-plan__script { left: calc(25.8 * var(--u)); top: calc(43.6 * var(--u)); }
+.lcf-plan__window--job .lcf-plan__label {
+  left: calc(132.5 * var(--u));
+  top: calc(128.4 * var(--u));
+  width: calc(249.5 * var(--u));
+  background-color: var(--lcf-purple);
+}
+.lcf-plan__window--hire .lcf-plan__label {
+  left: calc(121.8 * var(--u));
+  top: calc(127 * var(--u));
+  width: calc(196 * var(--u));
+  background-color: var(--lcf-blue);
+}
+.lcf-plan__window--exhibit .lcf-plan__label {
+  left: calc(74.9 * var(--u));
+  top: calc(125.5 * var(--u));
+  width: calc(247.5 * var(--u));
+  background-color: var(--lcf-bondi);
+}
+
+/* Sign on the bus side */
+.lcf-plan__sign {
+  left: calc(580.5 * var(--u));
+  top: calc(306.6 * var(--u));
+  width: calc(829.5 * var(--u));
+  height: calc(304.5 * var(--u));
+  background: var(--lcf-navy);
+}
+.lcf-plan__sign > *,
+.lcf-plan__sign-title > * {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lcf-plan__sign-title {
+  position: absolute;
+  inset: 0;
+  font-weight: normal;
+}
+/* Centred across the sign */
+.lcf-plan__sign-top {
+  left: 0;
+  width: calc(829.5 * var(--u));
+  text-align: center;
+  top: calc(31.5 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(64.1 * var(--u));
+  text-transform: uppercase;
+}
+.lcf-plan__sign-big {
+  left: calc(42 * var(--u));
+  top: calc(112.5 * var(--u));
+  width: calc(735.11 * var(--u));
+}
+.lcf-plan__sign-big img {
+  width: 100%;
+  height: auto;
+}
+.lcf-plan__sign-q {
+  left: calc(775.5 * var(--u));
+  top: calc(111.5 * var(--u));
+  width: calc(82.5 * var(--u));
+  height: calc(82 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lcf-red);
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(67 * var(--u));
+}
+.lcf-plan__sign-hint {
+  left: calc(89 * var(--u));
+  top: calc(250 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(29.3 * var(--u));
+  letter-spacing: 0.229em;
+  text-transform: uppercase;
+}
+
+/* ---------- Window states ----------
+   The pane gets a light shade (clipped to its shape) and the label's box
+   darkens 20%, on hover and while the window's card is open. */
+.lcf-plan__window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 17, 83, 0.06);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.lcf-plan__window--job::before     { clip-path: polygon(17.3% 0, 100% 0, 100% 100%, 0 100%); }
+.lcf-plan__window--exhibit::before { clip-path: polygon(0 0, 75.3% 0, 100% 100%, 0 100%); }
+@media (hover: hover) {
+  .lcf-plan__window:hover::before { opacity: 1; }
+  .lcf-plan__window:hover .lcf-plan__label { --lcf-shade: 0.2; }
+}
+.lcf-plan__window[aria-expanded="true"]::before { opacity: 1; }
+.lcf-plan__window[aria-expanded="true"] .lcf-plan__label { --lcf-shade: 0.2; }
+.lcf-plan__window:active .lcf-plan__label { --lcf-shade: 0.3; }
+
+/* ---------- Window chevrons ---------- */
+.lcf-plan__chevron {
+  width: calc(19.6 * var(--u));
+  height: calc(11.5 * var(--u));
+}
+.lcf-plan__window--job .lcf-plan__chevron     { left: calc(247.5 * var(--u)); top: calc(200.4 * var(--u)); color: var(--lcf-purple); }
+.lcf-plan__window--hire .lcf-plan__chevron    { left: calc(210 * var(--u));   top: calc(199 * var(--u));   color: var(--lcf-blue); }
+.lcf-plan__window--exhibit .lcf-plan__chevron { left: calc(188.9 * var(--u)); top: calc(197.5 * var(--u)); color: var(--lcf-bondi); }
+.lcf-plan__window[aria-expanded="true"] .lcf-plan__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Cards that drop from the windows ---------- */
+.lcf-plan__cards {
+  inset: 0;
+  pointer-events: none;
+}
+.lcf-plan__card {
+  position: absolute;
+  top: calc(323.6 * var(--u));
+  width: calc(455.6 * var(--u));
+  height: calc(588 * var(--u));
+  pointer-events: auto;
+  animation: lcf-card-drop 0.55s linear both;
+}
+.lcf-plan__card[hidden] {
+  display: none;
+}
+.lcf-plan__card--job     { left: calc(204.3 * var(--u)); background: var(--lcf-card-job); }
+.lcf-plan__card--hire    { left: calc(732.8 * var(--u)); background: var(--lcf-card-hire); }
+.lcf-plan__card--exhibit { left: calc(1262.4 * var(--u)); background: var(--lcf-card-exhibit); }
+.lcf-plan__card > * {
+  position: absolute;
+}
+.lcf-plan__char {
+  left: calc(28.3 * var(--u));
+  top: calc(-47 * var(--u));
+  width: calc(399 * var(--u));
+  height: auto;
+}
+.lcf-plan__card-text {
+  left: 0;
+  right: 0;
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-ink);
+  font-family: var(--lcf-font-ui);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: calc(var(--lh) * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  --y: 368.6; --s: 23.4; --lh: 32.1;
+}
+.lcf-plan__card-cta {
+  left: calc(30.5 * var(--u));
+  top: calc(488 * var(--u));
+  width: calc(391.7 * var(--u));
+  height: calc(60 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --s: 25.4;
+}
+.lcf-plan__card--job .lcf-plan__card-cta     { background-color: var(--lcf-purple); }
+.lcf-plan__card--hire .lcf-plan__card-cta    { background-color: var(--lcf-blue); }
+/* Exhibitor card has no button (spots are full): its text sits centred in
+   the space the text and button shared on the other cards */
+.lcf-plan__card--exhibit .lcf-plan__card-text { --y: 410; }
+.lcf-plan__card-cta:focus-visible {
+  outline: 3px solid var(--lcf-yellow);
+  outline-offset: 3px;
+}
+
+/* Drops a short way into place and bounces twice, small and fast */
+@keyframes lcf-card-drop {
+  0%   { opacity: 0; transform: translateY(calc(-18 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  15%  { opacity: 1; }
+  40%  { transform: translateY(0); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  58%  { transform: translateY(calc(-6 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  74%  { transform: translateY(0); animation-timing-function: cubic-bezier(0, .55, .45, 1); }
+  86%  { transform: translateY(calc(-1.8 * var(--u))); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Continuous motion: the danfo "drives" while the scene moves ---------- */
+/* Road moves 245 design px a second; wheels turn to match (radius 157px). */
+.lcf-danfo__wheel {
+  animation: lcf-spin 4s linear infinite;
+}
+.lcf-plan__lanes {
+  animation: lcf-lanes 2.8s linear infinite;
+}
+.lcf-plan__strip-track {
+  animation: lcf-strip var(--lcf-strip-time) linear infinite;
+}
+.lcf-plan__decor--left {
+  animation: lcf-decor-left 50s linear infinite;
+}
+.lcf-plan__decor--right {
+  animation: lcf-decor-right 50s linear infinite;
+}
+@keyframes lcf-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes lcf-lanes {
+  from { background-position-x: calc(-37.5 * var(--u)); }
+  to   { background-position-x: calc(-724.5 * var(--u)); }
+}
+@keyframes lcf-strip {
+  to { translate: calc(var(--lcf-strip-loop) * -1 * var(--u)) 0; }
+}
+/* Decor drifts left, leaves the screen, and comes back in from the right */
+@keyframes lcf-decor-left {
+  0%     { translate: 0 0; }
+  5.67%  { translate: calc(-114.5 * var(--u)) 0; }
+  5.68%  { translate: calc(1906.5 * var(--u)) 0; }
+  100%   { translate: 0 0; }
+}
+@keyframes lcf-decor-right {
+  0%     { translate: 0 0; }
+  93.84% { translate: calc(-1903 * var(--u)) 0; }
+  93.85% { translate: calc(125 * var(--u)) 0; }
+  100%   { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcf-danfo__wheel,
+  .lcf-plan__lanes,
+  .lcf-plan__strip-track,
+  .lcf-plan__decor,
+  .lcf-plan__card {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   Section 03 - Make the most of your experience
+   Artboard: 1920 x 1211 design px
+   ========================================================================== */
+
+.lcf-exp {
+  overflow: hidden;
+}
+.lcf-exp__stage {
+  position: relative;
+  height: calc(1211 * var(--u));
+  background: linear-gradient(var(--lcf-sky) calc(532 * var(--u)), var(--lcf-paper) 0);
+}
+.lcf-exp__stage > * {
+  position: absolute;
+}
+
+/* ---------- Heading: script "Make" + display lines ---------- */
+.lcf-exp__heading {
+  inset: 0;
+  font-weight: normal;
+  pointer-events: none;
+}
+.lcf-exp__heading > * {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lcf-exp__make {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-script);
+  font-family: var(--lcf-font-script);
+  font-size: calc(var(--s) * var(--u));
+  --x: 93.4; --y: 72.1; --s: 269.8;
+}
+.lcf-exp__most {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  letter-spacing: var(--ls);
+  text-transform: uppercase;
+  --x: 852.4; --y: 127.4; --s: 63.9; --ls: 0em;
+}
+/* Phones spell out "Make the" here instead of the script "Make" */
+.lcf-exp__most-make,
+.lcf-exp__most-br {
+  display: none;
+}
+.lcf-exp__experience {
+  left: calc(844 * var(--u));
+  top: calc(207.5 * var(--u));
+  width: calc(875.9 * var(--u));
+}
+
+/* ---------- Card with the four extras ---------- */
+.lcf-exp__card {
+  left: calc(199.5 * var(--u));
+  top: calc(409.5 * var(--u));
+  width: calc(1521 * var(--u));
+  height: calc(670 * var(--u));
+  list-style: none;
+  background: var(--lcf-cream);
+  border: var(--lcf-hairline) solid var(--lcf-card-line);
+}
+/* Dividers */
+.lcf-exp__card::before,
+.lcf-exp__card::after {
+  content: "";
+  position: absolute;
+  background: var(--lcf-divider);
+}
+.lcf-exp__card::before {
+  left: calc(680 * var(--u));
+  top: calc(79 * var(--u));
+  width: var(--lcf-hairline);
+  height: calc(471 * var(--u));
+}
+.lcf-exp__card::after {
+  left: calc(126.5 * var(--u));
+  top: calc(282 * var(--u));
+  width: calc(1268.5 * var(--u));
+  height: var(--lcf-hairline);
+}
+
+.lcf-exp__item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.lcf-exp__item--1 { --x: 128; --y: 107; }
+.lcf-exp__item--3 { --x: 750; --y: 107; }
+.lcf-exp__item--2 { --x: 128; --y: 361.5; }
+.lcf-exp__item--4 { --x: 750; --y: 361.5; }
+.lcf-exp__item > * {
+  position: absolute;
+  white-space: nowrap;
+}
+.lcf-exp__icon,
+.lcf-exp__tree,
+.lcf-exp__experience {
+  height: auto;
+}
+.lcf-exp__num {
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(42.5 * var(--u));
+  height: calc(42 * var(--u));
+  background: var(--lcf-coral);
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-ui);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 1;
+}
+.lcf-exp__title {
+  left: calc(var(--tx, 63.4) * var(--u));
+  top: calc(var(--ty, -3.3) * var(--u));
+  color: var(--lcf-ink);
+  font-family: var(--lcf-font-ui);
+  font-weight: 700;
+  font-size: calc(var(--ts, 41) * var(--u));
+  line-height: 1;
+}
+.lcf-exp__desc {
+  left: calc(var(--dx, 62.5) * var(--u));
+  top: calc(var(--dy, 60.1) * var(--u));
+  color: var(--lcf-ink);
+  font-family: var(--lcf-font-body);
+  font-weight: 400;
+  font-size: calc(var(--ds, 31) * var(--u));
+  line-height: calc(var(--dl, 44) * var(--u));
+}
+
+/* Faint illustrations behind each item, at 1:1 */
+.lcf-exp__icon--bus     { left: calc(368 * var(--u));   top: calc(-14 * var(--u)); width: calc(137.09 * var(--u)); }
+.lcf-exp__icon--sign    { left: calc(519.5 * var(--u)); top: calc(-27 * var(--u)); width: calc(88.03 * var(--u)); }
+.lcf-exp__icon--nursery { left: calc(370.5 * var(--u)); top: calc(15 * var(--u));  width: calc(131.93 * var(--u)); }
+.lcf-exp__icon--venue   { left: calc(498 * var(--u));   top: calc(2 * var(--u));   width: calc(130.33 * var(--u)); }
+
+/* ---------- Road, banner, BRT, trees ---------- */
+.lcf-exp__road {
+  height: var(--lcf-hairline);
+}
+.lcf-exp__road--back {
+  left: 0;
+  right: 0;
+  top: calc(1116 * var(--u));
+  background: var(--lcf-road-back);
+}
+.lcf-exp__road--front {
+  left: calc(204.5 * var(--u));
+  top: calc(1168.5 * var(--u));
+  width: calc(1511 * var(--u));
+  background: var(--lcf-road-front);
+}
+
+/* Bus, tow bar and banner travel together; children keep their own
+   design coordinates inside this full-size layer. */
+.lcf-exp__convoy {
+  inset: 0;
+  pointer-events: none;
+}
+.lcf-exp__convoy > * {
+  position: absolute;
+}
+.lcf-exp__banner {
+  left: calc(655 * var(--u));
+  top: calc(1048.5 * var(--u));
+  width: calc(512 * var(--u));
+  height: calc(61.5 * var(--u));
+  padding-left: calc(var(--px) * var(--u));
+  display: flex;
+  align-items: center;
+  background: var(--lcf-coral);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, calc(19.5 * var(--u)) 50%);
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  letter-spacing: var(--ls);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --px: 38.8; --s: 27.4; --ls: 0.1665em;
+}
+.lcf-exp__tow {
+  left: calc(1167 * var(--u));
+  top: calc(1076.5 * var(--u));
+  width: calc(12 * var(--u));
+  height: calc(5.5 * var(--u));
+  background: #293430;
+}
+.lcf-brt {
+  left: calc(1179 * var(--u));
+  top: calc(1010 * var(--u));
+  width: calc(583.5 * var(--u));
+  height: auto;
+  overflow: visible;
+}
+.lcf-brt__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lcf-exp__tree {
+  width: calc(62.54 * var(--u));
+}
+.lcf-exp__tree--left   { left: calc(255 * var(--u));    top: calc(1122.2 * var(--u)); z-index: 1; }
+.lcf-exp__tree--right  { left: calc(1509.5 * var(--u)); top: calc(1122.2 * var(--u)); z-index: 1; }
+/* Small tree tucked behind the banner's notch */
+.lcf-exp__tree--banner {
+  left: calc(638.5 * var(--u));
+  top: calc(1062.5 * var(--u));
+  width: calc(37.7 * var(--u));
+}
+
+/* Banner ripple: the banner is cut into thin vertical slices (js/lcf.js). A
+   wave runs from the tow bar (anchored, still) to the loose notched end
+   (moves most): each slice rises and falls a moment after its neighbour, and
+   lightens or darkens as it turns towards or away from the viewer. */
+.lcf-exp__banner.is-flag {
+  background: none;
+  clip-path: none;
+  padding: 0;
+}
+.lcf-exp__slice {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  /* --amp: up/down reach in design px, larger towards the loose end
+     --lag: how far behind the tow bar this slice is in the wave */
+  animation:
+    lcf-flag-wave 0.7s ease-in-out infinite alternate,
+    lcf-flag-shade 0.7s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--lag) * 1s - 2.8s),
+    calc(var(--lag) * 1s - 2.8s - 0.35s);
+}
+.lcf-exp__slice > .lcf-exp__banner {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * var(--w) * -1);
+}
+@keyframes lcf-flag-wave {
+  from { transform: translateY(calc(var(--amp) * -1 * var(--u))); }
+  to   { transform: translateY(calc(var(--amp) * var(--u))); }
+}
+@keyframes lcf-flag-shade {
+  from { filter: brightness(1.08); }
+  to   { filter: brightness(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcf-exp__slice { animation: none; }
+}
+
+/* ==========================================================================
+   Section 03s - Meet the Voices (speakers)
+   From Speakers/LCF Speakers.pdf (1920 x 1955). The section starts 64 px
+   into that artboard, where the mockup puts it under the Experience road,
+   so the artboard here is 1920 x 1891 and every y below is PDF y - 64.
+   Text is placed by baseline (measured in the browser): Monument's line box
+   at line-height 1 has the baseline 0.799em down (0.8515em at the names'
+   1.105); Montserrat at line-height 1.5 has it 1.1085em down.
+   ========================================================================== */
+
+.lcf-spk__stage {
+  position: relative;
+  /* PDF bottom margin halved: 126 px off the 1891 */
+  height: calc(1765 * var(--u));
+  background: var(--lcf-sky);
+}
+.lcf-spk__stage > * {
+  position: absolute;
+}
+/* Instapage's own styles indent lists and space headings and paragraphs,
+   and they outrank the page's zero-specificity reset, so zero them here */
+.lcf-spk__heading,
+.lcf-spk__cards,
+.lcf-spk__card,
+.lcf-spk__name,
+.lcf-spk__role {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Heading: "MEET THE" over the outlined "VOICES" ---------- */
+.lcf-spk__heading {
+  left: 0;
+  top: 0;
+  width: calc(1920 * var(--u));
+  height: calc(260 * var(--u));
+  font-weight: normal;
+}
+.lcf-spk__heading > * {
+  position: absolute;
+}
+.lcf-spk__meet {
+  left: 0;
+  right: 0;
+  top: calc((136.85 - 0.799 * var(--s)) * var(--u));
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* 64, like "Make the most of your" and "Last year was a" */
+  --s: 64;
+}
+/* 110 tall, like "Experience" and "Whole vibe"; centred */
+.lcf-spk__voices {
+  left: calc((960 - 487.25 / 2) * var(--u));
+  top: calc(146.91 * var(--u));
+  width: calc(487.25 * var(--u));
+  height: auto;
+}
+
+/* ---------- Cards: photo on its colour, then a pale panel ---------- */
+.lcf-spk__cards {
+  inset: 0;
+  list-style: none;
+}
+.lcf-spk__card {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(447.494 * var(--u));
+  list-style: none;
+}
+/* Position, panel height, role baseline (in the panel): straight from the PDF */
+.lcf-spk__card--1 { --x: 200;      --y: 347.867;  --ph: 250.036; --rb: 167.84; }
+.lcf-spk__card--2 { --x: 736.253;  --y: 347.867;  --ph: 287.874; --rb: 210.84; }
+.lcf-spk__card--3 { --x: 1272.506; --y: 347.867;  --ph: 250.036; --rb: 167.84; }
+.lcf-spk__card--4 { --x: 200;      --y: 1077.395; --ph: 246.344; --rb: 157.54; }
+.lcf-spk__card--5 { --x: 736.253;  --y: 1107.395; --ph: 235.573; --rb: 158.6; }
+.lcf-spk__card--6 { --x: 1272.506; --y: 1077.395; --ph: 232.41;  --rb: 158.54; }
+.lcf-spk__photo {
+  width: 100%;
+  height: calc(403.126 * var(--u));
+}
+.lcf-spk__panel {
+  position: relative;
+  height: calc(var(--ph) * var(--u));
+  background: #cee9f4;
+  text-align: center;
+}
+/* Groups name and role for the phone layout; no box of its own here */
+.lcf-spk__text {
+  display: contents;
+}
+.lcf-spk__name,
+.lcf-spk__role {
+  position: absolute;
+  left: 0;
+  right: 0;
+  white-space: nowrap;
+}
+.lcf-spk__name {
+  top: calc((71.16 - 0.8515 * var(--s)) * var(--u));
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1.105;
+  letter-spacing: -0.023em;
+  text-transform: uppercase;
+  --s: 40.418;
+}
+.lcf-spk__role {
+  top: calc((var(--rb) - 1.1085 * var(--s)) * var(--u));
+  color: var(--lcf-navy-bar);
+  font-family: var(--lcf-font-ui);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1.5;
+  --s: 16;
+}
+
+/* ==========================================================================
+   Section 04 - Last year was a whole vibe (photo grid + event tabs)
+   Artboard: 1920 x 1640.5 design px (1550.5, plus 90 of sky for the
+   photo consent notice)
+   ========================================================================== */
+
+.lcf-vibe {
+  overflow: hidden;
+}
+.lcf-vibe__sets:focus-visible {
+  outline: none;
+}
+.lcf-vibe__stage {
+  position: relative;
+  height: calc(1640.5 * var(--u));
+  /* The hero's skyline again, set lower so only the city shows */
+  background: var(--lcf-img-0) 0 calc(624.5 * var(--u)) / 100% auto no-repeat,
+    var(--lcf-sky);
+}
+.lcf-vibe__stage > * {
+  position: absolute;
+}
+
+/* ---------- Heading ---------- */
+.lcf-vibe__heading {
+  inset: 0 0 auto;
+  height: 0;
+  font-weight: normal;
+}
+.lcf-vibe__heading > * {
+  position: absolute;
+}
+.lcf-vibe__last {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-blue);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  letter-spacing: var(--ls);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --x: 549.2; --y: 100.9; --s: 64; --ls: 0em;
+}
+.lcf-vibe__whole {
+  left: calc(526 * var(--u));
+  top: calc(182 * var(--u));
+  width: calc(868.48 * var(--u));
+  height: auto;
+}
+.lcf-vibe__sub {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-ink);
+  font-family: var(--lcf-font-ui);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  --x: 476; --y: 349.5; --s: 30.9;
+}
+/* Line break used on phones only */
+.lcf-vibe__sub-br {
+  display: none;
+}
+.lcf-vibe__sub strong {
+  font-weight: 700;
+}
+
+/* ---------- Polaroid carousel ----------
+   Five polaroids show at once, fanned out from the middle one. Each polaroid
+   takes the pose of its slot (--k: -2..2 visible, +/-3 parked off-screen) and
+   slides between poses when the carousel moves (js/lcf.js). Pose values are
+   measured from the approved mockup. */
+.lcf-vibe__sets {
+  inset: 0;
+  pointer-events: none;
+}
+.lcf-vibe__set {
+  position: absolute;
+  inset: 0;
+}
+.lcf-vibe__set {
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+/* The set not on show fades out (tab switch); it keeps the same positions */
+.lcf-vibe__set.is-off {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.lcf-pol {
+  position: absolute;
+  left: calc((960 - 322.5) * var(--u));
+  top: calc(451.6 * var(--u));
+  width: calc(645 * var(--u));
+  height: calc(715 * var(--u));
+  padding: calc(43 * var(--u)) calc(38 * var(--u)) calc(107 * var(--u));
+  background: var(--lcf-white);
+  box-shadow: 0 calc(12 * var(--u)) calc(36 * var(--u)) rgba(12, 17, 83, 0.12);
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  transform:
+    translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)))
+    rotate(var(--r))
+    scale(var(--s));
+  transition: transform 0.8s cubic-bezier(.45, 0, .25, 1);
+  /* slot 0 by default */
+  --x: 0; --y: 0; --r: 0deg; --s: 1;
+  z-index: 3;
+}
+.lcf-pol__photo {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ph);
+}
+.lcf-pol__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lcf-pol[data-k="1"]  { --x: 530;   --y: 47.3; --r: 2.6deg;  --s: 0.85;  z-index: 2; }
+.lcf-pol[data-k="-1"] { --x: -530;  --y: 47.3; --r: -2.6deg; --s: 0.85;  z-index: 2; }
+.lcf-pol[data-k="2"]  { --x: 991;   --y: 76.5; --r: 6.3deg;  --s: 0.745; z-index: 1; }
+.lcf-pol[data-k="-2"] { --x: -991;  --y: 76.5; --r: -6.3deg; --s: 0.745; z-index: 1; }
+.lcf-pol[data-k="3"]  { --x: 1460;  --y: 110;  --r: 10deg;   --s: 0.66;  z-index: 0; }
+.lcf-pol[data-k="-3"] { --x: -1460; --y: 110;  --r: -10deg;  --s: 0.66;  z-index: 0; }
+/* The middle polaroid isn't clickable, so it keeps the normal cursor */
+.lcf-pol[data-k="0"] {
+  cursor: default;
+}
+.lcf-pol.no-slide {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcf-pol { transition: none; }
+}
+
+/* ---------- Event tabs ----------
+   One tab each side of the middle polaroid, level with its top edge, joined
+   to it by a thin dashed line. */
+.lcf-vibe__tabs {
+  left: 0;
+  top: calc(428.7 * var(--u));
+  width: calc(1920 * var(--u));
+  height: calc(67.9 * var(--u));
+  z-index: 4;
+}
+.lcf-vibe__tabs::before,
+.lcf-vibe__tabs::after {
+  content: "";
+  position: absolute;
+  top: calc(33.9 * var(--u));
+  height: max(1px, calc(1 * var(--u)));
+  background: repeating-linear-gradient(90deg, var(--lcf-tab-dash) 0 calc(10 * var(--u)), transparent 0 calc(23 * var(--u)));
+}
+.lcf-vibe__tabs::before { left: calc(491 * var(--u));  width: calc(136 * var(--u)); }
+.lcf-vibe__tabs::after  { left: calc(1293 * var(--u)); width: calc(146 * var(--u)); }
+.lcf-vibe__tab {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: calc(34 * var(--u));
+  font-family: var(--lcf-font-ui);
+  font-weight: 700;
+  font-size: calc(var(--lcf-tab-size) * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  --lcf-tab-size: 20.6;
+}
+.lcf-vibe__tab:first-child { left: calc(199.5 * var(--u));  width: calc(287.2 * var(--u)); }
+.lcf-vibe__tab:last-child  { left: calc(1443.3 * var(--u)); width: calc(277.2 * var(--u)); }
+/* Active: teal with a thin dark outline. Inactive: near-white, teal text and outline. */
+.lcf-vibe__tab[aria-selected="true"] {
+  background-color: var(--lcf-bondi);
+  color: var(--lcf-white);
+  box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--u))) var(--lcf-tab-line);
+  /* The active tab has no hover or pressed state */
+  cursor: default;
+}
+.lcf-vibe__tab[aria-selected="false"] {
+  background-color: var(--lcf-tab-off);
+  color: var(--lcf-bondi);
+  box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--u))) var(--lcf-bondi);
+}
+/* Inactive tab: a light teal tint on hover, deeper when pressed */
+@media (hover: hover) {
+  .lcf-vibe__tab[aria-selected="false"]:hover {
+    background-color: var(--lcf-tab-off-hover);
+  }
+}
+.lcf-vibe__tab[aria-selected="false"]:active {
+  background-color: var(--lcf-tab-off-press);
+  transform: translateY(1px);
+}
+.lcf-vibe__tab:focus-visible {
+  outline: 3px solid var(--lcf-yellow);
+  outline-offset: 3px;
+}
+
+/* ---------- Photo consent notice ----------
+   From Consent/Photo Consent.pdf: a camera tile with two lines of Open Sans
+   beside it, centred in the sky under the polaroids. --x, --y: the tile's
+   top-left; the text lines are set from their baselines. */
+.lcf-vibe__consent {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  margin: 0;
+  font-family: var(--lcf-font-body);
+  white-space: nowrap;
+  z-index: 4;
+  --x: 564.6; --y: 1212;
+}
+.lcf-vibe__consent > * {
+  position: absolute;
+  display: block;
+}
+.lcf-vibe__consent-tile {
+  left: 0;
+  top: 0;
+  width: calc(74.88 * var(--u));
+  height: calc(74.88 * var(--u));
+  border-radius: calc(15.49 * var(--u));
+  background: #fcfcfc;
+  box-shadow: inset 0 0 0 max(0.5px, calc(0.6 * var(--u))) rgba(2, 63, 165, 0.45);
+}
+.lcf-vibe__consent-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* line-height 1.362em is Open Sans' own line box, so the baseline sits
+   1.069em below the top */
+.lcf-vibe__consent-head {
+  left: calc(98.1 * var(--u));
+  top: calc((33.42 - 1.069 * var(--hs)) * var(--u));
+  color: var(--lcf-navy);
+  font-weight: 700;
+  font-size: calc(var(--hs) * var(--u));
+  letter-spacing: -0.01em;
+  line-height: 1.362;
+  --hs: 31.17;
+}
+.lcf-vibe__consent-body {
+  left: calc(98.4 * var(--u));
+  top: calc((65.28 - 1.069 * var(--bs)) * var(--u));
+  color: var(--lcf-ink);
+  font-weight: 500;
+  font-size: calc(var(--bs) * var(--u));
+  line-height: 1.362;
+  --bs: 18.26;
+}
+
+/* ==========================================================================
+   Section 05 - Ready? (stacked lettering, badge, event details, CTA)
+   Artboard: 1920 x 899 design px
+   Section 06 - Partner band. Artboard: 1920 x 386 design px (LCF_Partnership.pdf)
+   ========================================================================== */
+
+.lcf-ready,
+.lcf-band {
+  overflow: hidden;
+}
+.lcf-ready {
+  /* Upward dropdowns may rise above the section; nothing spills sideways */
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 3;
+}
+.lcf-ready__stage {
+  position: relative;
+  height: calc(1356 * var(--u));
+  background: var(--lcf-road);
+}
+.lcf-ready__stage > *,
+.lcf-ready__title > * {
+  position: absolute;
+}
+.lcf-ready__title {
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Three READY?s, fading into the navy */
+.lcf-ready__word {
+  left: calc(201 * var(--u));
+  width: calc(618.53 * var(--u));
+  height: auto;
+}
+.lcf-ready__word--1 { top: calc(133 * var(--u)); }
+.lcf-ready__word--2 { top: calc(327.5 * var(--u)); opacity: 0.6; }
+.lcf-ready__word--3 { top: calc(522 * var(--u)); opacity: 0.3; }
+
+.lcf-ready__badge {
+  left: calc(645.5 * var(--u));
+  top: calc(241.5 * var(--u));
+  width: calc(275.03 * var(--u));
+  height: auto;
+}
+/* Turns once every 12s, but only while the section is on screen (js/lcf.js
+   adds .is-visible); paused otherwise so it resumes from the same angle. */
+.lcf-ready__badge {
+  animation: lcf-badge-spin 12s linear infinite paused;
+}
+.lcf-ready.is-visible .lcf-ready__badge {
+  animation-play-state: running;
+}
+@keyframes lcf-badge-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcf-ready__badge { animation: none; }
+}
+.lcf-ready__arrow {
+  left: calc(778 * var(--u));
+  top: calc(367 * var(--u));
+  width: calc(260.55 * var(--u));
+  height: auto;
+}
+
+/* Event details */
+.lcf-ready__date {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: calc(var(--lh) * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+  --x: 1161.4; --y: 148.1; --s: 46.73; --lh: 66.5;
+}
+.lcf-ready__pin {
+  left: calc(1161 * var(--u));
+  top: calc(345.5 * var(--u));
+  width: calc(56.43 * var(--u));
+  height: auto;
+}
+.lcf-ready__venue {
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  color: var(--lcf-white);
+  text-decoration: none;
+  font-family: var(--lcf-font-ui);
+  font-weight: 500;
+  font-size: calc(var(--s) * var(--u));
+  line-height: calc(var(--lh) * var(--u));
+  white-space: nowrap;
+  --x: 1258.9; --y: 330; --s: 31.8; --lh: 42;
+}
+.lcf-ready__venue:hover,
+.lcf-ready__venue:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.lcf-ready .lcf-register {
+  left: calc(1132.5 * var(--u));
+  top: calc(528.5 * var(--u));
+}
+
+/* Closing line */
+.lcf-ready__tagline {
+  left: calc(199.1 * var(--u));
+  top: calc(var(--y) * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(var(--g) * var(--u));
+  color: var(--lcf-tagline);
+  font-family: var(--lcf-font-ui);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  --y: 772.1; --s: 56.96; --g: 32.4;
+}
+.lcf-ready__tagline-track {
+  display: contents;
+}
+
+/* ---------- Partners ----------
+   From the mockup: under the tagline, "OUR PARTNERS" between two hairlines
+   that run to the page margins (200), then the four logos. */
+.lcf-ready__partners {
+  left: 0;
+  top: 0;
+  width: calc(1920 * var(--u));
+  height: calc(1356 * var(--u));
+}
+.lcf-ready__partners > * {
+  position: absolute;
+}
+/* Zeroed against Instapage's list, heading and paragraph spacing */
+.lcf-ready__partners-head,
+.lcf-ready__logos,
+.lcf-ready__logos li {
+  margin: 0;
+  padding: 0;
+}
+.lcf-ready__partners-head {
+  left: calc(200 * var(--u));
+  /* Baseline at 988.4 (Monument's baseline is 0.799em down at line-height 1) */
+  top: calc((988.4 - 0.799 * var(--s)) * var(--u));
+  width: calc(1520 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(39 * var(--u));
+  color: #a7c5ff;
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1;
+  letter-spacing: -0.023em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --s: 40.418;
+}
+.lcf-ready__partners-head::before,
+.lcf-ready__partners-head::after {
+  content: "";
+  flex: 1;
+  height: max(1px, calc(1 * var(--u)));
+  background: var(--lcf-tagline);
+  /* level with the middle of the capitals */
+  translate: 0 -0.068em;
+}
+.lcf-ready__logos {
+  inset: 0;
+  list-style: none;
+}
+.lcf-ready__logos li {
+  list-style: none;
+}
+.lcf-ready__logo {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+}
+/* Four logos, centred in four equal columns across the margins (centres
+   390, 770, 1150, 1530) and on one line through 1159.9 */
+.lcf-ready__logo--peak   { --x: 274.9;  --y: 1060.6; --w: 230.2; }
+.lcf-ready__logo--simpli { --x: 639.65; --y: 1080.5; --w: 260.7; }
+.lcf-ready__logo--ride   { --x: 1027.3; --y: 1103.9; --w: 245.4; }
+.lcf-ready__logo--lebara { --x: 1405;   --y: 1132.5; --w: 250; }
+/* Phone-only pieces: the one-row date and the ticker's second copy */
+.lcf-ready__mdate,
+.lcf-ready__marrow,
+.lcf-ready__br-m,
+.lcf-ready__dup {
+  display: none;
+}
+.lcf-ready__tagline i {
+  width: calc(7.5 * var(--u));
+  height: calc(7.5 * var(--u));
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Partner band ----------
+   The partner invitation on the left, the logo on the right. */
+.lcf-band__stage {
+  position: relative;
+  height: calc(525 * var(--u));
+  background: var(--lcf-navy);
+}
+.lcf-band__stage > * {
+  position: absolute;
+}
+
+/* Text lines are placed by their baselines: Open Sans' line box is 1.362em
+   with the baseline 1.069em down; Montserrat's is 1.219em and 0.968em. */
+/* The invitation is drawn at 75% of the PDF's size. Its left edge stays on
+   the 200 page margin and it stays centred in the band's height (386). */
+.lcf-band__partner {
+  --u: calc(100cqw / 1920 * 0.75);
+  left: calc(200 * 100cqw / 1920);
+  top: calc(386 * 0.125 * 100cqw / 1920);
+  color: #fcfcfc;
+  white-space: nowrap;
+}
+.lcf-band__partner > * {
+  position: absolute;
+  left: 0;
+}
+.lcf-band__ask {
+  top: calc((166.3 - 1.069 * var(--s)) * var(--u));
+  font-family: var(--lcf-font-body);
+  font-weight: 500;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1.362;
+  --s: 26.83;
+}
+/* "email" pill: a label only, not a link */
+.lcf-band__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9.5 * var(--u));
+  height: calc(42.73 * var(--u));
+  padding: 0 calc(14.6 * var(--u)) 0 calc(14.9 * var(--u));
+  border-radius: calc(21.37 * var(--u));
+  background: var(--lcf-blue);
+  color: #fcfcfc;
+  font-size: calc(var(--ps) * var(--u));
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: calc(-0.3 * var(--u));
+  --ps: 22.8;
+}
+.lcf-band__pill svg {
+  width: calc(23.15 * var(--u));
+  height: auto;
+  margin-top: calc(1 * var(--u));
+}
+.lcf-band__email {
+  top: calc((232.8 - 0.968 * var(--s)) * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-ui);
+  font-weight: 700;
+  font-size: calc(var(--s) * var(--u));
+  line-height: 1.219;
+  text-decoration: none !important;
+  --s: 48.87;
+}
+
+/* Safeguarding notice, styled after jobberman.com/roundtable: a hairline,
+   then a yellow shield beside muted text with white, underlined links.
+   It runs from page margin to page margin (200 each side). */
+.lcf-band__safeguard {
+  left: calc(200 * var(--u));
+  top: calc(324 * var(--u));
+  width: calc(1520 * var(--u));
+  margin: 0;
+  padding-top: calc(37 * var(--u));
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: flex-start;
+  gap: calc(18.7 * var(--u));
+  color: #c9cde6;
+  font-family: var(--lcf-font-body);
+  font-weight: 400;
+  font-size: calc(20 * var(--u));
+  line-height: 1.6;
+  white-space: normal;
+}
+.lcf-band__safeguard svg {
+  flex: 0 0 calc(29.3 * var(--u));
+  width: calc(29.3 * var(--u));
+  height: calc(29.3 * var(--u));
+  margin-top: calc(1.5 * var(--u));
+  color: var(--lcf-sign-yellow);
+}
+.lcf-band__safeguard a {
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+.lcf-band__safeguard a:focus-visible {
+  outline: 3px solid var(--lcf-yellow);
+  outline-offset: 2px;
+}
+
+/* The logo group keeps the old band's measurements and is scaled into place
+   (0.6266 of them, moved right and down) */
+.lcf-band__art {
+  inset: 0;
+  pointer-events: none;
+  --u: calc(100cqw / 1920 * 0.6266);
+  translate: calc(842 * 100cqw / 1920) calc(62.9 * 100cqw / 1920);
+}
+.lcf-band__art > * {
+  position: absolute;
+}
+.lcf-band__art .lcf-band__logo {
+  pointer-events: auto;
+}
+.lcf-band__logo {
+  left: calc(665.5 * var(--u));
+  top: calc(93.5 * var(--u));
+  width: calc(607 * var(--u));
+  height: auto;
+}
+.lcf-band__square {
+  left: calc(578.5 * var(--u));
+  top: calc(235 * var(--u));
+  width: calc(32.5 * var(--u));
+  height: calc(32.5 * var(--u));
+  background: var(--lcf-yellow);
+}
+.lcf-band__dot {
+  left: calc(1336 * var(--u));
+  top: calc(159.5 * var(--u));
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 50%;
+  background: var(--lcf-coral);
+}
+.lcf-band__danfo {
+  left: calc(1250 * var(--u));
+  top: calc(243.7 * var(--u));
+  width: calc(151.21 * var(--u));
+  height: auto;
+}
+.lcf-band__line {
+  left: calc(633 * var(--u));
+  top: calc(320 * var(--u));
+  width: calc(658.5 * var(--u));
+  /* Finer than the other hairlines (0.5625 of them) */
+  height: calc(var(--lcf-hairline) * 0.5625);
+  background: #336ec7;
+}
+
+/* ==========================================================================
+   Section 07 - Jobberman footer (supplied code, scoped under .jbf)
+   The full-bleed wrapper from the original is not needed: .lcf already
+   spans the page. Side margins match the page: 119 of 1920 design px,
+   the inset of the partner lockup and the Register button.
+   ========================================================================== */
+
+.jbf, .jbf * { box-sizing: border-box !important; margin: 0 !important; padding: 0 !important; }
+.jbf {
+  display: flex !important; flex-direction: column !important; gap: 32px !important;
+  width: 100% !important; padding: 32px calc(119 * var(--u)) !important;
+  background: #FFFFFF !important; border-top: 1px solid #E8E8E8 !important;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+.jbf a { text-decoration: none !important; border: 0 !important; box-shadow: none !important; outline: none !important; }
+.jbf img { display: block !important; border: 0 !important; max-width: none !important; }
+.jbf ul, .jbf li { list-style: none !important; }
+.jbf li::before, .jbf li::marker { content: none !important; display: none !important; }
+
+/* Row 1: logo left, nav right, one line */
+.jbf-top { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; gap: 24px !important; padding: 4px 0 !important; }
+.jbf-logo { display: flex !important; align-items: center !important; flex-shrink: 0 !important; }
+.jbf-logo img { width: 180px !important; height: 47px !important; object-fit: contain !important; }
+.jbf-nav { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; }
+.jbf-nav a {
+  display: flex !important; align-items: center !important; height: 40px !important;
+  padding: 8px 16px !important; border-radius: 12px !important; white-space: nowrap !important;
+  font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important;
+  color: #1F5E84 !important; transition: color .15s ease !important;
+}
+/* Last link sits flush with the right margin */
+.jbf-nav li:last-child a { padding-right: 0 !important; }
+.jbf-nav a:hover { color: #0C1153 !important; }
+
+/* Row 2: NDPA badge left, socials right */
+.jbf-mid { display: flex !important; flex-direction: row-reverse !important; justify-content: space-between !important; align-items: center !important; gap: 32px !important; }
+.jbf-social { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 16px !important; }
+.jbf-social a { display: block !important; width: 48px !important; height: 48px !important; }
+.jbf-social img { width: 48px !important; height: 48px !important; }
+.jbf-ndpa {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: 90px !important; height: 90px !important; flex-shrink: 0 !important;
+  border-radius: 16px !important; background: #F4F5F7 !important;
+}
+.jbf-ndpa img { height: 60px !important; width: auto !important; }
+
+/* Row 3: copyright centred */
+.jbf-copy { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; color: #555B63 !important; text-align: center !important; }
+
+/* Narrower desktops: tighten nav spacing so it stays on one line */
+@media (max-width: 1280px) { .jbf-nav a { padding: 8px 10px !important; font-size: 15px !important; } .jbf-nav li:last-child a { padding-right: 0 !important; } }
+@media (max-width: 1080px) { .jbf-nav a { padding: 8px 7px !important; font-size: 14px !important; } .jbf-nav li:last-child a { padding-right: 0 !important; } .jbf-social { gap: 10px !important; } }
+
+/* With the page-matched margins, the nav runs out of room below about 1080px:
+   let it drop onto its own line under the logo instead of overflowing. */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .jbf-top { flex-wrap: wrap !important; row-gap: 8px !important; }
+  .jbf-nav { flex-wrap: wrap !important; }
+}
+
+/* Phones: everything centred */
+@media (max-width: 767px) {
+  .jbf { padding: 24px 16px !important; align-items: center !important; text-align: center !important; }
+  .jbf-top { flex-direction: column !important; align-items: center !important; width: 100% !important; }
+  .jbf-nav { flex-direction: column !important; align-items: center !important; }
+  .jbf-nav a { padding: 8px 0 !important; font-size: 16px !important; justify-content: center !important; }
+  .jbf-mid { flex-direction: column !important; align-items: center !important; width: 100% !important; }
+  /* Socials: 4 on top, 3 below, centred (width fits exactly 4 icons) */
+  .jbf-social { flex-wrap: wrap !important; justify-content: center !important; gap: 12px !important; width: 228px !important; max-width: 228px !important; }
+  .jbf-copy { text-align: center !important; width: 100% !important; }
+}
+
+/* ==========================================================================
+   Floating event bar - fixed near the bottom of the screen
+   1682 x 104 design px, spanning the page margins (119px each side, like
+   the partner lockup and the hero's Register button), 40px above the bottom
+   edge. A live countdown to the event, the venue and the Register button.
+   Slides in once the hero's date bar has scrolled away and out again when
+   "Ready?" comes into view (js/lcf.js adds .is-shown).
+   ========================================================================== */
+
+.lcf-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+.lcf-sticky__frame {
+  height: 0;
+}
+.lcf-sticky__bar {
+  position: absolute;
+  left: calc(119 * var(--u));
+  bottom: calc(40 * var(--u));
+  width: calc(1682 * var(--u));
+  height: calc(104 * var(--u));
+  background: var(--lcf-navy);
+  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(12, 17, 83, 0.28);
+  color: var(--lcf-white);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(40 * var(--u)));
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.lcf-sticky.is-shown .lcf-sticky__bar {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+.lcf-sticky__bar > * {
+  position: absolute;
+}
+
+/* ---------- Countdown ----------
+   Digits sit in fixed-width slots so the row doesn't shift as they change.
+   --f: digit size, --l: label size, --gap: space between digits and labels. */
+.lcf-count {
+  left: calc(60.7 * var(--u));
+  top: calc(17.1 * var(--u));
+  --f: 54;
+  --l: 11;
+  --gap: 1.45;
+}
+.lcf-count__clock {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--f) * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+.lcf-count__part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lcf-count__num {
+  display: flex;
+}
+.lcf-count__d {
+  width: 0.952em;
+  text-align: center;
+}
+.lcf-count__sep {
+  width: 0.257em;
+  text-align: center;
+}
+.lcf-count__label {
+  margin-top: calc(var(--gap) * var(--u));
+  font-family: var(--lcf-font-ui);
+  font-weight: 500;
+  font-size: calc(var(--l) * var(--u));
+  letter-spacing: 0.2em;
+  /* Letter-spacing trails the last letter; this re-centres the word */
+  padding-left: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+/* "TO GO" pill after the seconds (x, y from the countdown's top-left) */
+.lcf-count__togo {
+  position: absolute;
+  left: calc(var(--tx, 466.3) * var(--u));
+  top: calc(var(--ty, 9.6) * var(--u));
+  width: calc(var(--tw, 71) * var(--u));
+  height: calc(var(--th, 35) * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--th, 35) * var(--u));
+  background: #0b1a67;
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--tf, 11) * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+}
+/* On the day and after: a message in place of the digits */
+.lcf-count__msg {
+  display: none;
+  font-family: var(--lcf-font-display);
+  font-weight: 400;
+  font-size: calc(var(--m, 34) * var(--u));
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lcf-count.is-live .lcf-count__clock,
+.lcf-count.is-over .lcf-count__clock {
+  display: none;
+}
+.lcf-count.is-live .lcf-count__msg,
+.lcf-count.is-over .lcf-count__msg {
+  display: block;
+  /* Centre the message on the digits' row */
+  margin-top: calc((var(--f) - var(--m, 34)) / 2 * var(--u));
+}
+
+/* ---------- Venue ---------- */
+.lcf-sticky__pin {
+  left: calc(679.3 * var(--u));
+  top: calc(28 * var(--u));
+  width: calc(32.5 * var(--u));
+  height: auto;
+}
+.lcf-sticky__venue {
+  left: calc(738.3 * var(--u));
+  top: calc(24.6 * var(--u));
+  color: var(--lcf-white);
+  font-family: var(--lcf-font-ui);
+  font-weight: 500;
+  font-size: calc(var(--s) * var(--u));
+  line-height: calc(27.3 * var(--u));
+  white-space: nowrap;
+  --s: 20.3;
+}
+
+/* Register: the same dropdown, red for this button only, 64 tall so the
+   slim bar keeps even padding */
+.lcf-register--sticky {
+  --k: 1.033;
+  --w: 398.4;
+  --px: 29;
+  left: calc(1235.4 * var(--u));
+  top: calc(20 * var(--u));
+}
+.lcf-register--sticky .lcf-register__toggle {
+  height: calc(64 * var(--u));
+  background-color: var(--lcf-red);
+  box-shadow: inset 0 0 0 max(1px, calc(1.5 * var(--u))) rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   Mobile and tablet layout (below 1024px)
+   Drawn on a 390px-wide artboard (--u = one artboard px). Phones scale with
+   their width; tablets get the same layout centred, capped at 560px wide.
+   Desktop (1024px and up) is untouched.
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  /* --m: one px of the 390 artboard. --u starts equal to it; illustrated
+     groups (danfo, road, convoy, polaroids, logo band) set their own --u to
+     redraw the desktop artwork at a smaller scale, then get moved into place. */
+  .lcf > * {
+    --m: calc(min(100cqw, 560px) / 390);
+    --u: var(--m);
+  }
+  .lcf-plan,
+  .lcf-spk,
+  .lcf-vibe { background: var(--lcf-sky); }
+  .lcf-exp { background: var(--lcf-paper); }
+  .lcf-ready { background: var(--lcf-road); }
+  .lcf-band { background: var(--lcf-navy); }
+  .lcf-plan__stage,
+  .lcf-exp__stage,
+  .lcf-spk__stage,
+  .lcf-vibe__stage,
+  .lcf-ready__stage,
+  .lcf-band__stage {
+    width: calc(390 * var(--m));
+    margin: 0 auto;
+  }
+
+  /* ---------- Hero ----------
+     Measured from the mobile mockup (LCF_Mobile Layout.pdf, 1080px wide =
+     390 artboard px). The city is the right-hand part of the desktop image,
+     scaled up so the stadium fills the width and the BRT sits bottom left. */
+  .lcf-hero {
+    /* Sky only above the danfo's sky panel; below it the Fest Plan (bus
+       roof) shows through */
+    background: linear-gradient(var(--lcf-sky), var(--lcf-sky)) top / 100% calc(632 * min(100cqw, 560px) / 390) no-repeat;
+  }
+  .lcf-hero__stage {
+    width: calc(390 * var(--u));
+    height: calc(672 * var(--u));
+    margin: 0 auto;
+    background: none;
+  }
+  /* The city, cut off along the top edge of the danfo's sky panel (its
+     tilted edge and clipped corners) */
+  .lcf-hero__stage::before {
+    display: block;
+    top: 0;
+    height: 100%;
+    transform: none;
+    background: var(--lcf-img-0) calc(-984 * var(--u)) calc(-201.1 * var(--u)) / calc(1375.9 * var(--u)) auto no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% calc(641.3 * var(--u)), calc(381 * var(--u)) calc(632.3 * var(--u)),
+      calc(8.3 * var(--u)) calc(639.8 * var(--u)), 0 calc(648.5 * var(--u)));
+  }
+  .lcf-hero__ground {
+    display: none;
+  }
+  .lcf-hero__partners {
+    left: calc(119.9 * var(--u));
+    top: calc(49.8 * var(--u));
+    width: calc(150.2 * var(--u));
+  }
+  .lcf-hero__logo {
+    left: calc(59.6 * var(--u));
+    top: calc(130.7 * var(--u));
+    width: calc(271.2 * var(--u));
+  }
+  .lcf-hero__tagline {
+    left: calc(80 * var(--u));
+    right: calc(80 * var(--u));
+    top: calc(228.1 * var(--u));
+    font-size: calc(11.15 * var(--u));
+    line-height: calc(16.25 * var(--u));
+  }
+  .lcf-hero__tagline br {
+    display: none;
+  }
+  /* Register sits under the tagline, centred */
+  .lcf-hero .lcf-register {
+    --k: 0.5618;
+    --w: 385;
+    --px: 28;
+    left: calc(86.7 * var(--u));
+    top: calc(271.9 * var(--u));
+  }
+
+  .lcf-hero__line { width: max(1px, calc(0.7 * var(--u))); }
+  .lcf-hero__line--vibes       { left: calc(123.7 * var(--u)); top: calc(320.7 * var(--u)); height: calc(59.9 * var(--u)); }
+  .lcf-hero__line--connections { left: calc(194.5 * var(--u)); top: calc(320.7 * var(--u)); height: calc(106.1 * var(--u)); }
+  .lcf-hero__line--opps        { left: calc(248.1 * var(--u)); top: calc(320.7 * var(--u)); height: calc(36.1 * var(--u)); }
+
+  .lcf-hero__tag {
+    justify-content: center;
+    padding-left: 0;
+    border-width: calc(1.4 * var(--u));
+    border-radius: calc(15.35 * var(--u));
+    font-size: calc(11.7 * var(--u));
+  }
+  /* Resting offsets/angles from the phone-size physics run (js/lcf.js) */
+  .lcf-hero__tag--vibes {
+    --rx: -21.2; --ry: 188.7; --rr: -28.83deg;
+    left: calc(71.5 * var(--u));
+    top: calc(380.6 * var(--u));
+    width: calc(105.1 * var(--u));
+    height: calc(30.7 * var(--u));
+    /* Overlaps the end of New Opportunities while hanging */
+    z-index: 1;
+  }
+  .lcf-hero__tag--connections {
+    --rx: -1.7; --ry: 158.1; --rr: -1.04deg;
+    left: calc(122.8 * var(--u));
+    top: calc(426.8 * var(--u));
+    width: calc(144.1 * var(--u));
+    height: calc(30.7 * var(--u));
+  }
+  .lcf-hero__tag--opps {
+    --rx: 23.1; --ry: 202.5; --rr: 21.86deg;
+    left: calc(171.9 * var(--u));
+    top: calc(356.8 * var(--u));
+    width: calc(152.7 * var(--u));
+    height: calc(30.7 * var(--u));
+  }
+
+  /* Date bar: one row (date, then pin and two-line venue) */
+  .lcf-hero__bar {
+    left: calc(20.9 * var(--u));
+    top: calc(615.5 * var(--u));
+    width: calc(347.8 * var(--u));
+    height: calc(49.1 * var(--u));
+    border-width: calc(1.6 * var(--u));
+    transform: rotate(-1.17deg);
+  }
+  /* Same arrangement as desktop, scaled to the bar: date stacked on two
+     lines, then pin and the two-line address, with the
+     address ending as far from the right edge as the date starts from the
+     left */
+  .lcf-hero__date {
+    top: calc(50% + 0.5 * var(--u));
+    left: calc(17.4 * var(--u));
+    font-size: calc(10.84 * var(--u));
+    line-height: calc(15.5 * var(--u));
+  }
+  .lcf-hero__pin {
+    left: calc(138.7 * var(--u));
+    width: calc(11.67 * var(--u));
+    height: auto;
+  }
+  .lcf-hero__venue {
+    left: calc(159.3 * var(--u));
+    font-size: calc(9.78 * var(--u));
+    line-height: calc(12.5 * var(--u));
+  }
+
+  /* ---------- Floating bar: countdown + red Register ----------
+     From the mobile countdown-bar mockup. Floats 12px from each side and
+     from the bottom (plus the iPhone home-bar space); 52px tall so the
+     countdown's labels fit with some padding. */
+  .lcf-sticky__pin,
+  .lcf-sticky__venue {
+    display: none;
+  }
+  .lcf-sticky__bar {
+    left: calc(50% - 183 * var(--u));
+    bottom: calc(12 * var(--u) + env(safe-area-inset-bottom, 0px));
+    width: calc(366 * var(--u));
+    height: calc(52 * var(--u));
+    box-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(12, 17, 83, 0.28);
+    transform: translateY(calc(24 * var(--u)));
+  }
+  .lcf-count {
+    left: calc(12 * var(--u));
+    top: calc(14.7 * var(--u));
+    --f: 16.5;
+    --l: 6.2;
+    --gap: 0;
+    --m: 9;
+    /* TO GO pill */
+    --tx: 142.7; --ty: 0.8; --tw: 32; --th: 15; --tf: 6.2;
+  }
+  /* Register: larger text than the mockup so it reads at arm's length */
+  .lcf-register--sticky {
+    --k: 0.4175;
+    --w: 383.2;
+    --px: 31.1;
+    left: calc(194 * var(--u));
+    top: calc(8 * var(--u));
+  }
+  .lcf-register--sticky .lcf-register__toggle {
+    height: calc(36 * var(--u));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  }
+  /* Its dropdown: 40px-tall options, 10px apart, easy to tap */
+  .lcf-register--sticky .lcf-register__panel {
+    padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u));
+  }
+  .lcf-register--sticky .lcf-register__label {
+    margin-bottom: calc(10 * var(--u));
+    font-size: calc(11 * var(--u));
+  }
+  .lcf-register--sticky .lcf-register__option {
+    height: calc(40 * var(--u));
+    font-size: calc(12.5 * var(--u));
+  }
+  .lcf-register--sticky .lcf-register__option + .lcf-register__option {
+    margin-top: calc(10 * var(--u));
+  }
+
+  /* ---------- Fest Plan ----------
+     From the mobile mockup: the desktop danfo and road at 0.25 scale, so the
+     three windows fill the screen width (the bus runs off both edges).
+     Window contents are enlarged to stay readable. Tapping a window opens
+     its card inside the bus, over the sign. */
+  .lcf-plan__stage {
+    height: calc(343 * var(--m));
+  }
+  /* The danfo's sky panel reaches up behind the hero's date bar */
+  .lcf-plan__stage::before {
+    left: 50%;
+    right: auto;
+    width: 100vw;
+    margin-left: -50vw;
+    height: calc(40 * var(--m));
+  }
+  .lcf-plan__decor {
+    display: none;
+  }
+  .lcf-plan__bus,
+  .lcf-plan__road {
+    --u: calc(var(--m) * 0.2499);
+  }
+  .lcf-plan__bus {
+    left: calc(-34.7 * var(--u) - 49.94 * var(--m));
+    top: calc(-6.3 * var(--u) - 5.3 * var(--m));
+  }
+  .lcf-plan__road {
+    left: calc(-60 * var(--u) - 52.04 * var(--m));
+    top: calc(770 * var(--u) - 2.75 * var(--m));
+    height: calc(598 * var(--u));
+  }
+
+  /* Windows: "I AM LOOKING" in Monument instead of the script (the script is
+     too fine to read at phone size), labels and chevrons. Window-local px of
+     the desktop bus. */
+  .lcf-plan__script {
+    color: var(--lcf-navy-bar);
+    font-family: var(--lcf-font-display);
+    font-weight: 400;
+    text-align: center;
+    text-transform: uppercase;
+    --lcf-script-size: 36.35;
+  }
+  .lcf-plan__label {
+    height: calc(99 * var(--u));
+    --lcf-label-size: 42.7;
+  }
+  .lcf-plan__window--job .lcf-plan__script     { left: calc(55.9 * var(--u)); width: calc(394.5 * var(--u)); top: calc(44.1 * var(--u)); }
+  .lcf-plan__window--hire .lcf-plan__script    { left: calc(36.1 * var(--u)); width: calc(385.8 * var(--u)); top: calc(43.5 * var(--u)); }
+  .lcf-plan__window--exhibit .lcf-plan__script { left: calc(14.9 * var(--u)); width: calc(391.6 * var(--u)); top: calc(44.5 * var(--u)); }
+  .lcf-plan__window--job .lcf-plan__label     { left: calc(55.9 * var(--u)); top: calc(96.2 * var(--u)); width: calc(394.5 * var(--u)); }
+  .lcf-plan__window--hire .lcf-plan__label    { left: calc(36.1 * var(--u)); top: calc(96.2 * var(--u)); width: calc(385.8 * var(--u)); }
+  .lcf-plan__window--exhibit .lcf-plan__label { left: calc(14.9 * var(--u)); top: calc(98.3 * var(--u)); width: calc(391.6 * var(--u)); }
+  .lcf-plan__chevron {
+    width: calc(31 * var(--u));
+    height: calc(18 * var(--u));
+  }
+  .lcf-plan__window--job .lcf-plan__chevron     { left: calc(237.6 * var(--u)); top: calc(205.5 * var(--u)); }
+  .lcf-plan__window--hire .lcf-plan__chevron    { left: calc(213.5 * var(--u)); top: calc(205.5 * var(--u)); }
+  .lcf-plan__window--exhibit .lcf-plan__chevron { left: calc(195.2 * var(--u)); top: calc(207.6 * var(--u)); }
+
+  /* Sign hint: phones only tap, so "TAP YOUR WINDOW", centred under the sign */
+  .lcf-plan__sign-click {
+    display: none;
+  }
+  .lcf-plan__sign-hint {
+    left: 0;
+    right: 0;
+    padding-left: 0.229em;
+    text-align: center;
+  }
+
+  /* Cards: the desktop drop-down card at 0.435 scale, under the tapped
+     window and kept 30.7px inside the screen edges */
+  .lcf-plan__card {
+    --u: calc(var(--m) * 0.4346);
+    top: calc(80.2 * var(--m));
+  }
+  .lcf-plan__card--job     { left: calc(30.7 * var(--m)); }
+  .lcf-plan__card--hire    { left: calc(92.6 * var(--m)); }
+  .lcf-plan__card--exhibit { left: calc(161.3 * var(--m)); }
+  .lcf-plan__card-text {
+    /* A notch heavier than desktop, for small screens */
+    font-weight: 500;
+  }
+
+  /* ---------- Experience ----------
+     From the mobile mockup. The heading is set as "MAKE THE / MOST OF YOUR"
+     in Monument (no script "Make"). The card items, road, banner and BRT
+     are the desktop design at 0.361 scale (1 design px = 1px of the 1080
+     mockup). */
+  .lcf-exp__stage {
+    height: calc(555.4 * var(--m));
+    background: linear-gradient(var(--lcf-sky) calc(220.4 * var(--m)), var(--lcf-paper) 0);
+  }
+  .lcf-exp__make {
+    display: none;
+  }
+  .lcf-exp__most-make {
+    display: inline;
+  }
+  .lcf-exp__most-br {
+    display: block;
+  }
+  .lcf-exp__most {
+    left: 0;
+    right: 0;
+    text-align: center;
+    line-height: calc(17.33 * var(--m));
+    --y: 16.2; --s: 17.63;
+  }
+  .lcf-exp__experience {
+    left: calc(74.75 * var(--m));
+    top: calc(53.9 * var(--m));
+    width: calc(240.5 * var(--m));
+  }
+
+  .lcf-exp__card {
+    --u: calc(var(--m) * 0.3611);
+    left: calc(47.85 * var(--m));
+    top: calc(97.6 * var(--m));
+    width: calc(814 * var(--u));
+    height: calc(1085.5 * var(--u));
+  }
+  .lcf-exp__card::before,
+  .lcf-exp__card::after {
+    display: none;
+  }
+  .lcf-exp__item--1 { --x: 81.5; --y: 76; }
+  .lcf-exp__item--2 { --x: 81.5; --y: 318; }
+  .lcf-exp__item--3 { --x: 81.5; --y: 603; }
+  .lcf-exp__item--4 { --x: 81.5; --y: 844; }
+  /* Dividers between the items */
+  .lcf-exp__item + .lcf-exp__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(-70.5 * var(--u));
+    width: calc(651.5 * var(--u));
+    height: var(--lcf-hairline);
+    background: var(--lcf-divider);
+  }
+  .lcf-exp__icon--bus     { left: calc(512 * var(--u));   top: calc(-4 * var(--u)); }
+  .lcf-exp__icon--nursery { left: calc(514 * var(--u));   top: calc(-4 * var(--u)); }
+  .lcf-exp__icon--sign    { left: calc(538 * var(--u));   top: calc(-25 * var(--u)); }
+  .lcf-exp__icon--venue   { left: calc(516.7 * var(--u)); top: calc(12 * var(--u)); }
+
+  /* Road, banner, BRT and trees at the same scale, moved so the banner sits
+     under the card's left half and the bus enters from the right */
+  .lcf-exp__road,
+  .lcf-exp__tree,
+  .lcf-exp__convoy {
+    --u: calc(var(--m) * 0.3611);
+    translate: calc(-148.4 * var(--m)) calc(119.4 * var(--m));
+  }
+  .lcf-exp__road--back {
+    left: calc(-600 * var(--m));
+    right: calc(-600 * var(--m));
+    top: calc(1128.5 * var(--u));
+  }
+  .lcf-exp__road--front {
+    left: calc(544 * var(--u));
+    width: calc(812 * var(--u));
+    top: calc(1167.5 * var(--u));
+  }
+  .lcf-exp__tree--banner { left: calc(629 * var(--u)); top: calc(1075.5 * var(--u)); }
+  .lcf-exp__tree--left   { display: none; }
+  .lcf-exp__tree--right  { left: calc(1203 * var(--u)); }
+
+  /* ---------- Whole vibe ----------
+     From the mobile mockup: the polaroid fan is the desktop one at 0.359
+     scale with the side polaroids spread wider, so the middle one is large
+     and the neighbours peek in from both edges. */
+  .lcf-vibe__stage {
+    /* 548.9 plus 88 of sky for the photo consent notice */
+    height: calc(636.9 * var(--m));
+    background: var(--lcf-img-0) calc(-104.4 * var(--m)) calc(375.1 * var(--m)) / calc(491.7 * var(--m)) auto no-repeat,
+      var(--lcf-sky);
+  }
+  .lcf-vibe__last {
+    left: 0;
+    right: 0;
+    text-align: center;
+    --y: 30; --s: 17.6;
+  }
+  .lcf-vibe__whole {
+    left: calc(75.5 * var(--m));
+    top: calc(52.4 * var(--m));
+    width: calc(238.7 * var(--m));
+  }
+  .lcf-vibe__sub {
+    left: 0;
+    right: 0;
+    text-align: center;
+    line-height: calc(15.9 * var(--m));
+    --y: 97.55; --s: 11.2;
+  }
+  .lcf-vibe__sub-br {
+    display: inline;
+  }
+  .lcf-vibe__sets {
+    --u: calc(var(--m) * 0.3593);
+    translate: calc(-149.6 * var(--m)) calc(-6.16 * var(--m));
+  }
+  .lcf-pol[data-k="1"]  { --x: 562.6;  --y: 36.2; }
+  .lcf-pol[data-k="-1"] { --x: -562.6; --y: 36.2; }
+  .lcf-pol[data-k="2"]  { --x: 1051.9; }
+  .lcf-pol[data-k="-2"] { --x: -1051.9; }
+  .lcf-pol[data-k="3"]  { --x: 1549.4; }
+  .lcf-pol[data-k="-3"] { --x: -1549.4; }
+  /* Tabs stay side by side under the polaroids (no dashed lines) */
+  .lcf-vibe__tabs {
+    left: calc(79.1 * var(--m));
+    top: calc(445.6 * var(--m));
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: calc(6.8 * var(--m));
+  }
+  .lcf-vibe__tabs::before,
+  .lcf-vibe__tabs::after {
+    display: none;
+  }
+  .lcf-vibe__tab {
+    position: relative;
+    left: auto;
+    height: calc(25.6 * var(--m));
+    border-radius: calc(12.8 * var(--m));
+    --lcf-tab-size: 8.3;
+  }
+  .lcf-vibe__tab[aria-selected="true"] {
+    box-shadow: inset 0 0 0 max(1px, calc(0.5 * var(--m))) var(--lcf-tab-line);
+  }
+  .lcf-vibe__tab[aria-selected="false"] {
+    box-shadow: inset 0 0 0 max(1px, calc(0.5 * var(--m))) var(--lcf-bondi);
+  }
+  .lcf-vibe__tab:first-child { left: auto; width: calc(114.5 * var(--m)); }
+  .lcf-vibe__tab:last-child  { left: auto; width: calc(110.5 * var(--m)); }
+  /* Photo consent notice under the tabs: the same tile and two lines, each
+     line wrapping to fit the phone */
+  .lcf-vibe__consent {
+    left: calc(24 * var(--m));
+    top: calc(489 * var(--m));
+    width: calc(342 * var(--m));
+    min-height: calc(40 * var(--m));
+    padding-left: calc(52 * var(--m));
+    box-sizing: border-box;
+    white-space: normal;
+  }
+  .lcf-vibe__consent-tile {
+    width: calc(40 * var(--m));
+    height: calc(40 * var(--m));
+    border-radius: calc(8.3 * var(--m));
+    box-shadow: inset 0 0 0 max(0.5px, calc(0.6 * var(--m))) rgba(2, 63, 165, 0.45);
+  }
+  .lcf-vibe__consent-head,
+  .lcf-vibe__consent-body {
+    position: static;
+    line-height: 1.3;
+  }
+  .lcf-vibe__consent-head {
+    font-size: calc(12.3 * var(--m));
+  }
+  .lcf-vibe__consent-body {
+    margin-top: calc(3 * var(--m));
+    font-size: calc(10 * var(--m));
+  }
+
+  /* ---------- Meet the Voices (speakers) ----------
+     From the mobile mockup: one speaker per row, the photo beside a pale
+     panel of the same size (the desktop photo proportions), sides swapping
+     every row so the tiles make a checkerboard. Name and role sit as one
+     left-aligned block, centred in the panel. */
+  .lcf-spk__stage {
+    height: auto;
+    /* bottom kept short: the gallery heading adds its own space above */
+    padding: calc(48 * var(--m)) calc(24 * var(--m)) calc(20 * var(--m));
+  }
+  .lcf-spk__stage > *,
+  .lcf-spk__heading > * {
+    position: static;
+  }
+  .lcf-spk__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+  }
+  /* Same sizes as the other mobile headings: a 17.6 line over a script
+     word 30 tall */
+  .lcf-spk__meet {
+    --s: 17.6;
+  }
+  .lcf-spk__voices {
+    width: calc(132.9 * var(--m));
+    margin-top: calc(3 * var(--m));
+  }
+  .lcf-spk__cards {
+    margin-top: calc(32 * var(--m));
+  }
+  .lcf-spk__card {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lcf-spk__card:nth-child(even) .lcf-spk__photo {
+    order: 2;
+  }
+  .lcf-spk__photo {
+    height: auto;
+    aspect-ratio: 895 / 806;
+  }
+  .lcf-spk__panel {
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* room for the longest role line (154 of the 171) */
+    padding: 0 calc(8 * var(--m));
+    text-align: left;
+  }
+  .lcf-spk__text {
+    display: block;
+  }
+  .lcf-spk__name,
+  .lcf-spk__role {
+    position: static;
+  }
+  .lcf-spk__name {
+    --s: 15.3;
+  }
+  /* Sizes from the mockup (tile 700 there, 171 here): name 15.3, role
+     6.1 + 30% (asked for, to read better) on the desktop line breaks. */
+  .lcf-spk__role {
+    margin-top: calc(8.7 * var(--m));
+    line-height: 1.5;
+    white-space: normal;
+    --s: 7.93;
+  }
+
+  /* ---------- Ready? ----------
+     From the mobile mockup: the lettering, ring and arrow at 0.361 scale
+     (1:1 with the 1080 mockup), stacked and centred, the arrow turned to
+     point straight down. Then a wide Register, the date on one row, the
+     venue, and the tagline running as a ticker. */
+  .lcf-ready__stage {
+    height: calc(836 * var(--m));
+  }
+  /* Partners: under the ticker, the desktop layout at about 0.36 scale with
+     the logos drawn closer together */
+  .lcf-ready__partners {
+    width: calc(390 * var(--m));
+    height: calc(836 * var(--m));
+  }
+  .lcf-ready__partners-head {
+    left: calc(24 * var(--m));
+    width: calc(342 * var(--m));
+    top: calc((563.5 - 0.799 * var(--s)) * var(--m));
+    gap: calc(14 * var(--m));
+    --s: 15;
+  }
+  /* Logos in a 2 x 2 grid: column centres 109.5 and 280.5, row centres
+     638 and 751, at 0.45 of their desktop size */
+  .lcf-ready__logo { --u: var(--m); }
+  .lcf-ready__logo--peak   { --x: 57.7;   --y: 593.55; --w: 103.6; }
+  .lcf-ready__logo--simpli { --x: 221.85; --y: 601.9;  --w: 117.3; }
+  .lcf-ready__logo--ride   { --x: 54.3;   --y: 725.95; --w: 110.4; }
+  .lcf-ready__logo--lebara { --x: 224.25; --y: 738.65; --w: 112.5; }
+  .lcf-ready__word {
+    left: calc(83.1 * var(--m));
+    width: calc(223.4 * var(--m));
+  }
+  .lcf-ready__word--1 { top: calc(47.7 * var(--m)); }
+  .lcf-ready__word--2 { top: calc(118.1 * var(--m)); }
+  .lcf-ready__word--3 { top: calc(188.5 * var(--m)); }
+  .lcf-ready__badge {
+    left: calc(145.5 * var(--m));
+    top: calc(115 * var(--m));
+    width: calc(99.3 * var(--m));
+  }
+  /* A straight, long arrow (its own drawing) instead of the turned
+     desktop arrow */
+  .lcf-ready__arrow {
+    display: none;
+  }
+  .lcf-ready__marrow {
+    display: block;
+    left: calc(177.5 * var(--m));
+    top: calc(164.3 * var(--m));
+    width: calc(35.06 * var(--m));
+    height: auto;
+  }
+  .lcf-ready .lcf-register {
+    --k: 0.793;
+    --w: 385;
+    --px: 28;
+    left: calc(42.25 * var(--m));
+    top: calc(293.6 * var(--m));
+  }
+  .lcf-ready__date {
+    display: none;
+  }
+  .lcf-ready__mdate {
+    left: 0;
+    right: 0;
+    top: calc(383.3 * var(--m));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9.56 * var(--m));
+    color: var(--lcf-white);
+    font-family: var(--lcf-font-display);
+    font-weight: 400;
+    font-size: calc(17.42 * var(--m));
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lcf-ready__mdate-divider {
+    width: max(1px, calc(1.2 * var(--m)));
+    height: calc(15.4 * var(--m));
+    background: var(--lcf-white);
+  }
+  /* Address on two lines: the pin starts the first line, the second line
+     starts under the pin */
+  .lcf-ready__pin {
+    left: calc(60 * var(--m));
+    top: calc(420 * var(--m));
+    width: calc(9 * var(--m));
+  }
+  .lcf-ready__venue {
+    text-indent: calc(20.5 * var(--m));
+    --x: 58.5; --y: 415.1; --s: 16; --lh: 21.4;
+  }
+  .lcf-ready__br-d {
+    display: none;
+  }
+  .lcf-ready__br-m {
+    display: inline;
+  }
+  /* Ticker */
+  .lcf-ready__tagline {
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    --y: 486; --s: 20.76;
+  }
+  .lcf-ready__tagline-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: lcf-ticker 14s linear infinite;
+  }
+  .lcf-ready__tagline-track > * {
+    flex: none;
+    margin-right: calc(13 * var(--m));
+  }
+  .lcf-ready__tagline i {
+    width: calc(3.6 * var(--m));
+    height: calc(3.6 * var(--m));
+  }
+  .lcf-ready__tagline .lcf-ready__dup {
+    display: block;
+  }
+  @keyframes lcf-ticker {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lcf-ready__tagline-track { animation: none; }
+  }
+
+  /* ---------- Partner band ----------
+     Stacked and centred: the logo (the desktop artwork at 0.252 scale) on
+     top, the partner invitation below at 0.458 of its desktop size. */
+  .lcf-band__stage {
+    height: calc(324 * var(--m));
+  }
+  .lcf-band__art {
+    --u: calc(var(--m) * 0.2521);
+    translate: calc(-58.8 * var(--m)) calc(0.7 * var(--m));
+  }
+  .lcf-band__partner {
+    --u: calc(var(--m) * 0.458);
+    left: 0;
+    top: calc(104 * var(--m));
+    width: calc(390 * var(--m));
+    text-align: center;
+  }
+  .lcf-band__partner > * {
+    position: static;
+  }
+  .lcf-band__email {
+    display: inline-block;
+    margin-top: calc(9 * var(--u));
+  }
+  /* Safeguarding notice: shield above centred text, as on the roundtable
+     page on phones */
+  .lcf-band__safeguard {
+    left: calc(24 * var(--m));
+    top: calc(178 * var(--m));
+    width: calc(342 * var(--m));
+    padding-top: calc(18 * var(--m));
+    flex-direction: column;
+    align-items: center;
+    gap: calc(8 * var(--m));
+    text-align: center;
+    font-size: calc(11 * var(--m));
+  }
+  .lcf-band__safeguard svg {
+    flex: 0 0 auto;
+    width: calc(20 * var(--m));
+    height: calc(20 * var(--m));
+    margin-top: 0;
+  }
+}
+
+/* ---------- Registration closes, Join us live opens ----------
+   From 11 Dec 2026, 9:00 AM Lagos time the script below adds .lcf-reg-closed to
+   <html>: every Register dropdown and registration CTA is hidden and the
+   "Join us live" dropdown (same look, same spot) shows instead. */
+html:not(.lcf-reg-closed) .lcf-register--live,
+html:not(.lcf-reg-closed) .lcf-plan__card-cta--live,
+.lcf-reg-closed .lcf-register:not(.lcf-register--live),
+.lcf-reg-closed .lcf-plan__card-cta[data-lcf-popup] {
+  display: none !important;
+}
+.lcf-plan__card-cta--live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lcf-white) !important;
+  text-decoration: none !important;
+}
+/* "Watch it on YouTube" is longer than "Register for free": 85% size so it fits the card button */
+.lcf-plan__card-cta--live {
+  font-size: calc(var(--s) * 0.85 * var(--u));
+}
+/* YouTube is the main option: first, in red. Zoom second, in blue. */
+.lcf-register__option--yt,
+.lcf-register__option--zoom {
+  gap: calc(14 * var(--k) * var(--u));
+  color: var(--lcf-white) !important;
+  text-decoration: none !important;
+}
+.lcf-register__option--yt { background-color: var(--lcf-red); }
+.lcf-register__option--zoom { background-color: var(--lcf-blue); }
+.lcf-register__option--yt svg,
+.lcf-register__option--zoom svg {
+  flex: none;
+  height: auto;
+  margin-top: calc(-3 * var(--k) * var(--u));
+}
+.lcf-register__option--yt svg { width: calc(42 * var(--k) * var(--u)); }
+.lcf-register__option--zoom svg { width: calc(34 * var(--k) * var(--u)); }
+.lcf-register__option--yt .lcf-ico-bg,
+.lcf-register__option--zoom .lcf-ico-bg { fill: var(--lcf-white); }
+.lcf-register__option--yt .lcf-ico-fg { fill: var(--lcf-red); }
+.lcf-register__option--zoom .lcf-ico-fg { fill: var(--lcf-blue); }
+
+/* ---------- Cookie notice ---------- */
+.snackbar{background-color:#fff;color:#37475a;max-width:1200px;box-shadow:0 1px 2px 0 rgba(55,71,90,0.36);border-radius:3px;font-size:13px;font-family:'Roboto',sans-serif;padding:20px;margin:0 auto;z-index:1000020;position:fixed;bottom:30px;left:0;right:0;}
+.snackbar-content{margin-bottom:20px;line-height:1.54;letter-spacing:0.2px;}
+.snackbar-link{color:#1e88e5;}
+.snackbar-btn-group{float:right;}
+.snackbar-btn{color:#1e88e5;padding:8px 15px;border:0;background-color:#fff;font:inherit;text-transform:uppercase;cursor:pointer;}
+.snackbar-btn-default{font-size:12px;}
+.snackbar-btn-cta{color:#fff;background-color:#1e88e5;border-radius:3px;box-shadow:0 1px 2px 0 rgba(55,71,90,0.36);margin-left:15px;}
